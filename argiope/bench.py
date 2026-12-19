@@ -66,6 +66,11 @@ def payload(root, g):
         from mendel import escher
         data = load(root/"escher/paper/11-memory.json")
         from mendel import artist_pair
+        from mendel import cajal
+        from pandora.rock_look import POINTS
+        observer=load(root/"cajal/stopping/11.json")
+        data["observer"]=dict(board=cajal.grow(observer["genome"]),
+                              saved=observer["checkpoints"]["live"],points=POINTS)
         stone=load(root/"escher/pebble/stone.json")
         data["stone"]=dict(board=artist_pair.grow(artist_pair.write(11)),
                            **{key:stone[key] for key in ("ids","signals","frozen","birth")})
@@ -170,6 +175,8 @@ def draw(root, g, style):
         source += module(f"escher/{name}.js")
         if name=="paper":
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/pebble.js")+"\n})();\n"
+            source += ("(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("volumes/cajal_stop.mjs")
+                       +"\n(()=>{\n"+module("pandora/rock_look.mjs")+"\n"+module("escher/rock_look.js")+"\n})();})();\n")
         if name=="wings":
             source += "(()=>{\n"+module("volumes/artist_pair.mjs")+"\n"+module("escher/duet.js")+"\n"+module("escher/butterfly.js")+"\n})();\n"
             source += "(()=>{\n"+module("pandora/escher_time.mjs")+"\n"+module("escher/time.js")+"\n})();\n"

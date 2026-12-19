@@ -2992,6 +2992,12 @@
           "volumes/voice.mjs",
           "escher/paper.js",
           "escher/pebble.js",
+          "escher/rock_look.js",
+          "escher/pebble/looking.json",
+          "cajal/stopping/11.json",
+          "volumes/cajal_stop.mjs",
+          "pandora/rock_look.py",
+          "pandora/rock_look.mjs",
           "escher/pebble/stone.json",
           "escher/pebble/scores.json",
           "volumes/artist_pair.mjs",
@@ -3012,6 +3018,11 @@
           "Voice"
         ],
         "claims": [
+          [
+            "Moving the light",
+            "8 of 8 strong, 6 of 8 shallow",
+            "Three frozen Cajal pupils each gave these scores with Escher on one outline. Three fixed contrast signs got both sets right. We supplied the possible shapes."
+          ],
           [
             "A little rock",
             "182 of 221 pixels changed tone",
@@ -3071,6 +3082,12 @@
         "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5",
         "escher/paper.js": "005a522f7c00d6b9aef3a375ac4afa29da86a3a9e1facd3032bc9096668d1ba3",
         "escher/pebble.js": "a3e8c24ddae00c8c232dc21b6d8b2d4a7230e26ccbaa7de5e89b65336e7a10a2",
+        "escher/rock_look.js": "37a352b4cb9ac624b6e73c9a1f6f05c96d297fbbc47c57c43bc1d69dcb4a8a77",
+        "escher/pebble/looking.json": "2ae31e314956dadd0de5ea056a2dd952f6cc05fe45ab34e67ce38a5b68e0813f",
+        "cajal/stopping/11.json": "9128b848d6fde865552b000616eb61ae2577bd67f3c65dd004a2a79caad9289a",
+        "volumes/cajal_stop.mjs": "2351307ad4c05ce7371a402096474e0d8a6b18933c12b9d7a971ba61cc393632",
+        "pandora/rock_look.py": "8b4c5847e4a8f1fa6d6650ce6c13c432f88042396ccf64f8198691cf0b79fa45",
+        "pandora/rock_look.mjs": "8010c0e5836b231f16164dae0eea0d0709d95adef501256a293151d926404dd7",
         "escher/pebble/stone.json": "7c797d3d1ec29033184657d5086fe72f059c65e7b8d17b74b7da251e37cbaccc",
         "escher/pebble/scores.json": "2bd18c78716dda0d65bbaac4ae18d891314a25d238366af506e43ddf51785a72",
         "volumes/artist_pair.mjs": "61ab55c5ef248d789149adb7f213d16df16ae39182ff856ce4a5f95dfcb03f7d",
@@ -25221,8 +25238,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "e28ed3c8e5b18686d033781ae40124324849d31b146fc03b1ef4a17f1a2c1d53",
-      "output_sha256": "df2dfdc3e133cc70519b755ac12c4235cde9d7c40fb6821d79c2432415b3c171"
+      "instrument_sha256": "0883c9252ef6a235986adb1a99998bbd58dd7eb5e932fed001e5a3f550e1d38c",
+      "output_sha256": "558872a582e4566753b43f34c43bf7db2d5d09fe845677483e3e1984102df0c5"
     },
     {
       "id": "site-choosing",
@@ -27018,7 +27035,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "125ca4510d6ff499644e1668ca47e9a47ecce7d809e86eb41852b7786185a355"
+      "output_sha256": "2535548764b4c816ecad5d065748c55b9a93a56bca2040da0485363b63aa54a9"
     },
     {
       "id": "site-material-local-arms",

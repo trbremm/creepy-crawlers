@@ -109,6 +109,7 @@ and try the same change at the tip joint. A demonstration with supplied movement
 
 <article class="day" id="d2026-12-19-pebble">
 <h2>A little rock in two lights</h2>
+<p>Eight rocks share an outline. <a href="../argiope/play.escher-paper.html#look">Give Cajal a look</a> before Escher draws under a different lamp. Try the shallow patches.</p>
 <p>After two tilt lessons the pupil shaded a supplied stone. <a href="../argiope/play.escher-paper.html#pebble">Cut the mesh</a> and watch both faces flatten.</p>
 </article>
 
