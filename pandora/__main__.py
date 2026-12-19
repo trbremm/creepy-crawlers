@@ -234,6 +234,9 @@ def chat(entries, save_routes=None):
 
 
 def main():
+    if sys.argv[1:2] == ["hive4"]:
+        from . import hive4
+        return hive4.main(sys.argv[2:])
     if sys.argv[1:2] == ["growth"]:
         return growth.run("growth", lambda: growth.main(sys.argv[2:]))
     try:
