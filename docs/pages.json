@@ -245,7 +245,7 @@
    "level": "creatures",
    "rank": "card",
    "title": "The kraken",
-   "blurb": "Move one pulse to change a reach. See how three extra ticks change the result.",
+   "blurb": "Move one pulse to change a reach. Compare reach deadlines and where the tissue listens.",
    "card": "style/cards/kraken.svg",
    "question": "What happens when all eight tentacles share a moving body?",
    "lab": "argiope/site-kraken.html"
@@ -1866,6 +1866,20 @@
    "generator": "argiope",
    "rank": "sub",
    "parent": "argiope/play.genesis-address.html"
+  },
+  {
+   "path": "argiope/play.kraken-boundary.html",
+   "title": "Where should we listen?",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/"
+  },
+  {
+   "path": "argiope/kraken-boundary.html",
+   "title": "Where should we listen? · Lab",
+   "generator": "argiope",
+   "rank": "sub",
+   "parent": "argiope/play.kraken-boundary.html"
   },
   {
    "path": "argiope/play.kraken-earned.html",

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "kraken-boundary",
+  "phase": "ship",
+  "instrument": "record",
+  "initial": {},
+  "status": "comparison",
+  "graphics": {
+    "subject": "waves",
+    "relation": "connect",
+    "partner": "cell",
+    "alt": "Two arriving waves meet at a receiver."
+  },
+  "title": "Where should we listen?",
+  "question": "Can changing the receiver reverse the apparent value of new growth?",
+  "mechanism": "Two pulses travel across a mesh of springs. Strained springs can grow small branches. The timing of the pulses shifts where the waves meet.",
+  "prediction": "If the branches where waves meet help separate two signals, cutting them should hurt more than cutting similar branches elsewhere. The effect should survive moving the receiver.",
+  "control": "Grow the same tissue, exchange the source faces, then move the two listening sites. Compare cuts of similar age and activity. Restore every connection and check the original response.",
+  "procedure": "Compare three source placements. Delay either pulse by two ticks. Then test three and four ticks from rest. Repeat the promising placement with twelve new material seeds.",
+  "limits": "One spring mesh. The measured outcome is a difference between two signals. We have no evidence here of a learned choice or a better reach. Distance from each cut to the receiver remains uncontrolled.",
+  "parts": [
+    "Kraken",
+    "Mendel",
+    "Pandora",
+    "Cajal"
+  ],
+  "related": [
+    "genesis-address",
+    "kraken-moire"
+  ],
+  "sources": [
+    "log/2026-12-19/0211-kraken-boundary.md",
+    "log/2026-12-19/0211-kraken-summary.json",
+    "log/2026-12-19/0211-kraken-reserve.json",
+    "pandora/k19_faces.py",
+    "pandora/k19_audit.py",
+    "pandora/k19_docks.py",
+    "pandora/k19_reserve.py"
+  ],
+  "source_revision": "e5ac5c1103c2741dbef0d99105bf623feab87c6c",
+  "claims": [
+    [
+      "Source placement",
+      "1 of 3",
+      "Only the Y placement passed all four comparisons on average."
+    ],
+    [
+      "First receiver",
+      "6 of 12",
+      "On new material, six tissues passed both delays at both test intervals."
+    ],
+    [
+      "Alternate receiver",
+      "0 of 12",
+      "After moving the listening sites, no tissue passed all four. Growth and cut locations were identical."
+    ]
+  ],
+  "observe": "The placement that grew the most extra branches near the meeting point performed poorly on both timing tests.",
+  "try": "Compare the two listening sites before deciding which branch a swimmer should keep."
+}

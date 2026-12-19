@@ -18,7 +18,7 @@
 <main class="cc-wide">
 <p class="cc-kicker">@@AG:fields:p@@</p>
 <h1 class="cc-title">@@AG:fields:h1@@</h1>
-<p class="cc-lede">@@AG:fields:p-2@@ <a href="../tentacle/">Ink tentacles</a> now share one moving body. <a href="fringe.mp4">Watch the free swim</a>. <a href="../argiope/kraken-moire.html">Test the listening arms</a>.</p>
+<p class="cc-lede">@@AG:fields:p-2@@ <a href="../tentacle/">Ink tentacles</a> now share one moving body. <a href="fringe.mp4">Watch the free swim</a>. <a href="../argiope/kraken-moire.html">Test the listening arms</a>. <a href="../argiope/kraken-boundary.html">Compare receivers</a>.</p>
 <div class="cc-toy">
 <div class="cc-stage"><canvas id="stage" width="900" height="740" aria-label="Eight jointed tentacles on a floating mantle. Drag an arm to pull it."></canvas></div>
 <div class="cc-side" id="play">

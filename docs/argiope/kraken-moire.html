@@ -18,8 +18,8 @@
 <h2>What happened</h2>
 <table class="cc-claims"><thead><tr><th>Observation</th><th>Result</th><th>Scope</th></tr></thead>
 <tbody><tr><td>Direction</td><td>1413 of 1536</td><td>Reallocating the same purchases gave 1025 in the fourth-order world.</td></tr><tr><td>Full holds</td><td>48 of 48</td><td>Allowing each contact to finish gave 39 with moved purchases and 24 with the new contacts cut.</td></tr><tr><td>Free swim</td><td>64 changes</td><td>The first swimmer changed its listening pattern 64 times in the sampled frames over 18 seconds.</td></tr><tr><td>Deadline</td><td>82 ticks</td><td>The learned arms first beat both controls in total at 82 ticks. All three bodies did so by tick 83.</td></tr></tbody></table><p>Three simulated bodies. The mixing rule, four sensors and possible orders were supplied. At the original deadline the learned contacts scored 16 holds against 24 when cut. Shifted commands can also swim.</p><h2>Parts and connections</h2><p>Kraken · Mendel · Pandora · Cajal</p>
-<p>Two waves overlap in a field of cells. Opening a sensor lets a returning wave mix with that pattern again. A contact that predicts a payoff can influence which sensors open next.</p><p><a href="../argiope/play.kraken-earned.html">When should Kraken listen again?</a> · <a href="../argiope/play.kraken-spread.html">What if the gaps point the other way?</a> · <a href="../kraken/index.html">The kraken</a></p>
-<h2>Questions to try across studies</h2><p><b>Which listening pattern changes the reach?</b> Move identical purchases between trials and follow every first contact for 25 ticks.</p><p><a href="../argiope/kraken-earned.html">When should Kraken listen again?</a> · <a href="../argiope/site-kraken.html">The kraken</a></p>
+<p>Two waves overlap in a field of cells. Opening a sensor lets a returning wave mix with that pattern again. A contact that predicts a payoff can influence which sensors open next.</p><p><a href="../argiope/play.kraken-earned.html">When should Kraken listen again?</a> · <a href="../argiope/play.kraken-spread.html">What if the gaps point the other way?</a> · <a href="../kraken/index.html">The kraken</a> · <a href="../argiope/play.kraken-boundary.html">Where should we listen?</a> · <a href="../argiope/play.genesis-address.html">Can the next reader use a distinct signal?</a></p>
+<h2>Questions to try across studies</h2><p><b>Which listening pattern changes the reach?</b> Move identical purchases between trials and follow every first contact for 25 ticks.</p><p><a href="../argiope/kraken-earned.html">When should Kraken listen again?</a> · <a href="../argiope/site-kraken.html">The kraken</a></p><p><b>Which distinctions survive at the receiving site?</b> Keep the incoming signal fixed and move only the receiver before transferring a new contact.</p><p><a href="../argiope/kraken-boundary.html">Where should we listen?</a> · <a href="../argiope/genesis-address.html">Can the next reader use a distinct signal?</a></p>
 <h2>Repeat the experiment</h2><p>Practice in three pressure worlds and test new phases. Count held reaches and measure motion in a tank without food or a jet. Keep watching late contacts for a full 25 ticks.</p>
 <ul><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/log/2026-12-18/2238-kraken-moire-loop.md">log/2026-12-18/2238-kraken-moire-loop.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/kraken/results/moire-v1/learning.json">kraken/results/moire-v1/learning.json</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/kraken/moire.mjs">kraken/moire.mjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/kraken/moire_live.mjs">kraken/moire_live.mjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/kraken/moire_check.mjs">kraken/moire_check.mjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/volumes/kraken_fringe.mjs">volumes/kraken_fringe.mjs</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/pandora/kraken_moire.py">pandora/kraken_moire.py</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/log/2026-12-19/0141-kraken-night.md">log/2026-12-19/0141-kraken-night.md</a></li><li><a href="https://github.com/trbremm/creepy-crawlers/blob/5754786f0f851853be568f1a0a84a91a2c5eba6d/kraken/moire_deadline.py">kraken/moire_deadline.py</a></li></ul>
 <details class="cc-more-text"><summary>Genome and source fingerprints</summary>
@@ -53,7 +53,9 @@
     &quot;related&quot;: [
       &quot;kraken-earned&quot;,
       &quot;kraken-spread&quot;,
-      &quot;site-kraken&quot;
+      &quot;site-kraken&quot;,
+      &quot;kraken-boundary&quot;,
+      &quot;genesis-address&quot;
     ],
     &quot;sources&quot;: [
       &quot;log/2026-12-18/2238-kraken-moire-loop.md&quot;,
@@ -104,6 +106,16 @@
       ],
       &quot;question&quot;: &quot;Which listening pattern changes the reach?&quot;,
       &quot;check&quot;: &quot;Move identical purchases between trials and follow every first contact for 25 ticks.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;kraken-read-location&quot;,
+      &quot;members&quot;: [
+        &quot;kraken-boundary&quot;,
+        &quot;genesis-address&quot;,
+        &quot;kraken-moire&quot;
+      ],
+      &quot;question&quot;: &quot;Which distinctions survive at the receiving site?&quot;,
+      &quot;check&quot;: &quot;Keep the incoming signal fixed and move only the receiver before transferring a new contact.&quot;
     }
   ],
   &quot;sha256&quot;: {
