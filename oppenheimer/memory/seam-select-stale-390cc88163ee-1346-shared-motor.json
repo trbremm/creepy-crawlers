@@ -1,0 +1,13 @@
+{
+  "topic": "seam-select-stale",
+  "intent": "Can a nonmatching append expose an unchanged address?",
+  "intervention": "Append an opposite-side toggle for each requested event. Shift the relative cue or leave it stale. Disconnect transport or cut motor output.",
+  "observation": "540/540 shifted answers complete. Stale cues scored 204/540 entirely from identical adjacent answers. Disconnect gave newest 540/540 and requested 0. Motor cut gave all null.",
+  "interpretation": "An opposite-side append defeats newest-only retrieval. Distinguish stale position by requiring unequal adjacent answer triples.",
+  "uncertainty": "Paired frozen synthetic streams at lengths 10, 14 and 21. Supplied segmentation and ideal propagation.",
+  "next_test": "Perturb transport on the 336 distinguishing pairs and count missing versus wrong replies.",
+  "audience": "Insight and Pandora",
+  "outcome": "open",
+  "source": "log/2026-12-19/1346-shared-motor.md",
+  "revision": "390cc88163ee844460a6f0c855e4151a34bf2053"
+}
