@@ -18,7 +18,9 @@ export function relay(g,sites,saved,cut={}){
     const difference=near[0].map((x,i)=>(x-near[1][i])/2);
     return {near,common,difference};
   }
-  return {step,save:field.save};
+  // Read signed displacements after a tick. This tap never excites the mesh.
+  const indices=Array.from({length:mesh.shape.reduce((a,b)=>a*b)},(_,i)=>i);
+  return {step,save:field.save,inspect:()=>field.displacement(indices)};
 }
 
 export function cord(g,saved,cut={}){
@@ -72,6 +74,6 @@ export function cord(g,saved,cut={}){
     return {common:Math.hypot(...b.common),opposed:Math.hypot(...b.difference),
             error:Math.hypot(...errors.flat())};
   }
-  return {advance,read:i=>cut.silent?undefined:s.back[i],
+  return {advance,inspect:()=>[up,upper,down].map(r=>r.inspect()),read:i=>cut.silent?undefined:s.back[i],
           save:()=>({local:structuredClone(s),choice:upper.save(),motor:down.save(),sense:up.save()})};
 }

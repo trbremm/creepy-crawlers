@@ -84,7 +84,7 @@ export function create(board,experience,saved,cut={}){
     const turn=cycle(sample),first=turn.next();
     return first.done?first.value:turn.next().value;
   }
-  return {step,cycle,save:()=>({local:structuredClone(local),organ:organ.save(),
+  return {step,cycle,inspect:paint?.inspect,save:()=>({local:structuredClone(local),organ:organ.save(),
                           ...(impulse?{impulse:impulse.save()}:{}),...(ears?{ears:ears.save()}:{}),
                           ...(paint?{ink:paint.save()}:{} )})};
 }

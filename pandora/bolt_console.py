@@ -92,6 +92,7 @@ class Session:
         self.updated=0.
         self.mode=''
         self.rows=[]
+        self.sequence=0
         self.file=None
         self.partner=None
 
@@ -109,11 +110,12 @@ class Session:
                 status='Waiting for telemetry'
             brain='cord' if self.cord else 'chorus' if self.chorus else 'gland' if self.gland else 'original'
             return dict(busy=self.busy,status=status,mode=self.mode,rows=self.rows[:],level=self.level,brain=brain,
-                        file=self.file,devices={k:f'{v.name} / {v.address}' for k,v in self.devices.items()})
+                        sequence=self.sequence,file=self.file,devices={k:f'{v.name} / {v.address}' for k,v in self.devices.items()})
 
     def add(self,row):
         with self.lock:
-            self.rows.append(row)
+            self.sequence+=1
+            self.rows.append(dict(row,received=time.monotonic()))
             del self.rows[:-600]
             self.updated=time.monotonic()
             if not self.stop.is_set():
@@ -281,6 +283,27 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid():
             return self.reply(403,{})
+        if self.path=='/example':
+            data=(ROOT/'sphero/chronos-example.json.gz').read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Content-Encoding','gzip')
+            self.send_header('Content-Length',str(len(data)))
+            self.end_headers()
+            return self.wfile.write(data)
+        if self.path.startswith('/view?'):
+            # Skip already displayed frames. Keep /state for full snapshots.
+            cursors=self.path[6:].split(',')
+            if len(cursors)!=2 or not all(v.isdecimal() and len(v)<16 for v in cursors):
+                return self.reply(400,{})
+            snap=self.server.session.snapshot()
+            for key,cur in zip(('yin','yang'),cursors):
+                b=snap[key]
+                b['count']=len(b['rows'])
+                first=b['sequence']-b['count']
+                b['first']=max(first,int(cur)) if int(cur)<=b['sequence'] else first
+                b['rows']=b['rows'][b['first']-first:]
+            return self.reply(200,snap)
         if self.path=='/state':
             return self.reply(200,self.server.session.snapshot())
         if self.path=='/':

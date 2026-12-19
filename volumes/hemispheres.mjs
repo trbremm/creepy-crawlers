@@ -85,5 +85,5 @@ export function pair(g,practice,cut={},saved){
     }
     return out;
   }
-  return {step,save:()=>({state:structuredClone(s),brains:brains.map(b=>b.save()),cord:spine?.save()})};
+  return {step,inspect:spine?()=>[...spine.inspect(),...brains.map(b=>b.inspect())]:undefined,save:()=>({state:structuredClone(s),brains:brains.map(b=>b.save()),cord:spine?.save()})};
 }

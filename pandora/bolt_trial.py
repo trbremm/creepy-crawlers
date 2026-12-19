@@ -175,6 +175,7 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
                     command['mind']['lamp']=lamps.update(command['mind']['ink'],command['speed']>0)
                 if observe:
                     observe(dict(frame=frame,t=sample['t'],position=sample['position'],
+                                 heading=command['heading'],reconnected=bool(sample.get('reconnected')),
                                  acceleration=sample['accelerometer'],attitude=sample['attitude'],
                                  gyroscope=sample.get('gyroscope'),
                                  velocity=math.hypot(*sample['velocity']),

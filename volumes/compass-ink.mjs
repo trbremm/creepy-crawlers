@@ -86,7 +86,7 @@ export function ink(board,cut={},saved){
     return {id,rgb,line,color,reward:s.reward,peer:!!peer&&!cut.deaf,
             surprise:Math.hypot(...residual)};
   }
-  return {mark,listen:drive=>{s.drive=drive.slice();},feedback:memory.feedback,
+  return {mark,inspect:hand.inspect,listen:drive=>{s.drive=drive.slice();},feedback:memory.feedback,
           gap:()=>{memory.gap();s.eligibility=[];s.echo.fill(0);},
           save:()=>({state:structuredClone(s),hand:hand.save(),memory:memory.save()})};
 }

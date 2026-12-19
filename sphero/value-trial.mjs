@@ -12,7 +12,18 @@ export function createController(){
     for(const brain of state.brains)brain.ears.transfer=structuredClone(transfer);
     organ=pair(board,practice,options,state);
   }
-  const controller=sample=>organ.step(sample);
+  const controller=sample=>{
+    const command=organ.step(sample);
+    if(board.cord&&organ.inspect){
+      // Signed 8-bit values with a per-field scale. No state feeds back.
+      command.mind.fields=organ.inspect().map(values=>{
+        const peak=Math.max(...values.map(Math.abs));
+        const bytes=Buffer.from(values.map(x=>peak?Math.round(127*x/peak):0));
+        return [peak,bytes.toString('base64')];
+      });
+    }
+    return command;
+  };
   controller.traceMind=true;
   return controller;
 }

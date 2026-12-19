@@ -1,59 +1,128 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="token" content="__TOKEN__"><title>Yin + Yang · Chronos</title>
+<meta name="token" content="__TOKEN__"><title>Yin + Yang · Neural observatory</title>
 <link rel="stylesheet" href="/style/pyro.css"><link rel="stylesheet" href="/style/site.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui}
-main{width:min(1120px,94%);margin:3vh auto}header,nav,.line,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header,.line{justify-content:space-between}h1{font:normal 2.4rem Georgia;margin:0}small,output,[data-id="status"]{font:600 13px monospace;letter-spacing:.04em}
-[data-id="status"]{overflow-wrap:anywhere}nav{margin:20px 0;gap:8px}button,select{font:600 15px system-ui;padding:.8em 1.25em;border-radius:9px;border:1px solid var(--dim);background:var(--panel);color:var(--ink);cursor:pointer}
-select{min-width:0;flex:1}button:disabled,select:disabled{opacity:.5;cursor:default}[data-id="start"]{background:#236453;color:#fff}[data-id="stop"]{background:#9e4126;color:white}
-label{min-width:200px;flex:1;padding:0 6px}input{min-width:70px;width:80px;flex:1;accent-color:#236453}
-.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
-section{min-width:0;background:var(--panel);padding:20px;border-radius:16px;border:1px solid var(--line)}
-canvas{display:block;width:100%}[data-id="path"]{height:clamp(300px,54vh,600px);margin:12px 0;border-radius:10px}
-.line{font:1.3rem Georgia}[data-id="channels"]{display:grid;grid-template-rows:repeat(7,1fr);height:calc(100% - 34px);margin-top:12px;gap:8px}
-.strip{display:grid;grid-template-columns:82px 1fr 84px;gap:6px;align-items:center;font:14px system-ui}
-.strip output{text-align:right;font-size:12px}.strip canvas{height:42px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}[data-id="path"]{height:32vh}section{padding:14px}nav{margin:12px 0}label{flex-basis:100%}button,select{padding:.75em}[data-id="channels"]{gap:1px}.strip canvas{height:30px}h1{font-size:1.8rem}}
-#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.layout{grid-template-columns:1fr;gap:12px}
-#all{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
-#both{background:#236453;color:white}#halt{background:#9e4126;color:white}
-[data-id="path"]{height:30vh;min-height:180px}
-[data-id="channels"]{gap:2px;height:auto}.strip canvas{height:27px}
-nav{margin:10px 0}label{flex-basis:100%}section{padding:14px}
-@media(max-width:850px){#pair{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body[data-cc]{margin:0;color-scheme:dark;background:#07121d;color:#e3edf6;font:14px/1.35 "Segoe UI",sans-serif;--line:#253d50;--soft:#95aabf;--blue:#77e6fc;--gold:#ffba72;--mono:ui-monospace,Consolas,monospace}
+main{width:min(1850px,100%);margin:auto;padding:0 clamp(12px,2vw,36px) 14px}
+header,nav,.row,.switch,.tools,.playback,.machine,.keys,.meta{display:flex;align-items:center;gap:8px}
+header{height:68px;border-bottom:1px solid var(--line);gap:14px}
+.brand{font:normal 26px Georgia;letter-spacing:-.7px;white-space:nowrap}
+.mark{width:32px;height:32px}
+.spacer{flex:1}
+small,.tiny,.keys,.read,.meta,output,.tag{font:12px var(--mono);color:var(--soft)}
+.tiny,.tag{font-size:11px;letter-spacing:1.35px;text-transform:uppercase}
+button,select{background:#102334;color:#c5d6e5;border:1px solid #2a4359;border-radius:6px;cursor:pointer;font:600 13px "Segoe UI",sans-serif;height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;padding:0 9px}
+button i{display:flex}button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button:hover:enabled,select:hover:enabled{color:white;background:#1a3850;border-color:#6292b1}
+button:disabled,select:disabled{opacity:.42;cursor:default}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button.square{padding:0}
+#halt,[data-id=stop]{color:#ff9794;border-color:#643b43;background:#321f2b}
+#both{background:#a5e8d4;border-color:#a5e8d4;color:#082926}
+.switch{border:1px solid var(--line);border-radius:7px;gap:1px;padding:2px;background:#06111b}
+.switch button{border:0;background:transparent;height:27px;color:var(--soft);font-size:12px}
+.switch [aria-pressed=true]{background:#244159;color:#f1fbff;box-shadow:inset 0 0 0 1px #36536b}
+#notice{color:#ffd08c;font:12px var(--mono);margin:0}
+#notice:not(:empty){padding:8px}
+.tools{min-height:54px;gap:12px;flex-wrap:wrap}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:12px}
+.panel{min-width:0;background:linear-gradient(150deg,#102235,#0a1927 70%);border:1px solid var(--line);border-radius:12px;position:relative;display:flex;flex-direction:column;overflow:hidden}
+#yin{--accent:var(--blue)}#yang{--accent:var(--gold)}
+.machine{padding:12px 14px;min-height:60px;border-bottom:1px solid var(--line)}
+h2,h3{margin:0;color:#e6f4ff;font:600 16px "Segoe UI",sans-serif}
+h2{font:normal 28px Georgia;color:var(--accent)}
+.machine .tag{font-size:10px}
+.status{color:var(--soft);font-size:12px;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.status.on{color:#82efcc}
+.status:before,.led:before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:2px}
+.led{color:#90ddc9}
+[data-id=settings]{position:absolute;top:54px;right:9px;z-index:3;border:1px solid #39536a;border-radius:9px;background:#102234;box-shadow:0 12px 40px #03080dc9;padding:14px;width:min(290px,95%)}
+[hidden]{display:none!important}
+label{display:flex;align-items:center;gap:8px;color:#c2d5e6;font-size:13px}
+label+label{margin-top:10px}
+select,input[type=range]{min-width:0;flex:1}
+input[type=range]{accent-color:var(--accent,#92c6e8);cursor:pointer;height:16px}
+select{max-width:72%;margin-left:auto}
+canvas{display:block;width:100%;min-height:0}
+.blueprint,.plot{position:relative;flex:1;min-height:440px;background-image:linear-gradient(#38648a1c 1px,transparent 1px),linear-gradient(90deg,#38648a1c 1px,transparent 1px);background-size:22px 22px}
+.blueprint canvas,.plot canvas{position:absolute;height:100%;inset:0}
+.blueprint canvas{touch-action:pan-y;cursor:grab}
+.blueprint canvas:active{cursor:grabbing}
+.read{padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;gap:6px;align-items:center}
+.read b{font-weight:normal;color:var(--accent)}
+#center .machine{justify-content:space-between}
+.plot{min-height:240px;background:#081727}
+.legend{display:flex;gap:12px;font:12px var(--mono)}
+.yin{color:var(--blue)}.yang{color:var(--gold)}
+.stats{padding:10px 14px 14px;border-top:1px solid var(--line)}
+.stats .row{justify-content:space-between;margin-bottom:8px}
+#balance{height:124px}
+#tip{font:12px/1.4 var(--mono);color:#aac1d4;min-height:34px}
+.meta{justify-content:space-between;padding:8px 12px;background:#091825;font-size:11px}
+.playback{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;gap:14px}
+#clock{white-space:nowrap}
+#time{flex:1;min-width:60px}
+#layer{max-width:96px}
+#caption{color:#bfd2e1;font:12px var(--mono)}
+.stage{height:calc(100dvh - 200px);min-height:574px;max-height:1020px}
+.keys{gap:16px}
+@media(max-width:1140px){.subtitle,.keys,.machine .tag{display:none}.stage{gap:6px}.machine{padding:10px;gap:5px}.tools{gap:7px}.status{font-size:11px}.read{padding:9px 7px}.brand{font-size:22px}}
+@media(max-width:940px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));height:auto;max-height:none;gap:10px}#center{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1.2fr 1fr}.plot{min-height:260px;grid-row:1/4}.stats{border-top:0}#center .machine{grid-column:2;min-height:40px}.meta{grid-column:1;grid-row:4}.blueprint{min-height:480px}header{gap:7px}.playback{position:sticky;bottom:0;background:#07121d;z-index:4;padding:9px 0}.tools{padding:7px 0}.tools .tiny{display:none}#caption{display:none}}
+@media(max-width:680px){header{height:auto;flex-wrap:wrap;padding:9px 0}.brand{font-size:21px}.mark{width:25px;height:25px}header nav{width:100%;justify-content:space-between}#source{margin-left:auto}.stage{display:flex;flex-direction:column}#center{order:-1;display:flex}.plot{min-height:300px}#center .stats{display:none}.blueprint{min-height:520px}.tools{justify-content:space-between}.tools .spacer,.tools .help{display:none}.playback{gap:6px}#clock{font-size:11px}#layer{width:58px}.machine .tag{display:inline}.tools label{font-size:11px}.switch button{padding:0 6px}}
+@media(max-width:940px){.blueprint{flex:none;height:500px}.plot{height:300px}#center{grid-template-rows:auto 1fr auto auto}}
+@media(max-width:680px){#network{width:100%}#network button{flex:1}.tools{gap:5px}.tools label{flex:1}.blueprint{height:520px}#center .stats{display:block}#balance{height:124px}#center .machine{flex:none}.plot{flex:none}.tools .help{display:none}.stage{min-height:0}}
+@media(min-width:941px) and (max-height:775px){
+header{height:52px}.tools{min-height:44px}.stage{height:calc(100dvh - 154px);min-height:502px}
+.machine{min-height:48px;padding:7px 10px}.blueprint{min-height:410px}.read{padding:7px 10px}.playback{margin-top:7px;padding-top:7px}
+.plot{min-height:176px}.stats{padding:8px 12px}.stats .row{margin-bottom:3px}.meta{padding:5px 10px}
+}
+@media(max-width:680px){
+#center{display:contents}#center .machine,#center .plot,#center .meta{order:-1}
+#center .machine{border:1px solid var(--line);border-radius:8px 8px 0 0;margin-bottom:-10px}
+#center .meta{margin-top:-10px}#center .stats{order:3}#center .plot{height:220px;min-height:220px}
+header{position:sticky;top:0;z-index:5;background:#07121d}
+}
 </style></head>
-<body data-cc="bare"><main>
-<nav id="all"><button id="scan">Scan</button><button id="both" disabled>Start both</button><button id="halt">Stop both</button><button id="restart" title="Stop both runs and restart the local server">Restart server</button><small id="notice" role="status"></small></nav>
-<div id="pair"><article id="yin"><header><h1>Yin <small> / BOLT</small></h1><span data-id="status" role="status">Connecting</span></header>
-<nav aria-label="BOLT controls">
-<select data-id="brain" aria-label="Yin brain" disabled><option value="original">Chronos</option><option value="gland">Gland</option><option value="chorus">Chorus</option><option value="cord">Compass Cord</option></select>
-<select data-id="device" aria-label="BOLT" disabled><option>Select BOLT</option></select>
-<button data-id="start" disabled>Start</button><button data-id="stop" disabled>Stop</button>
-<label>Motor <input type="range" min="0" max="255" value="255" data-id="level"><output data-id="units">255</output></label>
-</nav>
-<div class="layout"><section>
-<div class="line">Estimated path <small data-id="scale"></small></div>
-<canvas data-id="path" aria-label="Path from onboard locator, forward up"></canvas>
-<div class="line"><small data-id="position">Awaiting locator</small><output data-id="time">0.0 s</output></div>
-</section><section>
-<div class="line">Senses <output data-id="action">Idle</output></div>
-<div data-id="channels"></div></section></div></article>
-<article id="yang"><header><h1>Yang <small> / SPRK+</small></h1><span data-id="status" role="status">Connecting</span></header>
-<nav aria-label="SPRK+ controls">
-<select data-id="brain" aria-label="Yang brain" disabled><option value="original">Chronos</option><option value="gland">Gland</option><option value="chorus">Chorus</option><option value="cord">Compass Cord</option></select>
-<select data-id="device" aria-label="SPRK+" disabled><option>Select SPRK+</option></select>
-<button data-id="start" disabled>Start</button><button data-id="stop" disabled>Stop</button>
-<label>Motor <input type="range" min="0" max="255" value="255" data-id="level"><output data-id="units">255</output></label>
-</nav>
-<div class="layout"><section>
-<div class="line">Estimated path <small data-id="scale"></small></div>
-<canvas data-id="path" aria-label="Path from onboard locator, forward up"></canvas>
-<div class="line"><small data-id="position">Awaiting locator</small><output data-id="time">0.0 s</output></div>
-</section><section>
-<div class="line">Senses <output data-id="action">Idle</output></div>
-<div data-id="channels"></div></section></div></article></div></main>
-<script src="/style/site.js"></script><script src="/console.js"></script>
-</body></html>
+<body data-cc="bare" data-cc-more="off"><main>
+<header>
+<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffba72"/><path d="M20 2a18 18 0 0 0 0 36 9 9 0 0 0 0-18 9 9 0 0 1 0-18" fill="#77e6fc"/><g fill="#07121d"><circle cx="20" cy="11" r="3"/><circle cx="20" cy="29" r="3"/></g></svg>
+<div class="brand">Yin &amp; Yang</div><span class="tiny subtitle">Neural observatory</span>
+<div class="spacer"></div>
+<div class="switch" id="source"><button id="live" aria-pressed="true">Live</button><button id="example" aria-pressed="false">Simulation</button></div>
+<nav aria-label="Physical robots">
+<button id="scan" data-icon="scan" title="Scan for robots">Scan</button>
+<button id="both" data-icon="play" disabled>Start both</button>
+<button id="halt" data-icon="stop">Stop both</button>
+<button id="restart" class="square" data-icon="restart" title="Stop both and restart server" aria-label="Restart server"></button>
+</nav></header>
+<div id="notice" role="status"></div>
+<div class="tools"><span class="tiny">Network</span>
+<div class="switch" id="network"><button aria-pressed="true">Sensory</button><button aria-pressed="false">Choice</button><button aria-pressed="false">Motor</button><button aria-pressed="false" title="Left light organ">Light L</button><button aria-pressed="false" title="Right light organ">Light R</button></div>
+<label>Slice <input id="layer" type="range" min="0" max="7" value="0"><output id="depth">All</output></label>
+<button class="square" data-icon="reset" id="reset" title="Reset rotation and slice" aria-label="Reset view"></button>
+<span class="spacer"></span><span class="keys">Drag to rotate · Point to inspect</span><span class="tiny led" id="mode">Connecting</span>
+</div>
+<div class="stage">
+<template id="robot"><article class="panel">
+<div class="machine"><h2></h2><span class="tag"></span><span class="spacer"></span><span class="status" data-id="status"></span>
+<button class="square" data-id="start" data-icon="play" disabled></button><button class="square" data-id="stop" data-icon="stop" disabled></button><button class="square" data-id="gear" data-icon="gear" aria-expanded="false"></button></div>
+<div data-id="settings" hidden><label>Brain<select data-id="brain" disabled><option value="original">Chronos</option><option value="gland">Gland</option><option value="chorus">Chorus</option><option value="cord">Compass Cord</option></select></label>
+<label>Device<select data-id="device" disabled></select></label>
+<label>Motor<input type="range" min="0" max="255" value="255" data-id="level"><output data-id="units">255</output></label></div>
+<div class="blueprint"><canvas data-id="mesh" tabindex="0"></canvas></div>
+<div class="read"><b data-id="action">Waiting</b><span data-id="cell"></span></div>
+</article></template>
+<section id="center" class="panel">
+<div class="machine"><h3>Estimated paths</h3><span class="legend"><span class="yin">● Yin</span><span class="yang">◆ Yang</span></span></div>
+<div class="plot"><canvas id="path" aria-label="Both locator paths aligned to a common start and own heading"></canvas></div>
+<div class="meta"><span>Own origins · forward ↑</span><output id="scale"></output></div>
+<div class="stats"><div class="row"><h3>Hemispheres</h3><small>Last vote</small></div>
+<canvas id="balance" aria-label="Private votes and combined decision, common and opposing motor waves"></canvas>
+<div id="tip">Point to a signal or a node for details.</div></div></section>
+</div>
+<div class="playback"><button id="pause" class="square" data-icon="pause" aria-label="Freeze display" title="Freeze display only"></button><output id="clock"></output>
+<input id="time" type="range" min="0" max="1000" value="1000" aria-label="Review telemetry">
+<button id="edge" data-icon="edge">Latest</button><span id="caption"></span></div>
+</main><script src="/style/pyro.js"></script><script src="/style/site.js"></script><script src="/console.js"></script></body></html>

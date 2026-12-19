@@ -63,5 +63,6 @@ export function develop({gene:g,tissue:mesh,receptors,sites,motors}, saved) {
     });
     memory.lessons++;
   }
-  return {look,practice,express,reinforce,save:()=>structuredClone(memory)};
+  const sites3d=Array.from({length:mesh.shape.reduce((a,b)=>a*b)},(_,i)=>i);
+  return {look,practice,express,reinforce,inspect:()=>hand.displacement(sites3d),save:()=>structuredClone(memory)};
 }

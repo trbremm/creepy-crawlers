@@ -1,3 +1,4 @@
+import base64
 import unittest
 from .bolt_trial import controller
 from .compass import Arena
@@ -29,6 +30,10 @@ class CordPort(unittest.TestCase):
                         context=(mind['chorus'].get('outcome') or {}).get('context')
                         if context and context['base']!=context['rate']:
                             seen.add('pressure')
+                    self.assertEqual(len(mind['fields']),5)
+                    for peak,packet in mind['fields']:
+                        self.assertGreaterEqual(peak,0)
+                        self.assertEqual(len(base64.b64decode(packet)),175)
                     ink=mind['ink']
                     self.assertTrue(ink['peer'] and mind['other']['ink']['peer'])
                     for k in ('line','color','rgb'):
