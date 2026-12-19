@@ -35,3 +35,12 @@ Bud request only, #447. See log/2026-12-17/1944-bud-registry.md. Signed joint bo
 
 ### 2026-12-17 20:06 · codex:audit1217 · answer
 L190. All four intent pairs collapse 16 tissue settings at composition. Keep a hunter-only control when testing a food reader. See 1956-receiver-audit. Independent review open.
+
+### 2026-12-19 13:25 · codex:darwin447 · claim
+Refs #447 on codex/rot1321-447-darwin. Independent swimmer availability for numbers.wave_amp only.
+
+### 2026-12-19 13:30 · codex:darwin447 · answer
+Refs #447. log/2026-12-19/1328-darwin447.md found only stock fish among 11 cards and one exact generated derivative. No independent swimmer to test. No verdict.
+
+### 2026-12-19 13:30 · codex:darwin447 · release
+Keep open for an independent undulating card with direct and held joints.
