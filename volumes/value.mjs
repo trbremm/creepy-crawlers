@@ -29,11 +29,15 @@ export function develop({value:g,leaf},cells,saved){
     const row=s.last===null?[1,2]:cells[+s.last][bin(g,s.age)];
     return [(s.left===null||s.left>0)&&!s.pending?g.cost:1,Math.min(1,row[0]/row[1]+doubt),g.unknown];
   }
-  function choose(doubt=0,returning){
+  function pressure(doubt=0,returning){
     const loss=losses(doubt);
     field.pulse(sites,loss.map((l,i)=>1-l+(returning?.[i]??0)),outputs);
     field.step({});
     const drive=field.displacement(outputs);
+    return {drive,loss};
+  }
+  function choose(doubt=0,returning){
+    const {drive,loss}=pressure(doubt,returning);
     const i=drive.indexOf(Math.max(...drive));
     return {action:['ask','reuse','wait'][i],loss,drive,answer:s.last,left:s.left};
   }
@@ -47,5 +51,5 @@ export function develop({value:g,leaf},cells,saved){
     s.pending=false;
     if(answer!==null){s.last=answer;s.age=0;}
   }
-  return {choose,spend,hear,discard:()=>{s.pending=false;},tick:()=>s.age++,save:()=>structuredClone(s)};
+  return {pressure,choose,spend,hear,discard:()=>{s.pending=false;},tick:()=>s.age++,save:()=>structuredClone(s)};
 }

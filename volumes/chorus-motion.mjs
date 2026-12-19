@@ -140,7 +140,7 @@ export function motion(g,leaf,saved,cut={}){
     s.heading=g.motor.angles[i];
     s.pending={leaf,i,position:position?.slice()??null};
   }
-  function hear(answer,position){
+  function hear(answer,position,writeGain=1){
     const pending=s.pending;
     s.pending=null;
     if(!pending)return;
@@ -181,6 +181,8 @@ export function motion(g,leaf,saved,cut={}){
         rate=Math.min(1,rate*(1+g.returns.depth*credit));
         evidence.context={measured,forecast,credit,base,rate};
       }
+      if(writeGain!==1)rate=Math.min(1,rate*writeGain);
+      if(evidence&&writeGain!==1)evidence.effectiveRate=rate;
       achieved.forEach((value,i)=>{
         cell.conductance[i]+=rate*(value-cell.conductance[i]);
       });

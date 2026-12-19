@@ -8,6 +8,13 @@ def write():
 
 
 def grow(card):
+    if card.get('format')=='compass-symphony-1':
+        if card!=symphony():
+            raise ValueError('Invalid Symphony genome')
+        base=grow(card['parent'])
+        mesh=dict(base['bridge'],ports=[])
+        base['symphony']=dict(card['organ'],mesh=mesh,tree=_tree(mesh,card['organ']['families']))
+        return base
     if card.get('format')=='compass-persistence-1' and card==persistence():
         base=grow(card['parent'])
         base['body']['ears']['returns'].update(card['read'])
@@ -109,3 +116,35 @@ def tide():
 def persistence():
     return dict(format='compass-persistence-1',parent=tide(),
                 read=dict(relative=True,prior=.0001,width=.011,pitch=.014))
+
+
+
+def symphony():
+    # Coordinates are independent signed paths on a Voice face.
+    return dict(format='compass-symphony-1',parent=persistence(),
+                organ=dict(horizons=[1,3,6],history=5,learning=.19,ridge=.035,
+                           speedScale=.32,velocityScale=.15,decay=.28,trust=.04,strain=.75,
+                           families=[[0,1,2,3,13],[4,5,6,11,12],[7,8,9,10],
+                                     [14,15,16],[17,18,19,20,25],[21,22,23,24]],
+                           branch=.28,contacts=[0,4,6,8,2,10,11,7,5],
+                           coupling=.23,drive=2.4,turn=.85,write=.65,
+                           attention=.6,forecast=.9,observation=.6))
+
+
+def _tree(mesh,families):
+    # Eight sites per node as in curved recall. Each sibling has its
+    # own attachment corner. Only the six family cubes touch the root.
+    count=sum(map(len,families))
+    root=count+len(families)
+    edges=[]
+    for i in range(8*(root+1)):
+        for mask in (1,2,4):
+            if not (i&mask):
+                edges.append([i,i+mask,0,0])
+    for j,family in enumerate(families):
+        stem=8*(count+j)
+        for corner,leaf in enumerate(family):
+            edges.append([8*leaf+4,stem+corner,1,0])
+        edges.append([stem+7,8*root+j,1,1])
+    return dict(mesh,shape=[2,2,2*(root+1)],edges=edges,substeps=5,
+                lateral=.11,axial=.21,restore=.095,damping=.76)
