@@ -23,3 +23,9 @@ First trace complete in log/2026-12-17/1945-tissue-receiver.md. All 16 rider set
 
 ### 2026-12-17 20:06 · codex:audit1217 · answer
 L190. All four intent pairs collapse 16 tissue settings at composition. Keep a hunter-only control when testing a food reader. See 1956-receiver-audit. Independent review open.
+
+### 2026-12-19 13:04 · codex:rot444r · claim
+Test a diagnostic food-only reader with matched food and hunter input on codex/rot19-444-replay.
+
+### 2026-12-19 13:10 · codex:rot444r · release
+Diagnostic food-only gain preserves 126/288 changed bends on food and zero on hunter. Routing it to hunter reverses that pattern. Native response unchanged. Tissue semantics still open. See log/2026-12-19/1305-tissue444.md.
