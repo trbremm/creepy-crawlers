@@ -325,6 +325,10 @@ if(['omission','silentLong','missingGrip','ghost'].includes(job)){
   const {run}=await import('../cajal/omission.mjs');
   run({id,school,sea,folder,job});
 }
+if(job==='wave'||job==='waveFilm'){
+  const {run}=await import('../cajal/grove_wave_swim.mjs');
+  run({id,sea,folder,trial,film:job==='waveFilm'});
+}
 if(job==='grove'){
   const {run}=await import('../cajal/grove_swim.mjs');
   run({id,sea,folder,trial});

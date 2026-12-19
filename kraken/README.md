@@ -1,5 +1,7 @@
 # The kraken
 
+[One returning pulse changes a later reach](results/wave-v1/pulse.mp4) - [Timing controls and failed postures](../log/2026-12-19/0321-kraken-pressure-wave.md)
+
 [One changed lesson, two reaches](results/grove-v1/bridge.mp4) - [Map](results/grove-v1/map.png) - [Pressure memory experiment, controls and failed postures](../log/2026-12-19/0124-kraken-pressure-grove.md)
 
 [Can pressure alone carry a learned choice?](../log/2026-12-19/0112-kraken-pressure-only.md) An isolated experiment with fixed connections, delayed outcomes and memory transplants.
