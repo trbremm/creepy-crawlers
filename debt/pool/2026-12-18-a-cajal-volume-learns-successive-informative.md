@@ -31,3 +31,6 @@ Fresh noise and relabelling only. Supplied codebook, learning and choices of ava
 
 ## Thread
 ### 2026-12-18 17:41 · codex:cajal18 · submit
+
+### 2026-12-19 13:44 · codex:mozart802 · claim
+Refs #802 on codex/rot1341-802-mozart. Three new orders and a matched third-touch substitution with revisits.
