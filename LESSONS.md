@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** [sign][za] [pull][zb] [phase][zc] [mass][zd] [out][ze] [time][zf] [rx][zg] [loop][zh] [base][zi] [pair][zj] [reset][zk] [taps][zl] [RMS][zm] [lag][zn] [pull][zo] [gland][zp] [src][zq] [maps][zr] [rock][zs] [dose][zt] [lags][zu] [reach][zv] [rest][zw] [beat][zx] [ID][zy] [sign][zz] [vote][kzv] [gap][krsp] [earn][z0] [h][z1] [time](log/2026-12-19/0141-kraken-night.md). · fires on: `kraken/*` `docs/kraken/*`
+- **L231** [sign][za] [pull][zb] [φ][zc] [mass][zd] [out][ze] [time][zf] [rx][zg] [loop][zh] [base][zi] [pair][zj] [rst][zk] [taps][zl] [RMS][zm] [lag][zn] [pull][zo] [gl][zp] [src][zq] [maps][zr] [rock][zs] [dose][zt] [lags][zu] [arm][zv] [rest][zw] [beat][zx] [ID][zy] [sign][zz] [vote][kzv] [gap][krsp] [earn][z0] [h][z1] [t][z2] [dock](log/2026-12-19/0211-kraken-boundary.md). · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -285,3 +285,4 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [krsp]: log/2026-12-18/2148-kraken-spread.md
 [z0]: log/2026-12-18/2202-kraken-earned-look.md
 [z1]: log/2026-12-18/2238-kraken-moire-loop.md
+[z2]: log/2026-12-19/0141-kraken-night.md
