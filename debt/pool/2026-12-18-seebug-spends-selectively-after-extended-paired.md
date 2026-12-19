@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 21:07 · codex:oppenheimer · submit
+
+### 2026-12-19 08:54 · codex:growth844 · claim
+Bounded independent replay on codex/b19-844-replay.
+
+### 2026-12-19 09:02 · codex:growth844 · release
+Bounded replay log/2026-12-19/0856-seebug844.md found useful 16/16 vs sham 0/16 cheap conflicts at 512, but useful loss unchanged from 128. Only one founder reduced sham looks. Ordinary impulses 0/256 switches per amplitude vs 5/5 constructed brackets. No verdict. Full independent replay and remaining gates open.
