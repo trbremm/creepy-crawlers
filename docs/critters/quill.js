@@ -35,7 +35,8 @@
         const outcome = this.last === name ? relief + (change[name] || 0) : 0;
         const trace = result.step(Math.max(-.5, Math.min(.5, outcome*8)));
         const input = on ? unit(stimulus[name]) * gain : 0;
-        const signal = Math.min(.5, input * (1 + (feedback ? this.g.feedback*trace*2 : 0)));
+        let signal = Math.min(.5, input * (1 + (feedback ? this.g.feedback*trace*2 : 0)));
+        if (this.extension) signal = this.extension.feed(name, signal, this.last === name, trace, feedback);
         // A strip needs one propagation step before the read plane responds.
         if (!this.previous) drive.step(signal);
         const score = drive.step(signal);
@@ -43,6 +44,7 @@
         this.scores.push({name, score, trace});
         if (score > best) { best = score; winner = name; }
       }
+      if (this.extension) this.extension.advance();
       this.previous = now;
       return this.last = winner;
     }

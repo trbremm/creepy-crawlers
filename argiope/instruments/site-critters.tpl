@@ -93,9 +93,15 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
   <section id="quillBox" class="panel" aria-label="Brain comparison">
     <div class="row" role="group" aria-label="Arena brain">
       <strong>Brain</strong>
+      <button id="edge" aria-pressed="false">Inward</button>
+      <button id="center" aria-pressed="false">Center out</button>
       <button id="quill" aria-pressed="true">Quill</button>
       <button id="hand" aria-pressed="false">Classic</button>
-      <button id="forgetQ" title="Clear the watched bug's Quill fields only">Reset traces</button>
+      <button id="forgetQ" title="Clear the watched bug’s fields and new growth">Reset traces</button>
+    </div>
+    <div id="arbor" hidden>
+      <canvas id="branches" width="640" height="244" style="display:block;width:100%;max-width:480px;height:auto" role="img" aria-label="Growing connections in the watched bug"></canvas>
+      <div class="small" id="buds"></div>
     </div>
     <div id="qRanks" style="min-height:4.2em;margin-top:.4em"></div>
     <label class="small"><input type="checkbox" id="qFeedback" checked> Use recent outcomes</label>
@@ -141,6 +147,10 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 <script src="../style/effortcell.js"></script>
 <script src="quill_genome.js"></script>
 <script src="quill.js"></script>
+<script src="inward_genome.js"></script>
+<script src="../style/inward-arbor.js"></script>
+<script src="inward.js"></script>
+<script src="branches.js"></script>
 <script>
 // JavaScript port of walk/crawl.py (Crawler), walk/crawl_es.py (LegRule: leg / leg3) and walk/chain.py (Chain, SegRule).
 // Same equations, same constants; checked step by step against the Python originals (see test.js).
@@ -1112,13 +1122,20 @@ const SKB = { seek: R.c_seek, avoid: R.c_avoid, flee: R.c_flee, warm: R.c_warm, 
 const MASK = { seek: [0, 3], flee: [3, 6], avoid: [6, 11], trail: [11, 13], listen: [16, 18], warm: [18, 20] };
 const SKNAME = { vol: 'its trained parts', curious: 'curious: going to a thing that answers its taps', detour: 'finding its way by its own map', mem: 'its own map', feel: 'following the drumming it feels in its feet', seek: 'heading for food', avoid: 'dodging', flee: 'running from the spider', warm: 'going to the warm spot', trail: 'following a scent trail', listen: 'going to the chirping mate', pace: 'walking with the mate', none: 'wandering' };
 let chooser = 'quill', outcomeFeedback = true;
+function fieldBrain() { return ['quill','edge','center'].includes(chooser); }
 function renderQuill() {
   $('quillBox').hidden = !!CRE[cur].vol;
-  const q = WA && mem.quill, live = chooser === 'quill';
+  const q = WA && mem.quill, live = fieldBrain();
   $('qFeedback').disabled = !live;
   $('forgetQ').disabled = !live || !q;
   $('qNote').textContent = live ? 'The strongest drive steers. Reset clears traces for the watched bug and leaves its map intact. Turn outcomes off to cut feedback for all bugs.' :
     'Classic uses the first matching rule. Switch back to start fresh traces for all bugs.';
+  $('arbor').hidden = !q?.extension;
+  if (q?.extension) {
+    drawBranches($('branches'), $('buds'), q);
+    $('qNote').textContent = (chooser==='edge' ? 'The two ends grow toward the middle.' : 'The middle grows toward both ends.') +
+      ' A complete path can grow a deeper loop. Reset traces regrows this bug and keeps its map.';
+  }
   const ranks = live && q ? q.scores.slice().sort((a,b)=>b.score-a.score).slice(0,3) : [];
   $('qRanks').replaceChildren(...ranks.map(r => {
     const row = document.createElement('div'), bar = document.createElement('meter');
@@ -1131,12 +1148,12 @@ function renderQuill() {
     return row;
   }));
 }
-for (const mode of ['quill','hand']) $(mode).onclick = () => {
+for (const mode of ['edge','center','quill','hand']) $(mode).onclick = () => {
   if (mode === chooser) return;
   chooser = mode;
   for (const A of AG) delete A.c.mem.quill;
   delete mem.quill;
-  for (const k of ['quill','hand']) $(k).setAttribute('aria-pressed',mode===k);
+  for (const k of ['edge','center','quill','hand']) $(k).setAttribute('aria-pressed',mode===k);
   renderQuill();
 };
 $('qFeedback').onchange = e => { outcomeFeedback = e.target.checked; };
@@ -2245,16 +2262,16 @@ function paceDrives() {
 function steerCmd() {
   const x = senses();
   paceDrive = null;
-  if (chooser !== 'quill' && pace && mate && wanted(x)[0] !== 'flee') { active = 'pace'; paceDrive = paceDrives(); return 0; }
+  if (!fieldBrain() && pace && mate && wanted(x)[0] !== 'flee') { active = 'pace'; paceDrive = paceDrives(); return 0; }
   if (have.has('mem')) mapSee(x);       // every bug learns its map all the time, not only on trips
   { // Backing off (2026-12-06, owner: "they get stuck in holes"): on a hollow's curved bank every feeler reads the same, the dodge brain's
     // two halves cancel and the bug walks into the bank for ever. So: something within reach and under 0.8 m moved in 2.5 s -> spin away for 1.2 s.
     const u = mem.un || (mem.un = { p: env.pos.slice(), t: steps, until: 0, dir: 1 });
-    if (chooser !== 'quill' && steps < u.until) { active = 'avoid'; antVals = x.slice(6, 11); return u.dir; }
+    if (!fieldBrain() && steps < u.until) { active = 'avoid'; antVals = x.slice(6, 11); return u.dir; }
     if (steps - u.t >= 125) { if (Math.hypot(env.pos[0] - u.p[0], env.pos[1] - u.p[1]) < 0.8 && Math.max(x[6], x[7], x[8], x[9], x[10]) > 0.5 && !pace) { u.until = steps + 60; u.dir = x[6] + x[7] > x[9] + x[10] ? -1 : x[6] + x[7] < x[9] + x[10] ? 1 : Math.random() < 0.5 ? 1 : -1; } u.p = env.pos.slice(); u.t = steps; } }
-  if (chooser === 'quill') {
+  if (fieldBrain()) {
     antVals = x.slice(6,11);
-    const q = mem.quill || (mem.quill = new Quill());
+    const q = mem.quill || (mem.quill = chooser==='quill' ? new Quill() : new Inward(chooser));
     active = q.step(x, {
       hunger, cold, pace: !!(pace && mate), detour: detourStep(x),
       back: steps < mem.un.until, curious: !!(causeOn && cz && cz.target && AGC === WA),
@@ -3394,7 +3411,10 @@ $('bend').onclick = () => { bend = !bend; worldChanged(); };
 $('scr').onclick = () => { ctl.phi = ctl.phi.map(() => (Math.random() * 2 - 1) * Math.PI); };
 $('rhy').onclick = () => { rhythm = !rhythm; $('rhy').setAttribute('aria-pressed', rhythm); };
 $('pause').onclick = () => { paused = !paused; $('pause').setAttribute('aria-pressed', paused); $('pause').innerHTML = paused ? '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6l15 10-15 10z" class="f"/></svg>' : '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7v18M21 7v18" class="w"/></svg>'; $('pause').title = $('pause').ariaLabel = paused ? 'Play' : 'Pause'; };
-resize(); makePaper(); newLook(); setType('insect'); requestAnimationFrame(tick);
+resize(); makePaper(); newLook(); setType('insect');
+const initialBrain = new URLSearchParams(location.search).get('brain');
+if (['edge','center'].includes(initialBrain)) $(initialBrain).click();
+requestAnimationFrame(tick);
 }
 
 </script>

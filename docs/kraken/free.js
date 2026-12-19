@@ -1,3 +1,4 @@
+import {Returns} from './local-returns.js';
 import {progress,sensitivity} from './curiosity.js';
 import {organ,sample,contacts,reinforce,effective,acclimate} from './reward.js';
 import {tissue,update} from './forecast.js';
@@ -27,6 +28,10 @@ export class Cortex {
     this.plasticity=plasticity;
     this.cut={};
     this.nodes = nodes;
+    if(plasticity?.arbor){
+      const g=plasticity.arbor;
+      this.arbor=new globalThis.InwardArbor(g,g.origin,g.cut);
+    }
     this.lobes = angles.map(()=>({history:[zeros(32),zeros(32),zeros(32)], expected:zeros(32)}));
     if(plasticity?.reward)this.reward=organ();
     if(plasticity?.satisfaction)this.reward.satisfaction=0;
@@ -36,12 +41,30 @@ export class Cortex {
       l.learn=tissue(plasticity.depth);
       if(plasticity.glands)l.fluid={fast:0,slow:0};
     }
+    if(plasticity?.local){
+      this.local=new Returns(plasticity.local);
+      this.local.check(this);
+      this.arbor.adjust=(i,j,value,source)=>this.local.branch(i,j,value,source,this.cut.local||this.cut.freeze);
+    }
   }
   // Continuous extension of volumes/genome_colonies.cjs signal(). Each cell
   // has an adapting receptor. Homologous cells share weak lateral input.
   step(s) {
     const inputsByLobe=angles.map((_,i)=>[...s.touch[i], ...s.angle[i], ...s.speed[i],
         s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]]);
+    if(this.arbor) {
+      // A joined path modulates existing proprioception, never writes commands.
+      for(let i=0;i<8;i++){
+        const lane=this.arbor.state.lanes[i];
+        const raw=s.angle[i].reduce((v,a)=>v+Math.abs(a),0)/8;
+        const x=Math.min(.5,raw), motor=lane.motor || 0;
+        const delta=this.arbor.feed(i,x,motor>0,motor-this.arbor.g.motor,true)-x;
+        for(let k=8;k<16;k++) inputsByLobe[i][k]*=1+delta;
+      }
+      const count=this.arbor.state.births.length;
+      this.arbor.advance();
+      if(this.local)this.local.grow(this,count);
+    }
     const organGene=this.plasticity?.curiosity;
     const attention=this.lobes.map((l,i)=>{
       if(!organGene)return s.curiosity;
@@ -75,12 +98,20 @@ export class Cortex {
     next.forEach((v,i)=>{const h=this.lobes[i].history; h.pop(); h.unshift(v);});
     // Fixed readout. Opposing motor terminals and left/right funnel fibres.
     const mean = f=>next.reduce((sum,v,i)=>sum+f(v,i),0)/8;
-    return {
-      torque:next.map(v=>angles.map((_,k)=>.12*(v[k]-v[15-k]))),
+    const torque=next.map(v=>angles.map((_,k)=>.12*(v[k]-v[15-k])));
+    const cmd={
+      torque,
       suck:next.map(v=>angles.map((_,k)=>Math.max(0,v[16+k]))),
       jet:mean(v=>Math.abs(v[25]-v[27])/2),
       steer:mean((v,i)=>Math.sign(angles[i])*(v[29]-v[31]))
     };
+    if(this.local)this.local.motor(cmd,s,this.cut.local||this.cut.freeze);
+    if(this.arbor) next.forEach((v,i)=>{
+      const lane=this.arbor.state.lanes[i];
+      lane.center=v.slice(8,16).reduce((a,b)=>a+Math.abs(b),0)/8;
+      lane.motor=Math.max(...torque[i].map(Math.abs));
+    });
+    return cmd;
   }
 }
 
@@ -238,17 +269,24 @@ export class Sea {
     const d=this.d;
     return structuredClone({...(this.drive==='jet'?{}:{drive:this.drive}),...(this.plasticity?{version:2,plasticity:this.plasticity}:{version:1}),t,energy,gut,curiosity,effort,meals,hand,shadow,
       ...(this.brain.reward?{swimReward:this.brain.reward}:{}),
+      ...(this.brain.local?{localReturns:this.brain.local.state}:{}),
+      ...(this.brain.arbor?{branches:this.brain.arbor.state}:{}),
       lobes:this.brain.lobes,q:[...d.qpos],v:[...d.qvel],warm:[...d.qacc_warmstart],ctrl:[...d.ctrl]});
   }
   restore(snapshot){
     if(snapshot.version!==(this.plasticity?2:1)||this.plasticity&&
       JSON.stringify(snapshot.plasticity)!==JSON.stringify(this.plasticity))throw Error('Unknown birth');
-    const {lobes,q,v,warm,ctrl,version,plasticity,swimReward,...state}=structuredClone(snapshot);
+    const {lobes,q,v,warm,ctrl,version,plasticity,swimReward,branches,localReturns,...state}=structuredClone(snapshot);
     this.reset();
     this.drive=snapshot.drive??'jet';
     Object.assign(this,state);
     if(this.brain.reward)this.brain.reward=swimReward;
     this.brain.lobes=lobes;
+    if(this.brain.arbor)this.brain.arbor.state=branches;
+    if(this.brain.local){
+      this.brain.local.state=localReturns;
+      this.brain.local.check(this.brain);
+    }
     const d=this.d;
     d.qpos.set(q); d.qvel.set(v); d.ctrl.set(ctrl); d.qacc_warmstart.set(warm);
     this.mj.mj_forward(this.m,d);

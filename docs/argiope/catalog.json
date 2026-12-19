@@ -2712,7 +2712,7 @@
       "sha256": {
         "log/2026-12-18/1901-ink-critters.md": "b1c68b88db373037e1a294ca9d54dcc748720c7d56433683f7a0bfcb65077e0a",
         "results/2026-12-18/1901-quill-results.json": "cd0db71fdb148de24a8aa7516fd1aedd47627fafdc1ba1c80b357f947a217c58",
-        "docs/critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece",
+        "docs/critters/quill.js": "9709475f4fb024c3f25262d28cbabd96d1930aff25c8a2e5f5d83dbdcaf8f1cf",
         "argiope/quill_trial.py": "62e29f1353b9cb9bf36533d56198d081bb023c55476a370eb9ffe43716f76dd7",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
@@ -9105,11 +9105,11 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-critters.json": "b7e63b1ddacd3910ff712424eb8582243ea5c4b9be84ea2cb85f4967b4160276",
+        "experiments/site/site-critters.json": "f078e7da4a937aba7ca4ed44935959ff04f75017405e9dd31fee66f94c81611c",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "790fec0e72da1acfea815ef3f3abb540e91e0a4f9103441c7ff2d6dca71b159e",
+        "template": "e5169c9ba7599ee0a4ea81061ce26d0cf35ff2134e48276daaa941acad890a55",
         "scripts": {
           "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
           "vivarium/world.js": "ba05a9723ca2945d622a81f55290bb8459f4f96473371efd5206cfaac25a9ee5",
@@ -9127,7 +9127,11 @@
           "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
           "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
           "critters/quill_genome.js": "a7ac5b6e08bbcdac79a5aa0b4df9130fedb842a8992d4f15cf9d264354f1a5a6",
-          "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece"
+          "critters/quill.js": "9709475f4fb024c3f25262d28cbabd96d1930aff25c8a2e5f5d83dbdcaf8f1cf",
+          "critters/inward_genome.js": "bf51810a5bb4ceeaee7bfc1730c08fada1e35f759233126b7552afd446c400fe",
+          "style/inward-arbor.js": "21a5f987b64acf163fbcba1d6237ef6d9e25cdf5991562565572f344716c1a9d",
+          "critters/inward.js": "4dfc74c08edeae5ad7258e8e31a9ad2c1a6a75a5dbca13b12cefab8683034922",
+          "critters/branches.js": "2deeb78f0ef004db5ddba7fcebddcc711ef93c9820ca2fd819d1aeff452031a6"
         },
         "settings": {
           "spd": "1",
@@ -9538,12 +9542,12 @@
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
-        "template": "f5904efc2d8e5d838e20db6defa6f5bfc54ea0c00d344b3cdcdd541d9a598619",
+        "template": "ab15ef44d06afc1e17f2692a13ece7a7becbc1f8eb3decc93ee5d3335fc8be39",
         "scripts": {
           "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
           "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
           "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-          "kraken/play.js": "6dbf67fd9059eee107611d5da76fff35b62e63d3ab82c98e993b42d31985eec3"
+          "kraken/play.js": "e91cb96398936381d25344f0cd567361a5bd5f0d98a16791a8a15db0cdd56229"
         },
         "settings": {
           "hunger": "45",
@@ -23605,7 +23609,11 @@
         "../style/effortcell_parts.js",
         "../style/effortcell.js",
         "quill_genome.js",
-        "quill.js"
+        "quill.js",
+        "inward_genome.js",
+        "../style/inward-arbor.js",
+        "inward.js",
+        "branches.js"
       ],
       "sha256": {
         "style/vivarium.js": "dc3204d7045e386d7a3a48d0ba2553332999a241d80710fda8605bbee786e643",
@@ -23624,12 +23632,16 @@
         "style/effortcell_parts.js": "d5a3da8894596746b895faecca689c76912a69a653fefab481f824550834b4a5",
         "style/effortcell.js": "7ba800add30297e2759599f7ee137f3780dc7cd09639e450beb6d4407c16f759",
         "critters/quill_genome.js": "a7ac5b6e08bbcdac79a5aa0b4df9130fedb842a8992d4f15cf9d264354f1a5a6",
-        "critters/quill.js": "70b885bdd4b767a4eda70e2ccfa77be13ddda8f83c762b8514f81318ba6beece"
+        "critters/quill.js": "9709475f4fb024c3f25262d28cbabd96d1930aff25c8a2e5f5d83dbdcaf8f1cf",
+        "critters/inward_genome.js": "bf51810a5bb4ceeaee7bfc1730c08fada1e35f759233126b7552afd446c400fe",
+        "style/inward-arbor.js": "21a5f987b64acf163fbcba1d6237ef6d9e25cdf5991562565572f344716c1a9d",
+        "critters/inward.js": "4dfc74c08edeae5ad7258e8e31a9ad2c1a6a75a5dbca13b12cefab8683034922",
+        "critters/branches.js": "2deeb78f0ef004db5ddba7fcebddcc711ef93c9820ca2fd819d1aeff452031a6"
       },
-      "genome_sha256": "b7e63b1ddacd3910ff712424eb8582243ea5c4b9be84ea2cb85f4967b4160276",
-      "instrument_sha256": "790fec0e72da1acfea815ef3f3abb540e91e0a4f9103441c7ff2d6dca71b159e",
+      "genome_sha256": "f078e7da4a937aba7ca4ed44935959ff04f75017405e9dd31fee66f94c81611c",
+      "instrument_sha256": "e5169c9ba7599ee0a4ea81061ce26d0cf35ff2134e48276daaa941acad890a55",
       "study": "site-critters",
-      "output_sha256": "13c49ba3df086ab8c64bfe76a302c95e7e9901880abc7fd0f18bae96afa8329f"
+      "output_sha256": "dafb2e2eadc893eac4dadb4d054d9553190d0b145846e594873e8ab940304b1b"
     },
     {
       "id": "site-biped",
@@ -23786,12 +23798,12 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35",
         "style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
-        "kraken/play.js": "6dbf67fd9059eee107611d5da76fff35b62e63d3ab82c98e993b42d31985eec3"
+        "kraken/play.js": "e91cb96398936381d25344f0cd567361a5bd5f0d98a16791a8a15db0cdd56229"
       },
       "genome_sha256": "8c29add38c541539b31cfd1ac206e9e3189fb9ebdaba1a1e22ba33ecacf1a3cc",
-      "instrument_sha256": "f5904efc2d8e5d838e20db6defa6f5bfc54ea0c00d344b3cdcdd541d9a598619",
+      "instrument_sha256": "ab15ef44d06afc1e17f2692a13ece7a7becbc1f8eb3decc93ee5d3335fc8be39",
       "study": "site-kraken",
-      "output_sha256": "a88f9e56d7575156b1467a3b0fa174271887a2fa811fc8b3c2385a3a82a2e02d"
+      "output_sha256": "41869058de07d36380118c8071b81120baa51fd5dbd1ae8941648b1edd60f969"
     },
     {
       "id": "site-bodygen",
@@ -26929,8 +26941,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "8441ec9202f72691f6ffd0146ff7e6882c580cd6c3cf8d948e4c2c7f22aa4839",
-      "instrument_sha256": "9220317956f391fcfd499d3d399e0013ecb96edd16784b2ff6a7ba34250f08c3",
-      "output_sha256": "7f75e08abfa2d693a02382ed64c41a62357cd55830f8ca53baaa10158012b2eb"
+      "instrument_sha256": "18a78d701c7ca5e7c2a111cd6cf68c597211142e23c9311689a35d8d84447759",
+      "output_sha256": "550558228daf19714b8e75dcb763851e8620a2fa689f475ddac53d614caefcbe"
     },
     {
       "id": "site-choosing",

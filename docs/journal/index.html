@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-inward"><h2>19 December 2026. Where the branches meet</h2><p>Choose Inward in <a href="../critters/?brain=edge">Ink Critters</a> and watch a sensory branch meet a returning movement signal. Across six starts the bugs lost fewer lives and gathered less food than Quill. Try <a href="../kraken/?brain=edge">the same growth rule in eight arms</a>. Then switch to <a href="../kraken/?brain=plastic">Plastic branches</a> and freeze adjustments after the branches meet.</p></article>
 <article class="day" id="d2026-12-18-seebug-arbitration"><h2>18 December 2026. What tips a second look?</h2><p>Two bugs see the same first clue. <a href="../argiope/seebug-arbitration.html">Which one spends a step checking its memory?</a></p></article>
 
 <article class="day" id="d2026-12-18-seebug-truth"><h2>18 December 2026. A familiar answer fails</h2><p>Seebug answered correctly eight times. Then the world changed. <a href="../argiope/seebug-truth.html">What convinced the bug to change its mind?</a></p></article>

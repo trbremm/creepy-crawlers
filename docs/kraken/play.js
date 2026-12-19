@@ -1,3 +1,4 @@
+import '../style/inward-arbor.js';
 import {sensitivity} from './curiosity.js';
 import {effective} from './reward.js';
 import load from '../tentacle/mujoco.js';
@@ -14,9 +15,10 @@ async function play(){
   const json=path=>fetch(path).then(r=>r.json());
   const [mj,tent,birth]=await Promise.all([load(),json('../tentacle/tent.json'),json('birth.json')]);
   const [genes,glands,reward,satisfaction,curiosity]=await Promise.all([json('plasticity.json'),json('glands.json'),json('reward.json'),json('satisfaction.json'),json('curiosity.json')]);
+  const [arbor,local]=await Promise.all([json('inward.json'),json('local.json')]);
   const selector=el('brain');
   const requested=new URLSearchParams(location.search).get('brain');
-  selector.value=['original','forecast','glands','reward','satisfaction','curious'].includes(requested)?requested:'curious';
+  selector.value=['original','forecast','glands','reward','satisfaction','curious','edge','center','plastic'].includes(requested)?requested:'curious';
   const sea=new Sea(mj,tent.xml[8],birth.nodes);
   const drive=el('drive');
   const requestedDrive=new URLSearchParams(location.search).get('drive');
@@ -26,7 +28,14 @@ async function play(){
   function rebirth(){
     sea.plasticity=({original:null,forecast:genes,glands:{...genes,glands},
       reward:{...genes,glands,reward},satisfaction:{...genes,glands,reward,satisfaction},
+      plastic:{...genes,glands,reward,satisfaction,curiosity,arbor:{...arbor,origin:'edge'},local},
+      edge:{...genes,glands,reward,satisfaction,curiosity,arbor:{...arbor,origin:'edge'}},
+      center:{...genes,glands,reward,satisfaction,curiosity,arbor:{...arbor,origin:'center'}},
       curious:{...genes,glands,reward,satisfaction,curiosity}})[selector.value];
+    el('writeControl').hidden=!sea.plasticity?.local;
+    el('holdWrites').checked=false;
+    el('growthStatus').hidden=!sea.plasticity?.arbor;
+    el('growthStatus').textContent='Waiting for the first joint movements.';
     el('interest').hidden=!sea.plasticity?.curiosity;
     el('noInterest').checked=false;
     el('adaptation').hidden=!sea.plasticity?.satisfaction;
@@ -42,6 +51,7 @@ async function play(){
   }
   function advance(){
     if(!sea.plasticity){sea.step();return;}
+    sea.brain.cut.local=el('holdWrites').checked;
     sea.brain.cut.rates=el('clamp').checked?Array(8).fill(genes.rate):null;
     sea.brain.cut.noInterest=el('noInterest').checked;
     sea.brain.cut.bypass=el('bypass').checked;
@@ -50,6 +60,18 @@ async function play(){
     sea.brain.cut.mute=el('mute').checked;
     const prior=sea.brain.lobes.map(l=>l.learn.slice(8,16).map(p=>[p.forecast,p.last,p.last+p.delta]));
     sea.step();
+    if(sea.brain.arbor&&sea.t%6===0){
+      const {births,lanes}=sea.brain.arbor.state;
+      const done=Object.keys(lanes).filter(i=>lanes[i].on.slice(0,7).every(Boolean));
+      el('growthStatus').textContent=births.length+' / '+arbor.budget+' new cells. '+
+        (done.length?'Joint signals meet motor feedback in arms '+done.map(i=>Number(i)+1).join(', ')+'.':births.length===arbor.budget?'No path joined before the cells ran out.':'Branches are still growing.');
+    }
+    if(sea.brain.local&&sea.t%6===0){
+      const [branches,motors]=sea.brain.local.counts();
+      el('growthStatus').textContent+=' Adjusted '+branches[1]+' of '+branches[0]+
+        ' branch sites and '+motors[1]+' of '+motors[0]+' arm outputs. '+
+        (branches[2]+motors[2])+' local changes.';
+    }
     if(sea.t<2)return;
     const squared=[0,0,0];
     prior.forEach((row,i)=>row.forEach((values,j)=>values.forEach((v,k)=>{

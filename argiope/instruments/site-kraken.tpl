@@ -45,7 +45,9 @@
 <label>@@AG:fields:label-4@@ <input id="curiosity" type="range" min="0" max="100" value="@@AG:initial:curiosity@@"></label>
 </div>
 <div class="cc-row"><label for="brain">@@AG:fields:label-5@@</label>
-<select id="brain" class="cc-btn"><option value="curious">@@AG:fields:option-4@@</option><option value="satisfaction">@@AG:fields:option-5@@</option><option value="reward">@@AG:fields:option-6@@</option><option value="original">@@AG:fields:option-7@@</option><option value="forecast">@@AG:fields:option-8@@</option><option value="glands">@@AG:fields:option-9@@</option></select></div>
+<select id="brain" class="cc-btn"><option value="curious">@@AG:fields:option-4@@</option><option value="edge">Inward growth</option><option value="center">Center out</option><option value="plastic">Plastic branches</option><option value="satisfaction">@@AG:fields:option-5@@</option><option value="reward">@@AG:fields:option-6@@</option><option value="original">@@AG:fields:option-7@@</option><option value="forecast">@@AG:fields:option-8@@</option><option value="glands">@@AG:fields:option-9@@</option></select></div>
+<p id="growthStatus" hidden></p>
+<label id="writeControl" hidden><input type="checkbox" id="holdWrites"> Freeze new local adjustments</label>
 <div id="interest" hidden>
 <p><b>What is getting easier to predict?</b> Each arm compares its forecast with repeating the last sensation. When that advantage grows, the lobe becomes more sensitive to surprise.</p>
 <canvas id="curves" width="600" height="196" style="width:100%;height:auto" aria-label="Curiosity levels in the eight arm lobes"></canvas>

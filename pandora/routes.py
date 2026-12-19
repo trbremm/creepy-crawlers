@@ -41,6 +41,7 @@ _ORDER = (
 ROUTES = {name: (LAB if name in _LAB else FRANKENBOLT) for name in _ORDER}
 INK = "InkCritters"
 ROUTES["ink_critters"] = INK
+ROUTES["ink_inward"] = INK
 ROUTES["quill_school"] = INK
 ROUTES["quill_glands"] = INK
 ROUTES["quill_anticipation"] = INK
