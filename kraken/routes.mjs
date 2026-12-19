@@ -329,6 +329,10 @@ if(job==='waveWindows'||job==='waveBalance'){
   const {run}=await import('../cajal/grove_windows.mjs');
   run({id,sea,folder,trial,balance:job==='waveBalance'});
 }
+if(['waveMechanics','waveAngles','waveClock','waveBit'].includes(job)){
+  const {run}=await import('../cajal/grove_mechanics.mjs');
+  run({id,sea,folder,trial,fresh:job!=='waveMechanics',clock:job==='waveClock'||job==='waveBit',bit:job==='waveBit'});
+}
 if(job==='waveMotor'){
   const {run}=await import('../cajal/grove_motor.mjs');
   run({id,sea,folder,trial});
