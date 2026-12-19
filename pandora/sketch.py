@@ -43,10 +43,12 @@ def reader(seed):
     return dict(organ=organ,state=result["state"])
 
 
-def run(board,jobs,*,outline=False):
+def run(board,jobs,*,outline=False,ink_eye=False):
     files=["pandora/sketch.mjs","volumes/sketch.mjs","volumes/escher.mjs","volumes/voice.mjs"]
     if outline:
         files.insert(0,"pandora/outline.mjs")
+    if ink_eye:
+        files[:0]=["pandora/ink_eye.mjs","volumes/ink_eye.mjs","volumes/cajal_stop.mjs"]
     script=WORKER.replace("pandora/cajal_school.mjs",files[0])
     cmd=["node","--permission",*["--allow-fs-read="+f for f in files],"--input-type=module","-e",script]
     reply=json.loads(subprocess.check_output(cmd,cwd=ROOT,env=node_env(),
