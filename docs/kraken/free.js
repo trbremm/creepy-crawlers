@@ -1,3 +1,5 @@
+import {smell} from './olfactory.mjs';
+import {nest} from './nest.mjs';
 import {relay} from './ring.mjs';
 import {sampleSkin,readSkin} from './touch_trace.mjs';
 import {step as pressureStep} from './pressure_only.mjs';
@@ -53,6 +55,8 @@ export class Cortex {
   // Continuous extension of volumes/genome_colonies.cjs signal(). Each cell
   // has an adapting receptor. Homologous cells share weak lateral input.
   step(s) {
+    if(this.plasticity?.nest?.scent)s=smell(this,s);
+    if(this.plasticity?.nest)s=nest(this,s);
     if(this.plasticity?.ring)s=relay(this,s);
     const inputsByLobe=angles.map((_,i)=>[...s.touch[i], ...s.angle[i], ...s.speed[i],
         s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]]);
@@ -164,11 +168,12 @@ export function crossflow(d,ids,drag,linear=0) {
 }
 
 export class Sea {
-  constructor(mj, xml, nodes, plasticity=null) {
+  constructor(mj, xml, nodes, plasticity=null, environment=null) {
+    this.environment=environment;
     this.plasticity=plasticity;
     // Historical research scripts keep their original tank. The toy selects arms.
     this.mj=mj;
-    this.m=mj.MjModel.from_xml_string(model(xml));
+    this.m=mj.MjModel.from_xml_string(environment?environment.model(model(xml)):model(xml));
     this.originalDamping=this.m.dof_damping.slice(3,67);
     this.drive='jet';
     this.d=new mj.MjData(this.m);
@@ -208,8 +213,9 @@ export class Sea {
   sense() {
     const d=this.d,[x,z]=this.center, food=this.food;
     const touch=this.ids.map(()=>zeros(8)), pressure=zeros(8);
+    const contacts=d.ncon?d.contact:null;
     for(let n=0;n<d.ncon;n++){
-      const c=d.contact.get(n);
+      const c=contacts.get(n);
       for(const g of c.geom) {
         const index=g-1;
         if(index>=0 && index<64) {
@@ -220,6 +226,7 @@ export class Sea {
       }
       c.delete?.();
     }
+    contacts?.delete?.();
     const parts = arr=>angles.map((_,i)=>Array.from(arr.slice(3+i*8,11+i*8)));
     const retina = points=>angles.map(a=>points.reduce((sum,[u,v])=>{
       const r=Math.hypot(u-x,v-z), delta=Math.atan2(v-z,u-x)-d.qpos[2]-a;
@@ -233,6 +240,7 @@ export class Sea {
   step(silent=false) {
     const d=this.d, s=this.sense();
     const skin=this.plasticity?.touchTrace;
+    this.environment?.illuminate(this,s);
     if(skin)readSkin(this.brain,skin,s.touch);
     this.last=s;
     if(this.brain.reward&&(this.hand||this.drive==='jet'||silent))
@@ -264,6 +272,7 @@ export class Sea {
         d.xfrc_applied[6*b]+=force[0]/Math.max(1,h.load);
         d.xfrc_applied[6*b+2]+=force[1]/Math.max(1,h.load);
       }
+      this.environment?.forces(this,j);
       this.mj.mj_step(this.m,d);
       if(skin)sampleSkin(this.brain,skin,d,j);
       for(let k=3;k<67;k++) work+=Math.abs(d.qfrc_actuator[k]*d.qvel[k])*.002;
@@ -275,7 +284,8 @@ export class Sea {
     this.energy=Math.max(0,this.energy-.00003-.00007*this.effort);
     this.gut=Math.max(0,this.gut-.0003);
     const [x,z]=this.center;
-    if(!this.plasticity?.routes?.retention?.taste)this.food.forEach(([u,v],i)=>{
+    if(this.environment)this.environment.digest(this);
+    else if(!this.plasticity?.routes?.retention?.taste)this.food.forEach(([u,v],i)=>{
       // A moving window of drifting food. Recycle only outside the viewport.
       const distance=Math.hypot(u-x,v-z);
       if(distance>5){

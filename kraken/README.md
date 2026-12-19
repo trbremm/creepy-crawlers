@@ -1,5 +1,7 @@
 # The kraken
 
+[Childhood film](results/childhood-v1/childhood.mp4) - [Fork a saved childhood, grow siblings or reunite a separately trained head and arms](../log/2026-12-19/1153-kraken-childhood.md)
+
 [Eight arms, one swim](results/ring-v1/octopus.mp4) - [Two routes for a missing touch](../log/2026-12-19/0912-kraken-ring.md)
 
 [Same approach, different contact duration](results/wave-v1/contact.mp4) - [Matched pressure forks and short windows](../log/2026-12-19/0501-kraken-pressure-contact.md)

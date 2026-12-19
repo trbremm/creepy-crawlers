@@ -14,7 +14,7 @@ export function mantle(lobes,s,genes,cut,material){
       const left=get(-1)[k][0],right=get(1)[k][0];
       return [
         Math.tanh((cut.blind?0:s.eye[cut.mirror?7-i:i])*3),
-        Math.tanh(side*(s.stem?.[i].contrast??(left-right))+(s.stem?.[i].pressure??0)+own*light+feedback*motor+spread*(near(-1)+near(1))),
+        Math.tanh(side*(s.stem?.[i].contrast??(left-right))+(s.stem?.[i].pressure??0)+(s.nested?.[i].leaf[k]??0)+own*light+feedback*motor+spread*(near(-1)+near(1))),
         Math.tanh(leak*motor+(cut.sever?0:relay)+contact*s.touch[i][k])
       ];
     });

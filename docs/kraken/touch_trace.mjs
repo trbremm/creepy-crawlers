@@ -16,11 +16,13 @@ export function read(g,p,level){
 
 export function sampleSkin(brain,g,d,phase){
   const level=new Uint8Array(64);
+  const contacts=d.ncon?d.contact:null;
   for(let n=0;n<d.ncon;n++){
-    const c=d.contact.get(n);
+    const c=contacts.get(n);
     for(const geom of c.geom)if(geom>=1&&geom<=64)level[geom-1]=1;
     c.delete?.();
   }
+  contacts?.delete?.();
   for(let i=0;i<8;i++){
     const skin=brain.lobes[i].skin??=Array.from({length:8},()=>g.sites.map(()=>0));
     for(let j=0;j<8;j++){
