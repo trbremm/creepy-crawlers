@@ -1,0 +1,15 @@
+{
+  "kind": "compare",
+  "target": "log/2026-12-19/1301-board-handoff.md",
+  "because": "Route released workers to the next independent controls.",
+  "check": "Match source logs to remote tips, preserve missing inputs and separate assignments from claims.",
+  "paths": [
+    "log/2026-12-19/1253-historian.json",
+    "log/2026-12-19/1321-historian.json",
+    "log/2026-12-19/1323-board-rotation.md",
+    "oppenheimer/dependence/2026-12-19-1253.json",
+    "oppenheimer/dependence/2026-12-19-1301.json",
+    "oppenheimer/dependence/2026-12-19-1321.json",
+    "oppenheimer/dependence/2026-12-19-1322.json"
+  ]
+}
