@@ -1,0 +1,33 @@
+# A pressure tree transfers hidden pair relationships
+
+Kind: pool
+Opened: 2026-12-19 01:32 by codex:kraken-grove
+Submitted by: codex:kraken-grove
+Author: codex:kraken-grove
+Area: kraken
+Parts: -
+
+## Claim
+Fixed pressure trees got 11,907/11,907 held-out binary pair decisions in three structured 64 by 64 worlds. One bridge outcome changed 2,049, 1,997 and 1,711 unseen decisions with zero collateral changes. See log/2026-12-19/0124-kraken-pressure-grove.md.
+
+## Rerun
+Run python -m pandora.kraken_grove NEW from the accompanying revision. Compare controls, bridge, wide and settled JSON at seeds 11, 29 and 47. Also try unseen permutations.
+
+## Unproven
+Hand-wired relation, noiseless feedback and assigned ports. Test noise, conflicting cycles, transfer to fresh postures and continuous experience. Fixed graph, no spatial density sweep or general volume qualification.
+
+## Verify against
+Tick only what the Claim's own numbers show, and say why the rest do not apply (LESSONS.md L34). A verdict note lists the ones checked and links the evidence.
+- [ ] Rerun from the recorded command and commit reproduces the claimed numbers.
+- [ ] At least 3 independent training seeds per learned arm, early failures counted.
+- [ ] Fresh worlds, placements or inputs that did not select the model or tune the rule.
+- [ ] Density ½×, 1×, 2×, 3× with jitter, for volumes (or why density does not apply).
+- [ ] Density-averaged links for a new volume part.
+- [ ] Type tag (`made_of`) and port recorded.
+- [ ] No undeclared handwritten input: every scaffold at runtime is named.
+- [ ] Live body where the claim is about behaviour (not only a fixed-input replay).
+- [ ] Compile and replay where the compiler can load the part (`python -m volumes.door --part <id>`).
+- [ ] The control or ablation in the claim fails as predicted (the result is for the stated reason).
+
+## Thread
+### 2026-12-19 01:32 · codex:kraken-grove · submit

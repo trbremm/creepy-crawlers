@@ -1,5 +1,7 @@
 # The kraken
 
+[One changed lesson, two reaches](results/grove-v1/bridge.mp4) - [Map](results/grove-v1/map.png) - [Pressure memory experiment, controls and failed postures](../log/2026-12-19/0124-kraken-pressure-grove.md)
+
 [Can pressure alone carry a learned choice?](../log/2026-12-19/0112-kraken-pressure-only.md) An isolated experiment with fixed connections, delayed outcomes and memory transplants.
 
 **Swimmer B on film** · [Free swim](results/pressure-v2/swim.mp4) · [Feeding](results/pressure-v2/feed.mp4) · [Pressure replay at 20x slower speed](results/pressure-v2/wave.mp4)

@@ -1,3 +1,4 @@
+import {step as pressureStep} from './pressure_only.mjs';
 import {stimulate} from './pressure.js';
 import {regulate,launch} from './retention.js';
 import {channel,advance} from './routes.js';
@@ -101,7 +102,16 @@ export class Cortex {
         if(route.retention?.expect)this.lobes.forEach(({retention:c},i)=>{
           if(c?.launch)launch(c,route.retention.expect,flow[i]);
         });
-        eyes=s.eye.map((v,i)=>v*flow[this.cut.reverseValve?7-i:i]);
+        const graft=this.plasticity.grove;
+        if(graft){
+          const {sheet,hold,sensitivity}=graft;
+          const h=this.lobes[0].grove??={p:sheet.sites.map(()=>0),terminal:0};
+          const ports=(s.pair??[]).map((j,i)=>[sheet.banks[i].leaves[j].port,1]);
+          h.p=pressureStep(sheet,h.p,ports);
+          h.terminal=hold*h.terminal+h.p[sheet.out];
+          const opening=this.cut.blindGrove?0:Math.tanh(sensitivity*h.terminal);
+          eyes=s.eye.map((v,i)=>v*(1+Math.sign(angles[i])*opening)/2);
+        }else eyes=s.eye.map((v,i)=>v*flow[this.cut.reverseValve?7-i:i]);
       }
       const out=mantle(this.lobes,route?{...s,eye:eyes}:s,this.plasticity.mantle,this.cut,g);
       if(g&&!this.cut.rigid&&!this.cut.holdMaterial)this.lobes.forEach(l=>{

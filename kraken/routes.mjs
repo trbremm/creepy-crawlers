@@ -60,6 +60,7 @@ function trial(w,gap,options={}){
   const sense=sea.sense.bind(sea);
   let pulse=0;
   sea.sense=()=>({...sense(),pulse});
+  if(options.pair)sea.sense=()=>({...sense(),pair:sea.t===options.school.t?options.pair:undefined});
   const frames=[];
   let before;
   let first=0,at=-1,flow,held=0,streak=[0,0];
@@ -69,8 +70,19 @@ function trial(w,gap,options={}){
     if(t===onset){
       if(options.audit)before=[...sea.d.qpos,...sea.d.qvel];
       sea.foodCount=2;
-      offer(0,-1,angle,r);offer(1,1,angle,r);
-      sea.mj.mj_forward(sea.m,sea.d);
+      for(let j=0;;j++){
+        assert(j<=60);
+        offer(0,-1,angle,r+.02*j);offer(1,1,angle,r+.02*j);
+        sea.mj.mj_forward(sea.m,sea.d);
+        if(!options.clearance)break;
+        let touching=false;
+        for(let h=0;h<sea.d.ncon;h++){
+          const c=sea.d.contact.get(h);
+          if([...c.geom].some(v=>v===65||v===66))touching=true;
+          c.delete?.();
+        }
+        if(!touching)break;
+      }
     }
     sea.step();
     if(options.observe)options.observe(sea,t-onset);
@@ -312,6 +324,10 @@ if(job==='billReplay'){
 if(['omission','silentLong','missingGrip','ghost'].includes(job)){
   const {run}=await import('../cajal/omission.mjs');
   run({id,school,sea,folder,job});
+}
+if(job==='grove'){
+  const {run}=await import('../cajal/grove_swim.mjs');
+  run({id,sea,folder,trial});
 }
 if(job==='pressure'||job==='pressureFilm'){
   const {run}=await import('../cajal/pressure.mjs');

@@ -1,6 +1,6 @@
 const parent=require('./kraken_rhythm.cjs');
 function read(g){
-  if(![1,2,3,4,5,6,7,8,9,10,11,12,13].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
+  if(![1,2,3,4,5,6,7,8,9,10,11,12,13,14].includes(g?.version)||Object.keys(g).sort().join()!=='gain,orders,parent,periods,persist,rate,version'||
     ![g.rate,g.persist,g.gain].every(Number.isFinite)||g.rate<=0||g.rate>1||
     g.persist<0||g.persist>1||g.gain<0||g.gain>200||
     ![g.periods,g.orders].every(a=>Array.isArray(a)&&a.length===2&&a.every(Number.isInteger))||
@@ -19,7 +19,11 @@ function read(g){
   const tissue={...plasticity,routes};
   if(g.version>=12)tissue.pressureOrgan={mobility:.18,gauge:42,scale:.11,
     activity:2,taste:4,spread:.4,adapt:.04,gain:.18};
-  if(g.version===13)tissue.pressureOrgan.shunt=.6;
+  if(g.version>=13)tissue.pressureOrgan.shunt=.6;
+  if(g.version===14){
+    const sheet=require('./pressure_grove.cjs').read({version:1,depth:6});
+    tissue.grove={sheet,hold:.995,sensitivity:4};
+  }
   return {nodes,plasticity:tissue};
 }
 module.exports={read};
