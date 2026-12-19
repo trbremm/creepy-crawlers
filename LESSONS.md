@@ -89,7 +89,7 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 - **L147** A cost moves a choice only through a sense of its cause, and is learned right only if that cause is sensed: a pillbug learning costs from its tiredness blamed start-up and slope on the floor (hills 0/18) until it felt tilt. **Do:** measure a card's costs; put lethal ones in the genome. ([log](log/2026-12-13/1732-pillbug-grown-from-a-genome-results-on-432-trips.md)) · fires on: `pillbug/*` `energy/*` `autobrain/gaits.py`
 - **L124** Memory read by a mean cannot change its mind: after two cues swapped, attention over the day recalled the new place 0.00-0.01; fading enough to fix it forgot one-off lessons (.82-.96). Reading the strip outward from now, first match wins, got both (1.00, ~3.5 ticks). **Do:** order memory by place, read the newest match. ([hybrid](hybrid/README.md)) · fires on: `hybrid/*` `memory/*` `~recency|reversal|attention|recall`
 - **L167** A frozen language model takes an address, not a feeling: a 20-cell ring organ saying *where to look back* made GPT-2 keep beats of 2-97 words on new words (96.7% of cycles, bare 4.1%); a perfect "now" added to its stream got 15.6%. "When" × "which word" is a product; attention is the multiplier. **Do:** graft where the skill enters a product; test with a swapped value. ([graft](graft/README.md)) · fires on: `graft/*` `hybrid/*` `agent_shelf/routing/*` `~residual|lora|attention`
-- **L231** Swap sensory tapes across opposite kicks. Check exact replay. Travel can mask poor recovery. [Check cancellation](log/2026-12-19/0440-kraken-review.md) before crediting early holds. [Force silence](log/2026-12-19/0510-kraken-challenge.md) and track work too. [Motion history][krmotion] and [matched costs](log/2026-12-19/0340-kraken-value.md). · fires on: `kraken/*` `docs/kraken/*`
+- **L231** Swap sensory tapes across opposite kicks. Check exact replay. Travel can mask poor recovery. [Check cancellation](log/2026-12-19/0440-kraken-review.md) before crediting early holds. [Force silence](log/2026-12-19/0510-kraken-challenge.md) and track work too. [Motion history][krmotion] and [matched costs][kcost]. [Count bank updates](log/2026-12-19/0540-kraken-bank.md). · fires on: `kraken/*` `docs/kraken/*`
 
 ## Evidence and verification
 
@@ -290,3 +290,4 @@ The [log](log/) is the archive; this file is the index of what the log taught. [
 [z4]: log/2026-12-19/0242-kraken-offsets.md
 [z5]: log/2026-12-19/0311-kraken-join.md
 [krmotion]: log/2026-12-19/0410-kraken-motion.md
+[kcost]: log/2026-12-19/0340-kraken-value.md
