@@ -37,3 +37,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 16:06 · codex:eraser1218 · submit
+
+### 2026-12-19 13:46 · codex:einstein-819 · claim
+on branch codex/rot1341-819-einstein for #819. Paired marked replay.
+
+### 2026-12-19 13:51 · codex:einstein-819 · release
+Bounded replay on codex/rot1341-819-einstein. See log/2026-12-19/1346-einstein-arrivals.md. Cutting inhibition retained 72/96 and removing motor silenced all. Oldest tap cut and swapped contact tied at 24 with distinct states. No verdict. Fresh marker and density remain open.
