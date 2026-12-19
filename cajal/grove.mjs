@@ -20,7 +20,7 @@ for(const w of worlds){
   const truth=([i,j])=>w.labels[0][i]*w.labels[1][j];
   let p,reverse=null,constant=false;
   const tick=(ports=[])=>{p=step(s,p,ports,constant);};
-  function event(pair,learn,scale=1,delay=2,record=null){
+  function event(pair,learn,scale=1,delay=2,record=null,forced=undefined){
     function push(ports=[]){
       tick(ports);
       if(record)record.push(p);
@@ -31,7 +31,7 @@ for(const w of worlds){
     const answer=Math.abs(diff)<1e-6?0:Math.sign(diff);
     if(learn){
       for(let j=1;j<delay;j++)push();
-      push([[s.reward,answer===(pair===reverse?-1:1)*truth(pair)?1:-1]]);
+      push([[s.reward,forced??(answer===(pair===reverse?-1:1)*truth(pair)?1:-1)]]);
       for(let j=0;j<52;j++)push();
     }
     return {answer,diff};
@@ -85,8 +85,8 @@ for(const w of worlds){
     console.log(name,actual.correct,blocked.correct,history.join(','));
     continue;
   }
-  if(['bridge','cycles','blocks','carryover'].includes(job)){
-    const base=job==='carryover'?null:read(name);
+  if(['bridge','cycles','blocks','carryover','feedback'].includes(job)){
+    const base=['carryover','feedback'].includes(job)?null:read(name);
     // Pick the bridge with the most unseen cross-component probes.
     const options=w.pairs.map((edge,k)=>{
       const group=new Set([edge[0]]);
@@ -99,7 +99,7 @@ for(const w of worlds){
       return {k,edge,spans,size:w.test.filter(spans).length,group:[...group]};
     });
     const best=options.sort((a,b)=>b.size-a.size)[0];
-    if(['carryover','blocks'].includes(job)){
+    if(['carryover','blocks','feedback'].includes(job)){
       const hooks={w,best,truth,exam,stores,
         unit:(state,key)=>{
           p=state.slice();
@@ -123,7 +123,14 @@ for(const w of worlds){
           for(const k of keys)event(k,true);
           return p.slice();
         }};
-      if(job==='carryover'){
+      if(job==='feedback'){
+        const {feedback}=await import('./grove_feedback.mjs');
+        output.push(feedback({...hooks,teach:(state,pair,forced)=>{
+          p=state.slice();
+          const response=event(pair,true,1,2,null,forced);
+          return {...response,state:p.slice()};
+        }}));
+      }else if(job==='carryover'){
         const {carryover}=await import('./grove_carryover.mjs');
         output.push(...carryover(hooks));
       }else{
