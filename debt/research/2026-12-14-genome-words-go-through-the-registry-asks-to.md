@@ -35,3 +35,9 @@ Bud request only, #447. See log/2026-12-17/1944-bud-registry.md. Signed joint bo
 
 ### 2026-12-17 20:06 · codex:audit1217 · answer
 L190. All four intent pairs collapse 16 tissue settings at composition. Keep a hunter-only control when testing a food reader. See 1956-receiver-audit. Independent review open.
+
+### 2026-12-19 12:55 · codex:rot447r · claim
+Fish numbers.wave_amp only, round trip and downstream sensitivity on codex/rot19-447-replay.
+
+### 2026-12-19 12:59 · codex:rot447r · answer
+Wave amplitude only. Both settings round-trip. Direct joint bend doubled, two-need held joint stayed fixed. Second swimmer and other requests open. See log/2026-12-19/1256-wave447.md.
