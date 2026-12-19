@@ -1,4 +1,4 @@
-"""Silent portrait films of v14 and v15, swimmer A. Run from repository root."""
+"""Silent portrait films of v14 and v15, swimmers A and B. Run from repository root."""
 from pathlib import Path
 import math
 import json
@@ -35,7 +35,13 @@ def read(name):
 
 
 wave='--wave' in sys.argv
-if wave:
+contact='--contact' in sys.argv
+if contact:
+    films=[read('contact-'+m+'.frames') for m in ['sham','exchange']]
+    rows=[r for r in read('contact1.json') if not r['approach'] and r['after']]
+    assert films[0][:117]==films[1][:117]
+    assert [r['hold'] for r in rows]==[2,108]
+elif wave:
     films=[read(m+'.frames') for m in ['sham','exchange']]
     rows=read('body0.json')[0:4:2]
     panel=read('wave.json')[0]
@@ -47,8 +53,12 @@ else:
     films=[read(m+'.frames') for m in ['live','twin']]
     rows=read('settled0.json')[6:8]
     assert rows[0]['pair']==rows[1]['pair']==[14,57]
-assert films[0][:124]==films[1][:124]
+if not contact:assert films[0][:124]==films[1][:124]
 for movie,row in zip(films,rows):
+    if contact:
+        assert row['at']==2 and row['first']==-1
+        assert row['tape']==''.join(str(int(f['hits'][0])+2*int(f['hits'][1])) for f in movie[114:])
+        continue
     start=124+row['at']
     assert all(f['hits'][(row['first']+1)//2] for f in movie[start:start+25])
     assert not any(any(f['hits']) for f in movie[124:start])
@@ -58,7 +68,7 @@ def begin(title,subtitle):
     global im,d
     im=Image.new('RGB',(W,H),navy)
     d=ImageDraw.Draw(im)
-    label(35,42,'KRAKEN    /    PRESSURE BRAIN     +     '+('15' if wave else '14'),22,mint,True)
+    label(35,42,'KRAKEN    /    PRESSURE BRAIN     +     '+('15' if wave or contact else '14'),22,mint,True)
     label(35,107,title,42,ice,True)
     label(35,171,subtitle,26,fog)
 
@@ -110,7 +120,9 @@ def pulse(compare):
 
 
 def swim(t):
-    begin('Same cue. Opposite reach.', ('Pair 12 × 15' if wave else 'Unseen pair 14 × 57')+'    /    Swimmer A    /    ¼ speed')
+    if contact:
+        begin('Same approach. Same touch.', 'Swimmer B    /    Pressure reaches the eyes after touch')
+    else:begin('Same cue. Opposite reach.', ('Pair 12 × 15' if wave else 'Unseen pair 14 × 57')+'    /    Swimmer A    /    ¼ speed')
     for k,movie in enumerate(films):
         f=movie[t]
         base=419+418*k
@@ -122,7 +134,9 @@ def swim(t):
             for j in range(-3,4):
                 x,y=xy((int(cx)+i*.75,int(cz)+j*.75))
                 if 40<x<678 and base-180<y<base+176:dot((x,y),1.6,'#30546b')
-        label(49,base-164,['Original','Pulse swap' if wave else 'Flipped'][k],26,ice,True)
+        if contact:
+            label(49,base-164,['Positive','Negative'][k],26,ice,True)
+        else:label(49,base-164,['Original','Pulse swap' if wave else 'Flipped'][k],26,ice,True)
         for arm in f['arms']:
             pts=list(map(xy,arm))
             for j,(p,q) in enumerate(zip(pts,pts[1:])):
@@ -143,21 +157,41 @@ def swim(t):
             if f['hits'][j]:dot(xy(p),20,navy,mint)
             dot(xy(p),10,amber,ice)
         if any(f['hits']):label(662,base-164,'Contact',25,mint,True,'rm')
-    label(360,1075,'B touched too early. C chose the same side twice.' if wave else 'Same body and food. Only training differed.',25,fog,False,'mm')
+    if contact:
+        caption='Pressure disconnected through first contact' if t<=116 else f'{(t-116)*20} ms after first contact     /     ¼ speed'
+        label(360,1075,caption,25,fog,False,'mm')
+    else:label(360,1075,'B touched too early. C chose the same side twice.' if wave else 'Same body and food. Only training differed.',25,fog,False,'mm')
 
 
-path=root/('pulse.mp4' if wave else 'bridge.mp4')
+path=root/('contact.mp4' if contact else 'pulse.mp4' if wave else 'bridge.mp4')
 proc=subprocess.Popen([ff.get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24',
     '-s',f'{W}x{H}','-r','25','-i','-','-an','-vcodec','libx264','-threads','3','-preset','veryfast',
     '-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',str(path)],stdin=subprocess.PIPE)
-for compare in (False,True):
-    if wave:pulse(compare)
-    else:matrix(compare)
-    if compare:im.save(root/'map.png')
+if contact:
+    for t in range(97,224):
+        swim(t)
+        if t==163:im.save(root/'contact.png')
+        for _ in range(62 if t==116 else 2):proc.stdin.write(im.tobytes())
+    begin('How long did contact last?', 'First uninterrupted contact on the same side')
+    for i,(tag,n) in enumerate([('Positive',2),('Disconnected',43),('Negative',108)]):
+        y=305+i*202
+        label(36,y,tag,32,ice,True)
+        label(680,y,['40 ms','860 ms','≥ 2,160 ms'][i],30,mint,True,'rm')
+        d.rounded_rectangle((36,y+55,684,y+97),6,'#223e51')
+        d.rounded_rectangle((36,y+55,36+n*6,y+97),6,mint)
+    label(36,930,'The negative run was still touching at the end.',26)
+    label(36,992,'One simulated posture. The positive run briefly',24,fog)
+    label(36,1030,'touched the same target again after releasing.',24,fog)
     for _ in range(105):proc.stdin.write(im.tobytes())
-for t in range(108,186):
-    swim(t)
-    if t==151:im.save(root/'grip.png')
-    for _ in range(2):proc.stdin.write(im.tobytes())
+else:
+    for compare in (False,True):
+        if wave:pulse(compare)
+        else:matrix(compare)
+        if compare:im.save(root/'map.png')
+        for _ in range(105):proc.stdin.write(im.tobytes())
+    for t in range(108,186):
+        swim(t)
+        if t==151:im.save(root/'grip.png')
+        for _ in range(2):proc.stdin.write(im.tobytes())
 proc.stdin.close()
-assert proc.wait()==0 and ff.count_frames_and_secs(str(path))[0]==366
+assert proc.wait()==0 and ff.count_frames_and_secs(str(path))[0]==(419 if contact else 366)

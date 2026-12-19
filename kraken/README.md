@@ -1,5 +1,7 @@
 # The kraken
 
+[Same approach, different contact duration](results/wave-v1/contact.mp4) - [Matched pressure forks and short windows](../log/2026-12-19/0501-kraken-pressure-contact.md)
+
 [One returning pulse changes a later reach](results/wave-v1/pulse.mp4) - [Timing controls and failed postures](../log/2026-12-19/0321-kraken-pressure-wave.md)
 
 [One changed lesson, two reaches](results/grove-v1/bridge.mp4) - [Map](results/grove-v1/map.png) - [Pressure memory experiment, controls and failed postures](../log/2026-12-19/0124-kraken-pressure-grove.md)
