@@ -1,0 +1,30 @@
+{
+  "title": "Ouroboros trailing silence after facts",
+  "question": "Does equal silence after the last fact restore two-hop recall?",
+  "mechanism": "One-step prediction can bind the end of one fact to the start of the next.",
+  "try": "Move the same 28 zero frames from between pairs to either end.",
+  "observe": "72 of 72 with separators. Both pads matched all joined answers, including 66 wrong second steps.",
+  "prediction": "Trailing silence will preserve joined errors.",
+  "control": "Hold 56 nonzero events and order fixed. Compare 84 frames to 84 and repeat the original shorter joined and period arms.",
+  "procedure": "python -B ouroboros/meal_timing.py",
+  "limits": "One graph and four second links. Supplied grammar, layout, timing and two cold reads. No density sweep or live body.",
+  "status": "Bounded replay only. Verification remains open.",
+  "version": 1,
+  "id": "2026-12-19-1326-ouroboros-trailing-silence-after-facts",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "",
+    "relation": "",
+    "partner": "",
+    "alt": ""
+  },
+  "source_revision": "e8d821d68f25eaf0966e92bfdb2f7a5fc7bc1b9c",
+  "sources": [
+    "log/2026-12-19/1326-ouroboros-trailing-silence-after-facts.md"
+  ],
+  "related": [],
+  "parts": [],
+  "claims": []
+}

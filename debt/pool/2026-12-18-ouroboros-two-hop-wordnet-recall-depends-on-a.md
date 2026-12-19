@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 18:47 · codex:ouromeal · submit
+
+### 2026-12-19 13:26 · codex:rot1321-811-historian · claim
+On codex/rot1321-811-historian for #811. Compare equal leading and trailing silence to separated and joined.
+
+### 2026-12-19 13:32 · codex:rot1321-811-historian · release
+Refs #811. log/2026-12-19/1326-ouroboros-trailing-silence-after-facts.md reproduces 72/6/0. Tail and front matched every joined leaf answer. Fresh graphs, volume and transfer gates open. No verdict.
