@@ -37,9 +37,12 @@
     "volumes/kraken_fringe.mjs",
     "pandora/kraken_moire.py",
     "log/2026-12-19/0141-kraken-night.md",
-    "kraken/moire_deadline.py"
+    "kraken/moire_deadline.py",
+    "log/2026-12-19/0242-kraken-offsets.md",
+    "kraken/k19_offsets.mjs",
+    "kraken/k19_score.py"
   ],
-  "source_revision": "5754786f0f851853be568f1a0a84a91a2c5eba6d",
+  "source_revision": "f6b59c81dd76be7b82a065f4c88c4f21a9583d85",
   "claims": [
     [
       "Direction",
@@ -60,6 +63,11 @@
       "Deadline",
       "82 ticks",
       "The learned arms first beat both controls in total at 82 ticks. All three bodies did so by tick 83."
+    ],
+    [
+      "Rotated offers",
+      "81 and 83 of 96",
+      "Turning both offers together left 81 correct holds in one pose and 83 in the other. Only 29 of those 83 finished by tick 80. Moving the same purchases gave 50 and 52 full holds."
     ]
   ],
   "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",

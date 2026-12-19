@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-kraken-offsets"><h2>19 December 2026. A good catch can arrive late</h2><p>We turned both targets together. In one pose all 81 correct holds finished on time. In the other, only 29 of 83 did. The first target switched only when the pressure signals cancelled. <a href="../argiope/kraken-moire.html">Compare the two poses</a>.</p></article>
 <article class="day" id="d2026-12-19-kraken-boundary"><h2>19 December 2026. A different place to listen</h2><p>Six tissues passed, then none. <a href="../argiope/kraken-boundary.html">Move the receiver without changing a single branch.</a></p></article>
 
 <article class="day" id="d2026-12-19-kraken-time"><h2>19 December 2026. Three more ticks</h2><p>At 80 ticks the cut won. At 83 the listening arms won on every body. <a href="../argiope/kraken-moire.html">Compare the reach deadlines.</a></p></article>
