@@ -3199,7 +3199,7 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Train newborn twins with staged or immediate access to the same rhythms. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Weaken or reverse the bilateral input. Compare work and late contacts. Exchange pressure signals between opposite pushes and compare recovery."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Give newborns the same storage. Vary when evidence starts and when a rhythm can be selected. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Weaken or reverse the bilateral input. Compare work and late contacts. Exchange pressure signals between opposite pushes and compare recovery."
         }
       ],
       "sha256": {
@@ -3325,9 +3325,11 @@
           "kraken/k19_bank.py",
           "log/2026-12-19/0610-kraken-gain.md",
           "kraken/k19_gain.mjs",
-          "kraken/k19_gain.py"
+          "kraken/k19_gain.py",
+          "log/2026-12-19/0640-kraken-onset.md",
+          "kraken/k19_onset.py"
         ],
-        "source_revision": "10d97d17f4ac0cbeb4a45b4c857df521e2a366a0",
+        "source_revision": "d6e7112721a618ed56fa1b9a5ce4e83683e7229e",
         "claims": [
           [
             "Direction",
@@ -3388,6 +3390,11 @@
             "Weaker input",
             "21 earlier catches",
             "A weaker signal let one swimmer finish 21 more catches by the deadline. None came from the two-sensor trials. All three kept the same final catches, and the arms did 46 percent more work overall."
+          ],
+          [
+            "Waiting to choose",
+            "96 more returns",
+            "Listening from birth but waiting longer before picking a rhythm helped all three pupils in the second-order world. It hurt two in the third-order world. We supplied the waiting rule."
           ]
         ],
         "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
@@ -3404,7 +3411,7 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Train newborn twins with staged or immediate access to the same rhythms. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Weaken or reverse the bilateral input. Compare work and late contacts. Exchange pressure signals between opposite pushes and compare recovery."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Give newborns the same storage. Vary when evidence starts and when a rhythm can be selected. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Weaken or reverse the bilateral input. Compare work and late contacts. Exchange pressure signals between opposite pushes and compare recovery."
         },
         {
           "id": "kraken-read-location",
@@ -3423,7 +3430,7 @@
         "kraken/moire.mjs": "993500911ef1029447eb16315e01543cc0b25d775671d67be1a1bee0f39aa0e7",
         "kraken/moire_live.mjs": "c16445f48737f791a934cd96ef683bde5b7dcc2acee770ed3b2a8691a6403cb7",
         "kraken/moire_check.mjs": "4ce64d9f65fc3fe453d12800444e21d737bf5007d71abdf7e5a1fec251d8b504",
-        "volumes/kraken_fringe.mjs": "41d993472afe6a9874fb45fe0f35256e05c1067e345e2b606931d35d0f17a9e8",
+        "volumes/kraken_fringe.mjs": "1428680c1a81753a6735dde04bd138e203a5aebd3ce5f2fafecdedb1c7a5c904",
         "pandora/kraken_moire.py": "65ca14fe96f619dec6dcc8933a11314db41e3e53a02e90144b6802043deb59b2",
         "log/2026-12-19/0141-kraken-night.md": "fca635bd1fe1d56e69dd3226f631e79ed790321610b5d6a6ef19bcaa9fcd9734",
         "kraken/moire_deadline.py": "49f53c08dd1067b9f0e308aaa42d0d405c5e49d6f260a2e58b5af029091ca6a3",
@@ -3445,11 +3452,13 @@
         "kraken/k19_challenge.mjs": "8df91474f61a6638c532137545afe2a2e94d23543ba85619d51f02d431d12d6b",
         "kraken/k19_challenge.py": "b086cc4daada08ca29c941a6a6cbe1d79d54d2740118210c7692328d1a4aaed7",
         "log/2026-12-19/0540-kraken-bank.md": "7b40d7c89a47b003e8f4264628dd06a0031a4c25bd40a38b7bd239f228d8da9f",
-        "kraken/k19_bank.mjs": "6a1ab121a55e22ae7346ade974ece45ce5fda46f94b977cdb5717cc44b65fc81",
-        "kraken/k19_bank.py": "17d219051d1c99d83824fe05a4512804b4e32f11635af363b661dd7d7da91905",
+        "kraken/k19_bank.mjs": "60fdab2826c2bb9f84fa10cee96858d248c5014dbb95b17eb83dd2a89ce64818",
+        "kraken/k19_bank.py": "7be0632bf43555ed2d4ce8c94786d8f49488d129cd414bdf931988421e795881",
         "log/2026-12-19/0610-kraken-gain.md": "e1cff40d7bc4ada382c606e3d8142bc6e22f3e67ecd0c6843e401543e6aaf019",
         "kraken/k19_gain.mjs": "34d879caa9e757b52febe3ba0bba0ad6453095db8cecb0a631aa1daff7694ec5",
         "kraken/k19_gain.py": "a63c60cbf924fec96799640bd13c7fd3b80e3c91ea8e2c86c5755f9110a4994d",
+        "log/2026-12-19/0640-kraken-onset.md": "b546c135d0f045fc7808e141fbc540f370c31cb80e2e3f04fda600e2126da5c8",
+        "kraken/k19_onset.py": "60b380572fbb41e973f7eed7bd796f9a39ff9705ba6d217f5afaa2065793ac76",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
@@ -4493,7 +4502,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "544caaa992bf6cf2e347476cc0d02efe2a1443e9d6f846db637abb274329f38f",
+        "argiope/research-body.json": "0f828b1e13dc61a87b3b07692b4532c2ff5c962b13b57dec0e5f915514466647",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -7509,7 +7518,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Move one pulse to change a reach. Explore how a weaker signal can make the arms work harder.",
+        "mechanism": "Move one pulse to change a reach. See when it pays to listen longer before choosing a rhythm.",
         "parts": [
           "Motion",
           "Creatures"
@@ -7607,11 +7616,11 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Train newborn twins with staged or immediate access to the same rhythms. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Weaken or reverse the bilateral input. Compare work and late contacts. Exchange pressure signals between opposite pushes and compare recovery."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Give newborns the same storage. Vary when evidence starts and when a rhythm can be selected. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Weaken or reverse the bilateral input. Compare work and late contacts. Exchange pressure signals between opposite pushes and compare recovery."
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "91eff3f4293b50da9d0282837f1b44e7dc6b6a17afaa0e66ac09a837b7ab2ac2",
+        "experiments/site/site-kraken.json": "8db49338ece6ebc6ef5048f267d32f59dde430602370e31b5cdbbca9ebaf4443",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
@@ -21819,7 +21828,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Move one pulse to change a reach. Explore how a weaker signal can make the arms work harder.",
+          "blurb": "Move one pulse to change a reach. See when it pays to listen longer before choosing a rhythm.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21842,7 +21851,7 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
         "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
       },
-      "genome_sha256": "91eff3f4293b50da9d0282837f1b44e7dc6b6a17afaa0e66ac09a837b7ab2ac2",
+      "genome_sha256": "8db49338ece6ebc6ef5048f267d32f59dde430602370e31b5cdbbca9ebaf4443",
       "instrument_sha256": "b7cf1386c9d1bfe520b550ef094e14816b447e277a2a675e9982c7a9fb0c2182",
       "study": "site-kraken",
       "output_sha256": "9853f812fdba2fe12b072a73363e49aef2f726b6ccc6a40eb41a5b6cb74177b4"
@@ -24983,8 +24992,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "6a7c964e4103944e8645887814c0ecdda41d8eed78f680c387eb421e4fa15009",
-      "instrument_sha256": "8c8d877b12e1e1a80d9c82814f642a4b1053e0648835da403ff51d4584ea4707",
-      "output_sha256": "f2fea5332d2926e0afae7f2041fed5601f4d7092e61c0748541d36334dfc9e0e"
+      "instrument_sha256": "055c6df509a3d54e797e8ee3e47901b449755826882ce033471317e0ec87d6e8",
+      "output_sha256": "8e48bbf431c9230f254fa6ebcc20ee9263f38c5f4572c502fde338079845e0b7"
     },
     {
       "id": "site-choosing",
@@ -26780,7 +26789,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "34166b4f2595f047553ba92320ff38acfb455399d7e7872d0c67b36ceca70b9e"
+      "output_sha256": "a6ef56d920f924a69a7ca1f324112d69c731d5e6c3ab813b02852a6c4a00e2cc"
     },
     {
       "id": "site-material-local-arms",
