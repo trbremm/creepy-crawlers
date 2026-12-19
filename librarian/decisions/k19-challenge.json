@@ -1,0 +1,18 @@
+{
+  "kind": "extend",
+  "target": "kraken-moire",
+  "because": "Test whether a quick default reach accounts for the benefit of cancelled inputs.",
+  "check": "Match paid silence to cancellations throughout 104 ticks and compare both single omissions.",
+  "paths": [
+    "LESSONS.md",
+    "debt/pool/2026-12-19-forced-silence-wins-the-kraken-deadline-while.md",
+    "kraken/k19_challenge.mjs",
+    "kraken/k19_challenge.py",
+    "kraken/k19_challenge_test.py",
+    "kraken/results/k19/challenge0.jsonl",
+    "kraken/results/k19/challenge1.jsonl",
+    "kraken/results/k19/challenge2.jsonl",
+    "log/2026-12-19/0510-kraken-challenge.md",
+    "oppenheimer/dependence/2026-12-19-0141.json"
+  ]
+}
