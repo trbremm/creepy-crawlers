@@ -84,7 +84,7 @@ class Floor(Arena):
 
 
 def life(call,seed,frames,*,tide=False,model=Floor,cut=None,record=False,probes=None,states=None,
-         tail=20,traction=None,twins=None):
+         tail=20,traction=None,twins=None,intervals=None):
     # Independent sensor clocks and delayed light acknowledgements.
     worlds=[model(name,seed+100*i) for i,name in enumerate(NAMES)]
     rng=random.Random(seed)
@@ -114,6 +114,8 @@ def life(call,seed,frames,*,tide=False,model=Floor,cut=None,record=False,probes=
             theta=math.atan2(-a.p[1],-a.p[0])
             clone.kick=(.24*math.cos(theta),.24*math.sin(theta))
             shadow=clone.advance(cmds[i],t-a.t)
+        if intervals is not None and tick>=frames-tail:
+            intervals[i].append(t-a.t)
         sample=a.advance(cmds[i],t-a.t)
         for j in range(2):
             if pending[j] and pending[j][0]<=t:

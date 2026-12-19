@@ -52,6 +52,11 @@ export function embryo(g,saved,cut={}){
   const ux=new Float64Array(n*L),uy=ux.slice(),mass=ux.slice();
   function propagate(forcing){
     ux.fill(0);uy.fill(0);mass.fill(0);
+    // Control only. Keep the mean decay adjustment of each layer while
+    // denying spatially selective compensation within that layer.
+    const shared=cut.pooled?Array(L).fill(0):null;
+    if(shared)for(const i of s.ids)for(let k=0;k<L;k++)
+      shared[k]+=Math.tanh(3*s.cells[site(i,k)].load)/s.ids.length;
     for(const b of s.bonds){
       if(!active(b))continue;
       const h=clocks[b.a%L],j=3*b.b;
@@ -69,8 +74,8 @@ export function embryo(g,saved,cut={}){
       if(m.pump){
         // The receptor gain alone cannot revive quiet tissue between ports.
         // Adjust the local pressure decay itself with the slower load trace.
-        const h=clocks[k],load=s.cells[a].load;
-        const leak=1-(1-g.leak)*h*h+m.pump*h*Math.tanh(3*load);
+        const h=clocks[k],load=s.cells[a].load-(s.cells[a].damping??0);
+        const leak=1-(1-g.leak)*h*h+m.pump*h*(shared?shared[k]:Math.tanh(3*load));
         sheet.sites[j].leak=leak;sheet.sites[j+1].leak=leak;
       }
       sheet.sites[j].edges[0].gain=-w;sheet.sites[j+1].edges[0].gain=w;
@@ -110,6 +115,11 @@ export function embryo(g,saved,cut={}){
       v.error+=m.gland*(strain[a]/size-v.error);
       if(cut.frozen)continue;
       const pressure=Math.hypot(s.p[3*a],s.p[3*a+1]);
+      if(cut.rider){
+        // Per-observation derivative, available after the local reading.
+        // Positive pressure slope reduces the next injection of energy.
+        v.damping=cut.rider*m.slope*(pressure-Math.hypot(old[3*a],old[3*a+1]));
+      }
       const factor=control?control.rate(a):1;
       v.load+=factor*m.gland*(m.target-pressure-v.load);
       v.gain=1+limit(v.gain-1+m.homeostasis*v.load);

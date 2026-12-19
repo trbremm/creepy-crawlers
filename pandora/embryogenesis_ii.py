@@ -70,7 +70,7 @@ def study(seed,arms=ARMS,regulate=False):
     boards=[grow(write(regulate),seed+10000*i) for i in range(2)]
     with worker(boards,MODULE) as call,worker(boards,MODULE) as test:
         for arm in arms:
-            assert arm in ARMS
+            assert arm in ARMS or arm=='pooled'
             cut={} if arm=='woven' else {arm:True}
             states=[None,None]
             rows,_=life(call,seed,380,cut=cut,states=states)

@@ -4,6 +4,23 @@ from .embryogenesis_ii import MODULE,write,grow,worker,life
 
 
 class Braid(unittest.TestCase):
+    def test_return_is_delayed(self):
+        boards=[grow(write(True,True),n) for n in (71,83)]
+        state=[None,None]
+        with worker(boards,MODULE) as run:
+            rows,_=life(run,103,64,states=state)
+        with worker(boards,MODULE) as replay:
+            tape=[s for s,c,h in rows[0][-20:]]
+            target=[c for s,c,h in rows[0][-20:]]
+            for cut in ('upOnly','scramble','fundamental','flatMetric','equal',None):
+                replay(id=0,reset=True,state=state[0],cut={cut:True} if cut else {})
+                branch=replay(id=0,tape=tape)
+                self.assertEqual(branch[0]['xy'],target[0]['xy'])
+                if cut:
+                    self.assertNotEqual(branch[-1]['xy'],target[-1]['xy'])
+                else:
+                    self.assertEqual(branch,target)
+
     def test_genome(self):
         for regulated in (False,True):
             g=write(regulated)

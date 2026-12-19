@@ -20,6 +20,9 @@ def report():
             for r in rows:
                 assert r['seed']==seed and r.get('regulate',False)==active
                 groups[active,r['arm']].append(r)
+        pooled=records(ROOT/f"pooled-{seed}.jsonl")
+        assert len(pooled)==2 and all(r['arm']=='pooled' and r['seed']==seed for r in pooled)
+        groups[True,'pooled'].extend(pooled)
     print('Local regulation, variant, moving, tiles, rms, hub loss, sham loss, depth, paired, mean rest shift')
     for key,rs in groups.items():
         assert len(rs)==6
@@ -53,6 +56,21 @@ def meta():
               *[sum(r['metrics'][a][j]>r['metrics'][b][j] for r in rows) for j in (1,2,3,5)])
 
 
+def balance():
+    rows=records(ROOT/'stability-ii.jsonl')
+    assert len(rows)==len({(r['seed'],r['body'],r['mode']) for r in rows})==24
+    for mode in ('plain','slope','reverse','local'):
+        rs=[x for x in rows if x['mode']==mode]
+        print(mode,'deviation, late deviation, moving with and without shove, contact frames after shove')
+        print(*(round(mean(x[k] for x in rs),6) for k in
+                ('deviation','late','pushedMoving','moving','pushedHits')))
+        for k in ('velocityGap','passiveGap','motorGap'):
+            print(k,*[round(mean(col),7) for col in zip(*(x[k] for x in rs),strict=True)])
+        print('lower final than initial velocity gap',
+              sum(x['velocityGap'][-1]<x['velocityGap'][0] for x in rs))
+
+
 if __name__=='__main__':
     report()
     meta()
+    balance()
