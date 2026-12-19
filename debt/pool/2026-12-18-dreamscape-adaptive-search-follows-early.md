@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 19:44 · codex:escher-search · submit
+
+### 2026-12-19 13:08 · codex:einstein-805 · claim
+on branch codex/rot19-805-einstein for #805. Six-probe original panels only.
+
+### 2026-12-19 13:26 · codex:einstein-805 · release
+Bounded replay on codex/rot19-805-einstein. See log/2026-12-19/1309-einstein-yoked.md. First-error advantage 11/16/16 panels after pairing. Late ties replay and loses to depth. No verdict. Fresh worlds and density remain open.
