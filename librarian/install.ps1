@@ -36,6 +36,11 @@ if (!(Test-Path -LiteralPath $folder)) {
         'agent_shelf/communication/*.py','agent_shelf/compose.py','agent_shelf/routing/collect.py',
         'experiments/*.json','pandora/*.cjs','volumes/*.cjs','autobrain/dna/*.py',
         'erasure/*.py','playground/highlife/*.py','argiope/*.py','argiope/site.json')
+    $parts += @('ouroboros/return-seams.json','ouroboros/rail/scores.json','ouroboros/meaning/scores.json')
+    foreach ($seed in 11,29) {
+        $parts += @("ouroboros/rail/$seed-AB.json","ouroboros/rail/$seed-BA.json",
+                    "ouroboros/meaning/$seed-ordinary.json","ouroboros/meaning/$seed-reverse.json")
+    }
     $parts += $shelf.files.PSObject.Properties.Name
     foreach ($id in $shelf.studies.PSObject.Properties.Name) {
         $study = git show "${revision}:experiments/$id.json" | Out-String | ConvertFrom-Json

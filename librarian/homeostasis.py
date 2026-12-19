@@ -243,6 +243,7 @@ def tick(repo, home, config, *, now=None, once=False):
             s["snapshot"] = rev
         s.update(active=None, finished=datetime.now().isoformat(timespec="seconds"))
         s["attention"] = {
+            "learning": s["results"].get("insight", {}).get("learning", {}),
             "insight_unmapped": s["results"].get("insight",{}).get("counts",{}).get("unmapped"),
             "site": sum(len(s["results"].get("site",{}).get(k,[])) for k in ("missing","stale","broken")),
             "handoffs": len(s["results"].get("handoffs",{}).get("review",{})),
@@ -257,11 +258,39 @@ def tick(repo, home, config, *, now=None, once=False):
 
 def control(argv):
     parser = argparse.ArgumentParser(prog="python -m pandora homeostasis")
+    if argv[:1] == ["recall"]:
+        from insight.pupils import recall
+        parser.prog += " recall"
+        parser.add_argument("study")
+        parser.add_argument("dialect")
+        parser.add_argument("cue")
+        parser.add_argument("stream", nargs="+", type=int)
+        args = parser.parse_args(argv[1:])
+        try:
+            home = folder()
+            data = json.loads((home/"insight/latest.json").read_bytes())
+            state = json.loads((home/"status.json").read_bytes())
+            if state.get("insight_pending") or state.get("snapshot") != data["snapshot"]:
+                parser.error("Wait for a current Insight replay")
+            print(json.dumps(recall(data, args.study, args.dialect, args.cue, args.stream)))
+        except (OSError, KeyError, ValueError) as exc:
+            parser.error(f"No matching active examiner or invalid history: {exc}")
+        return 0
     parser.add_argument("action", choices=["status","pause","resume","pause-dream","resume-dream",
-                                           "pause-insight","resume-insight","skills"])
+                                           "pause-insight","resume-insight","skills","families","recall"])
     parser.add_argument("study", nargs="?")
     args = parser.parse_args(argv)
     home = folder()
+    if args.action=="families":
+        path = home/"insight/latest.json"
+        if not path.exists():
+            parser.error("No completed Insight run")
+        data = json.loads(path.read_bytes())
+        groups = data.get("learning", {}).get("families", [])
+        if args.study:
+            groups = [g for g in groups if args.study in g["studies"]]
+        print(json.dumps(dict(snapshot=data["snapshot"], families=groups), indent=2))
+        return 0
     if args.action=="skills":
         found = False
         for name in ("latest", "backfill"):
@@ -275,6 +304,8 @@ def control(argv):
                     continue
                 study = data["studies"][args.study]
                 result.update(study)
+                if "examiner" in study:
+                    result["learned"] = data["learning"]["readers"][study["examiner"]]
                 if "goal" in study:
                     result["control"] = data["verified"]["proofs"][study["goal"]]["control"]
                     result["plan"] = [data["verified"]["recipes"].get(step, {"base":step})
@@ -288,7 +319,7 @@ def control(argv):
             return 1
         return 0
     if args.study:
-        parser.error("Only skills accepts a study ID")
+        parser.error("Use skills or families with a study ID")
     if args.action=="status":
         report = home/"status.json"
         if not report.exists():
