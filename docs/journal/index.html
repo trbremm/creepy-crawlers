@@ -92,6 +92,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-kraken-bank"><h2>19 December 2026. A rhythm from birth</h2><p>We gave one twin all four candidate rhythms at once. Its sibling gained them gradually. Starting with all four won five of nine comparisons, yet earned less across the whole exam. <a href="../argiope/kraken-moire.html">Compare the twins</a>.</p></article>
 <article class="day" id="d2026-12-19-kraken-challenge"><h2>19 December 2026. Silence wins until we wait</h2><p>We paid for both sensors and silenced their return. Kraken caught the right object 26 times before the deadline. Listening gave only 19 early catches but reached 39 when we waited. <a href="../argiope/kraken-moire.html">See the controlled comparison</a>.</p></article>
 <article class="day" id="d2026-12-19-kraken-review"><h2>19 December 2026. A quick catch with no clue</h2><p>In a replay with centered targets, two sensors gave Kraken six more early catches than we expected with one. All six came when the signals cancelled. The lead vanished when we waited for late catches. <a href="../argiope/kraken-moire.html">Compare both deadlines</a>.</p></article>
 <article class="day" id="d2026-12-19-kraken-motion"><h2>19 December 2026. A push and a turn</h2><p>We exchanged sensory signals between swimmers pushed in opposite directions. Two stayed closer to their original path with their own signals. After a turn, only the third did. <a href="../argiope/kraken-moire.html">Compare the swimmers</a>.</p></article>

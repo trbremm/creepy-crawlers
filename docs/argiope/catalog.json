@@ -3199,7 +3199,7 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Rotate offers and keep late contacts separate. Exchange pressure signals between opposite pushes and compare recovery."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Train newborn twins with staged or immediate access to the same rhythms. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Rotate offers and keep late contacts separate. Exchange pressure signals between opposite pushes and compare recovery."
         }
       ],
       "sha256": {
@@ -3319,9 +3319,12 @@
           "kraken/k19_review.py",
           "log/2026-12-19/0510-kraken-challenge.md",
           "kraken/k19_challenge.mjs",
-          "kraken/k19_challenge.py"
+          "kraken/k19_challenge.py",
+          "log/2026-12-19/0540-kraken-bank.md",
+          "kraken/k19_bank.mjs",
+          "kraken/k19_bank.py"
         ],
-        "source_revision": "21ffce1305045c115fa95edb0f20b371407387fe",
+        "source_revision": "e55f8af459e8221c7298bd861af3685eb9eac7e0",
         "claims": [
           [
             "Direction",
@@ -3372,6 +3375,11 @@
             "Forced silence",
             "26 early holds",
             "Across 52 new trials, silence gave 26 correct holds by the deadline against 19 with both sensors. With more time the sensors reached 39. Silence stayed at 26."
+          ],
+          [
+            "Newborn twins",
+            "Five wins in nine pairs",
+            "Giving each pupil all four candidate rhythms from birth helped in five comparisons after listening costs. Introducing them gradually won all three comparisons in the second-order world on the first exam."
           ]
         ],
         "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
@@ -3388,7 +3396,7 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Rotate offers and keep late contacts separate. Exchange pressure signals between opposite pushes and compare recovery."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Train newborn twins with staged or immediate access to the same rhythms. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Rotate offers and keep late contacts separate. Exchange pressure signals between opposite pushes and compare recovery."
         },
         {
           "id": "kraken-read-location",
@@ -3428,6 +3436,9 @@
         "log/2026-12-19/0510-kraken-challenge.md": "9a7d20a098fced520bb048bba81ac1e57a2cf030d49bed82675d9517e3e1f394",
         "kraken/k19_challenge.mjs": "8df91474f61a6638c532137545afe2a2e94d23543ba85619d51f02d431d12d6b",
         "kraken/k19_challenge.py": "b086cc4daada08ca29c941a6a6cbe1d79d54d2740118210c7692328d1a4aaed7",
+        "log/2026-12-19/0540-kraken-bank.md": "7b40d7c89a47b003e8f4264628dd06a0031a4c25bd40a38b7bd239f228d8da9f",
+        "kraken/k19_bank.mjs": "6a1ab121a55e22ae7346ade974ece45ce5fda46f94b977cdb5717cc44b65fc81",
+        "kraken/k19_bank.py": "17d219051d1c99d83824fe05a4512804b4e32f11635af363b661dd7d7da91905",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
@@ -4471,7 +4482,7 @@
       ],
       "sha256": {
         "log/2026-12-18/1307-librarian-research-body.md": "1516aca5bcdb27e3c5bf77f6de5f4503e70b1392e220d867ee1e2e08786c38d6",
-        "argiope/research-body.json": "39c842f302fc543885847371786159ebf7ef8722a98baf9d4a623ec82fc654d1",
+        "argiope/research-body.json": "fb9d0ba3defcd52ab4e6cc894dd9e35aaecf8109462a89b50252f999e4e17458",
         "mendel/research.py": "4175ee06374ee621c92e2a8e2132cf86ca4b060ff317c347c8fc6094bb08fd3c",
         "librarian/relations.py": "bd413b5f49de850e7c92b312eeb4444b3de27b3eeeffe08cd26ffcb53a951b9b",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
@@ -7487,7 +7498,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Move one pulse to change a reach. Compare a quick default catch with a slower informed reach.",
+        "mechanism": "Move one pulse to change a reach. Compare twins who get their rhythms at different ages.",
         "parts": [
           "Motion",
           "Creatures"
@@ -7585,11 +7596,11 @@
             "site-kraken"
           ],
           "question": "Which listening pattern changes the reach?",
-          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Rotate offers and keep late contacts separate. Exchange pressure signals between opposite pushes and compare recovery."
+          "check": "Hold the sensor choice fixed, then fix only the rhythm. Compare a dormant bank at equal fees. Train newborn twins with staged or immediate access to the same rhythms. Try every sensor combination at each purchase count. Compare pairs with either sensor alone and with forced silence at the original price. Rotate offers and keep late contacts separate. Exchange pressure signals between opposite pushes and compare recovery."
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "02a59e92b45d56fe04856a4dc7f137a5c47913e6a9ef723d8b07737dad2f850d",
+        "experiments/site/site-kraken.json": "21e72341fc7aacb4f0535b318bd6c24dda1ea0993d4bc3b442184b8551b06870",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
@@ -21797,7 +21808,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Move one pulse to change a reach. Compare a quick default catch with a slower informed reach.",
+          "blurb": "Move one pulse to change a reach. Compare twins who get their rhythms at different ages.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21820,7 +21831,7 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
         "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
       },
-      "genome_sha256": "02a59e92b45d56fe04856a4dc7f137a5c47913e6a9ef723d8b07737dad2f850d",
+      "genome_sha256": "21e72341fc7aacb4f0535b318bd6c24dda1ea0993d4bc3b442184b8551b06870",
       "instrument_sha256": "b7cf1386c9d1bfe520b550ef094e14816b447e277a2a675e9982c7a9fb0c2182",
       "study": "site-kraken",
       "output_sha256": "9853f812fdba2fe12b072a73363e49aef2f726b6ccc6a40eb41a5b6cb74177b4"
@@ -24961,8 +24972,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "6a7c964e4103944e8645887814c0ecdda41d8eed78f680c387eb421e4fa15009",
-      "instrument_sha256": "0035fb6965fee62965479deec62ee08e214b98729635efe6af9525a2b74fe0bc",
-      "output_sha256": "615ed4926110cad0ab2be0175df6d0b82879bc21c6ec204cade2e20fcc57cb23"
+      "instrument_sha256": "d5bda43d2866612cc095cf6fc3b3ff164bae44e4e0be46d6cb7ff285b193fa62",
+      "output_sha256": "24fc0b1b196b78d934cad3eae28e00ac5532ab496861d0f487da765ebae4af21"
     },
     {
       "id": "site-choosing",
@@ -26758,7 +26769,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "3e43331179e0475836488590af8f22927423b4dd270a18654baeceb408c831eb"
+      "output_sha256": "cb603c41339b655695333a45a601cd94d111f2089fb3677b97e729015706ce64"
     },
     {
       "id": "site-material-local-arms",
