@@ -59,10 +59,17 @@ def consolidate(result, data):
     retrieval, exams = neighbours.train(words, labels, pending)
     readers, groups = {}, defaultdict(list)
     reasons = Counter()
-    for k in sorted(pending):
+    # Promotion changes the backlog, but recall still needs independent cue evidence.
+    goals = {"position": "position", "relation": "event"}
+    verified = {k: goals[r["goal"]] for k, r in rows.items()
+                if r["status"] == "verified" and r.get("goal") in goals}
+    for k in sorted(pending | verified.keys()):
         row = rows[k]
-        row["comparison"] = exams.get(k, {})
+        if k in pending:
+            row["comparison"] = exams.get(k, {})
         port, reason = contract(row, studies[k], data["pins"])
+        if k in verified and port != verified[k]:
+            continue
         if port:
             if port not in readers:
                 readers[port] = pupils.learn(port, data["epoch"])
@@ -79,6 +86,7 @@ def consolidate(result, data):
     result["summary"]["learning"] = dict(
         epoch=data["epoch"], examined=len(pending), retrieval=retrieval,
         readers=sorted(readers), covered=sorted(k for k in pending if "examiner" in rows[k]),
+        verified_with_examiner=sorted(k for k in verified if "examiner" in rows[k]),
         unresolved=sum(reasons.values()), reasons=dict(reasons), families=len(families))
 
 
