@@ -85,8 +85,8 @@ for(const w of worlds){
     console.log(name,actual.correct,blocked.correct,history.join(','));
     continue;
   }
-  if(['bridge','cycles','blocks'].includes(job)){
-    const base=read(name);
+  if(['bridge','cycles','blocks','carryover'].includes(job)){
+    const base=job==='carryover'?null:read(name);
     // Pick the bridge with the most unseen cross-component probes.
     const options=w.pairs.map((edge,k)=>{
       const group=new Set([edge[0]]);
@@ -99,9 +99,12 @@ for(const w of worlds){
       return {k,edge,spans,size:w.test.filter(spans).length,group:[...group]};
     });
     const best=options.sort((a,b)=>b.size-a.size)[0];
-    if(job==='blocks'){
-      const {blocks}=await import('./grove_blocks.mjs');
-      output.push(...blocks({w,best,truth,exam,prior:read('cycles'),stores,
+    if(['carryover','blocks'].includes(job)){
+      const hooks={w,best,truth,exam,stores,
+        unit:(state,key)=>{
+          p=state.slice();
+          return event(key,false).answer;
+        },
         probe:(state,noBias)=>{
           const carrier=s.sites[s.out].edges.find(e=>e.from===s.banks[0].root.carrier);
           assert.equal(carrier.gain,.02);
@@ -119,7 +122,14 @@ for(const w of worlds){
           p=state.slice();
           for(const k of keys)event(k,true);
           return p.slice();
-        }}));
+        }};
+      if(job==='carryover'){
+        const {carryover}=await import('./grove_carryover.mjs');
+        output.push(...carryover(hooks));
+      }else{
+        const {blocks}=await import('./grove_blocks.mjs');
+        output.push(...blocks({...hooks,prior:read('cycles')}));
+      }
       continue;
     }
     if(job==='cycles'){
