@@ -1,0 +1,13 @@
+{
+  "topic": "kraken-mechanics",
+  "intent": "Separate mechanical timing from sensory sampling and motor recruitment.",
+  "intervention": "Replay a fixed motor vector across touch ages and placements, measure solver and input clocks, and insert a missed tip bit once.",
+  "observation": "Two nine-step contacts differed in detection after a 2 ms shift. Tip-bit replay changed joint 7 torque by -0.02355. An inward replay moved the peak to joint 6. Neither caused sampled recontact.",
+  "interpretation": "The clock of a touch sensor can erase a complete event despite preserved sensitivity downstream.",
+  "uncertainty": "One posture and imposed command. No continuous force estimate, learned recovery or benefit. Other senses remain.",
+  "next_test": "Can local pressure bridge the sensory gap without reporting detected events twice?",
+  "source": "log/2026-12-19/0641-kraken-pressure-mechanics.md",
+  "revision": "2a55ef452b312dbca6377c137ac344ae9a50fcd2",
+  "outcome": "supports",
+  "audience": "Kraken, Gauss and Cajal"
+}
