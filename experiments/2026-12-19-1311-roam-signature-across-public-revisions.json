@@ -1,0 +1,30 @@
+{
+  "title": "Roam signature across public revisions",
+  "question": "Can public source bytes explain the archived Roam memory signature?",
+  "mechanism": "The board and three ordered source digests determine the expected signature.",
+  "try": "Change line endings independently for each source.",
+  "observe": "Zero of eight signatures matched. The envelope checksum passed.",
+  "prediction": "Even mixed endings will miss the historical signature.",
+  "control": "An unchanged synthetic memory loads. Adding a space to the first source blocks it.",
+  "procedure": "python -B -m pandora.audit_roam_origin",
+  "limits": "Local origin refs at three exact paths only. No live replay.",
+  "status": "Historical source unresolved",
+  "version": 1,
+  "id": "2026-12-19-1311-roam-signature-across-public-revisions",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "",
+    "relation": "",
+    "partner": "",
+    "alt": ""
+  },
+  "source_revision": "e8d821d68f25eaf0966e92bfdb2f7a5fc7bc1b9c",
+  "sources": [
+    "log/2026-12-19/1311-roam-signature-across-public-revisions.md"
+  ],
+  "related": [],
+  "parts": [],
+  "claims": []
+}

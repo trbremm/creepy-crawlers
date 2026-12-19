@@ -1,0 +1,12 @@
+{
+  "kind": "extend",
+  "target": "log/2026-12-16/2119-pandora-sanity-check-the-12-16-merge-broke-the.md",
+  "because": "The prior replay compared uniform endings. Independent file endings give six further cases.",
+  "check": "Require synthetic acceptance and rejection after changing one source byte. Compare all eight signatures.",
+  "paths": [
+    "debt/tech/2026-12-16-roam-test-restarts-rejects-the-historical.md",
+    "experiments/2026-12-19-1311-roam-signature-across-public-revisions.json",
+    "log/2026-12-19/1311-roam-signature-across-public-revisions.md",
+    "pandora/audit_roam_origin.py"
+  ]
+}
