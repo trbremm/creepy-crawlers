@@ -3155,9 +3155,11 @@
           "kraken/moire_live.mjs",
           "kraken/moire_check.mjs",
           "volumes/kraken_fringe.mjs",
-          "pandora/kraken_moire.py"
+          "pandora/kraken_moire.py",
+          "log/2026-12-19/0141-kraken-night.md",
+          "kraken/moire_deadline.py"
         ],
-        "source_revision": "fed5e24157cd614423219d016e089a0a6a076ab7",
+        "source_revision": "5754786f0f851853be568f1a0a84a91a2c5eba6d",
         "claims": [
           [
             "Direction",
@@ -3173,6 +3175,11 @@
             "Free swim",
             "64 changes",
             "The first swimmer changed its listening pattern 64 times in the sampled frames over 18 seconds."
+          ],
+          [
+            "Deadline",
+            "82 ticks",
+            "The learned arms first beat both controls in total at 82 ticks. All three bodies did so by tick 83."
           ]
         ],
         "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
@@ -3200,6 +3207,8 @@
         "kraken/moire_check.mjs": "4ce64d9f65fc3fe453d12800444e21d737bf5007d71abdf7e5a1fec251d8b504",
         "volumes/kraken_fringe.mjs": "41d993472afe6a9874fb45fe0f35256e05c1067e345e2b606931d35d0f17a9e8",
         "pandora/kraken_moire.py": "65ca14fe96f619dec6dcc8933a11314db41e3e53a02e90144b6802043deb59b2",
+        "log/2026-12-19/0141-kraken-night.md": "fca635bd1fe1d56e69dd3226f631e79ed790321610b5d6a6ef19bcaa9fcd9734",
+        "kraken/moire_deadline.py": "49f53c08dd1067b9f0e308aaa42d0d405c5e49d6f260a2e58b5af029091ca6a3",
         "docs/style/pyro.js": "493180b9e04f31d66f05229512e30b91790a772fba9887d2c39e1d2c79faec67",
         "docs/recursive-hive/discover.js": "0362326e7fa82fdaed5d1ec214e999473a67dc2bde5b798d033fe484bbab3691",
         "docs/recursive-hive/core.js": "554598e6efd8d3a84321183b8a6c6f0f1252841dcff8ee944571438daff046b9",
@@ -7259,7 +7268,7 @@
         },
         "title": "The kraken",
         "question": "What happens when all eight tentacles share a moving body?",
-        "mechanism": "Move one pulse to change a reach. Watch four listening apertures move eight arms.",
+        "mechanism": "Move one pulse to change a reach. See how three extra ticks change the result.",
         "parts": [
           "Motion",
           "Creatures"
@@ -7361,7 +7370,7 @@
         }
       ],
       "sha256": {
-        "experiments/site/site-kraken.json": "578d61cdd5685057ade4d7c0306bbc1b783d85b4a0481d016a8b57e6958cfd2f",
+        "experiments/site/site-kraken.json": "18a9f99e078c43ddcbf1acc976a2e6a8679fd1468d9479263045d3e250d2b931",
         "argiope/studies.json": "84975b10b21526f5c3384c5d226f87b4b91be2f9e96b9b637a2137931670ebf1"
       },
       "instrument": {
@@ -21569,7 +21578,7 @@
           "level": "creatures",
           "rank": "card",
           "title": "The kraken",
-          "blurb": "Move one pulse to change a reach. Watch four listening apertures move eight arms.",
+          "blurb": "Move one pulse to change a reach. See how three extra ticks change the result.",
           "card": "style/cards/kraken.svg",
           "question": "What happens when all eight tentacles share a moving body?",
           "lab": "argiope/site-kraken.html"
@@ -21592,7 +21601,7 @@
         "style/pin.js": "23b286e5080c7933c93f5d45f4b274d76a34589a30435b63173730429c6b115a",
         "kraken/play.js": "cc7e58c5bfb070340de1e90738d69e390a551d301c64eb8504a2198d92883de3"
       },
-      "genome_sha256": "578d61cdd5685057ade4d7c0306bbc1b783d85b4a0481d016a8b57e6958cfd2f",
+      "genome_sha256": "18a9f99e078c43ddcbf1acc976a2e6a8679fd1468d9479263045d3e250d2b931",
       "instrument_sha256": "b0bbbf8263560e829d60f733d66b6fbbe9fd4e0cecfcb7bb4b04a30f16d0a7c3",
       "study": "site-kraken",
       "output_sha256": "b113f2f9cfc763f76d72e4119900c79f0291e3bdab5778efe0d1fd01226a941d"
@@ -24733,8 +24742,8 @@
         "style/site.js": "911f7900c62318df36fdf9246cb923ec48639d5cee0802b947cf01f306e3bc35"
       },
       "genome_sha256": "6a7c964e4103944e8645887814c0ecdda41d8eed78f680c387eb421e4fa15009",
-      "instrument_sha256": "0d797fbf9170685582197f825ee9eb950d80b68568981f4fce64e399c1cc92d8",
-      "output_sha256": "0205d6f4459318dcc6a6230c40c35af8c0d61bd0590492fd372df72a4d5846e7"
+      "instrument_sha256": "0d90e78c6236edc8541b4858a1866d8c66692de1bea7dd45b81d2ab3a9f56b5d",
+      "output_sha256": "984d6a08bded2777ec6a2106c0143e508e882e166349ebad40047e095df7cbc6"
     },
     {
       "id": "site-choosing",
@@ -26530,7 +26539,7 @@
       },
       "genome_sha256": "c26a1f74d950ccb1af3719b6fa1e5b2375ba6c0367e4060b78ac967c825beb81",
       "instrument_sha256": "ba9780e8edfe5494de7c4b4bc547aad0fc5d8a27ef43c7bde1eea0008ebf0e6b",
-      "output_sha256": "b24656b8efa6b6dbe3f7ac8370ac00204dfc749590fac53d4dc83ca39e71fbdb"
+      "output_sha256": "8c931e76e1fba5230b31b0ed4c02ffa05ba1fec7b354a4e20d2b7f2bf220b238"
     },
     {
       "id": "site-material-local-arms",

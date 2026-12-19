@@ -1,0 +1,13 @@
+{
+  "topic": "kraken-deadline",
+  "intent": "When does the advantage reverse?",
+  "intervention": "Reconstruct all 105 deadlines and check 144 paired rows.",
+  "observation": "First aggregate win at 82 elapsed ticks and first win on all bodies at 83.",
+  "interpretation": "Fixed-window acquisition and complete holds give different rankings.",
+  "uncertainty": "Endpoint replay only. No fresh movement or continuous trajectories.",
+  "next_test": "Freeze 80 ticks and complete follow-up on new offset trials.",
+  "source": "log/2026-12-19/0141-kraken-night.md",
+  "revision": "5754786f0f851853be568f1a0a84a91a2c5eba6d",
+  "outcome": "open",
+  "audience": "Kraken and Council"
+}

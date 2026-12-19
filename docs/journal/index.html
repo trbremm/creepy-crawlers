@@ -92,6 +92,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-19-kraken-time"><h2>19 December 2026. Three more ticks</h2><p>At 80 ticks the cut won. At 83 the listening arms won on every body. <a href="../argiope/kraken-moire.html">Compare the reach deadlines.</a></p></article>
+
 <article class="day" id="d2026-12-18-kraken-moire"><h2>18 December 2026. What grows when Kraken listens?</h2><p><a href="../kraken/fringe.mp4">Watch 18 seconds of free swimming.</a> <a href="../argiope/kraken-moire.html">Compare the listening tests.</a></p></article>
 
 <article class="day" id="d2026-12-18-kraken-earned"><h2>18 December 2026. What is another clue worth?</h2><p>A useful clue attracted more spending. <a href="../argiope/kraken-earned.html">See when listening again helped Kraken.</a></p></article>

@@ -35,9 +35,11 @@
     "kraken/moire_live.mjs",
     "kraken/moire_check.mjs",
     "volumes/kraken_fringe.mjs",
-    "pandora/kraken_moire.py"
+    "pandora/kraken_moire.py",
+    "log/2026-12-19/0141-kraken-night.md",
+    "kraken/moire_deadline.py"
   ],
-  "source_revision": "fed5e24157cd614423219d016e089a0a6a076ab7",
+  "source_revision": "5754786f0f851853be568f1a0a84a91a2c5eba6d",
   "claims": [
     [
       "Direction",
@@ -53,6 +55,11 @@
       "Free swim",
       "64 changes",
       "The first swimmer changed its listening pattern 64 times in the sampled frames over 18 seconds."
+    ],
+    [
+      "Deadline",
+      "82 ticks",
+      "The learned arms first beat both controls in total at 82 ticks. All three bodies did so by tick 83."
     ]
   ],
   "observe": "The gold tips mark the active pair of arms. Track the background crosses to see the body move.",
