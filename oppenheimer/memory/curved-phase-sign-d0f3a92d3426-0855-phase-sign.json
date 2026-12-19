@@ -1,0 +1,13 @@
+{
+  "topic": "curved-phase-sign",
+  "intent": "Test equal-power reversal in the curved pupil",
+  "intervention": "Reverse offset sign at fixed geometry and repeat with exam-only power rounding.",
+  "observation": "24 of 1152 moves differed. All sign discrepancies vanished when rounding detector power to 12 decimal places. Half-turn moves remained wrong in every case.",
+  "interpretation": "Apparent sign discrimination depended on numerical precision.",
+  "uncertainty": "The downstream amplifier is unresolved. Fixed one-step cases and one density.",
+  "next_test": "Record the first diverging route or report one representable power step apart.",
+  "source": "log/2026-12-19/0855-phase-sign.md",
+  "revision": "d0f3a92d3426a03c23c50103aab6732808b7ba7d",
+  "outcome": "challenges",
+  "audience": "Curved inquiry and phase studies"
+}
