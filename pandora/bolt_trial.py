@@ -43,7 +43,7 @@ def experience(board,pattern="intermittent"):
 
 
 @contextmanager
-def controller(pattern="intermittent", *, live=False, cancel=None, gland=False, chorus=False, cord=False):
+def controller(pattern="intermittent", *, live=False, cancel=None, gland=False, chorus=False, cord=False, tide=None):
     chorus=chorus or cord
     gland=gland or chorus
     if gland and not live:
@@ -52,6 +52,15 @@ def controller(pattern="intermittent", *, live=False, cancel=None, gland=False, 
     if cord:
         from .cord import study
         card=study()
+        if tide:
+            from mendel import hemispheres
+            if tide not in ('yin','yang'):
+                raise ValueError('Unknown Tide body')
+            packet=json.loads((Path(os.environ['COMPASS_TIDE'])/(tide+'.json')).read_bytes())
+            if packet['name']!=tide:
+                raise ValueError('Wrong Tide body')
+            card['board']=hemispheres.grow(hemispheres.persistence())
+            card['transfer']=packet['field']
     else:
         board=value.grow(value.write(body))
         card=dict(board=board,experience=experience(board,pattern))
@@ -113,8 +122,13 @@ def run_selected(toy,stop=None,observe=None,level=lambda:255,*,gland=False,choru
     from uuid import uuid4
     path=out/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'-'+uuid4().hex[:10]+'.jsonl')
     print('Local recording',path,flush=True)
-    with controller(live=True,cancel=cancelled,gland=gland,chorus=chorus,cord=cord) as step,path.open('x',encoding='utf8') as trace:
-        protocol='compass-cord-1-reverse' if cord else 'chorus-ink' if chorus else 'gland-1' if gland else 'value-live'
+    tide=None
+    if cord and os.environ.get('COMPASS_TIDE'):
+        from spherov2.toy.bolt import BOLT
+        from spherov2.toy.sprk2 import Sprk2
+        tide={BOLT:'yin',Sprk2:'yang'}[type(toy)]
+    with controller(live=True,cancel=cancelled,gland=gland,chorus=chorus,cord=cord,tide=tide) as step,path.open('x',encoding='utf8') as trace:
+        protocol='compass-persistence-1' if tide else 'compass-cord-1-reverse' if cord else 'chorus-ink' if chorus else 'gland-1' if gland else 'value-live'
         hardware.emit(trace,dict(event='session',protocol=protocol,seconds=None,budget=None))
         print('Starting BOLT. Ctrl+C to stop.',flush=True)
         try:

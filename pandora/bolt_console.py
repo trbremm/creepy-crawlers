@@ -79,7 +79,10 @@ class Session:
     def __init__(self,gland=False,chorus=False):
         self.gland=gland or chorus
         self.chorus=chorus
-        self.cord=False
+        import os
+        self.cord=bool(os.environ.get('COMPASS_TIDE'))
+        if self.cord:
+            self.chorus=self.gland=True
         self.lock=Lock()
         self.stop=Event()
         self.busy=False
@@ -282,6 +285,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200,self.server.session.snapshot())
         if self.path=='/':
             page=(ROOT/'sphero/chronos.html').read_bytes()
+            import os
+            if os.environ.get('COMPASS_TIDE'):
+                page=page.replace(b'Compass Cord',b'Compass Tide')
             return self.reply(200,page.replace(b'__TOKEN__',self.server.token.encode()),'text/html')
         assets={f'/style/{file}':ROOT/'docs/style'/file for file in
                 ('pyro.css','pyro.js','site.css','site.js','pin.js')}
