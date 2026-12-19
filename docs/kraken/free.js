@@ -1,3 +1,4 @@
+import {relay} from './ring.mjs';
 import {sampleSkin,readSkin} from './touch_trace.mjs';
 import {step as pressureStep} from './pressure_only.mjs';
 import {stimulate} from './pressure.js';
@@ -52,6 +53,7 @@ export class Cortex {
   // Continuous extension of volumes/genome_colonies.cjs signal(). Each cell
   // has an adapting receptor. Homologous cells share weak lateral input.
   step(s) {
+    if(this.plasticity?.ring)s=relay(this,s);
     const inputsByLobe=angles.map((_,i)=>[...s.touch[i], ...s.angle[i], ...s.speed[i],
         s.eye[i], s.turn, s.hunger, s.effort, s.depletion, s.curiosity, s.pressure[i], s.shadow[i]]);
     const internal=this.plasticity?.pressureOrgan?
@@ -79,7 +81,7 @@ export class Cortex {
           const weight=this.reward?e.weight+this.lobes[i].contacts[id][k].change:e.weight;
           sum+=weight*history[e.delay-1][e.from]*transmit(this.lobes[i],e.from,this.plasticity?.material,this.cut);
         }
-        const lateral = .09*(neighbour(-1)[id]+neighbour(1)[id]);
+        const lateral = s.stem?0:.09*(neighbour(-1)[id]+neighbour(1)[id]);
         const rhythm=this.plasticity?.rhythm;
         const extra=rhythm?echo(this.lobes[i].rhythm[id],history,id,rhythm,this.cut):0;
         return Math.tanh(hold*history[0][id]+gain*sum/(1+conductance)+lateral+extra+

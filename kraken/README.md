@@ -1,5 +1,7 @@
 # The kraken
 
+[Eight arms, one swim](results/ring-v1/octopus.mp4) - [Two routes for a missing touch](../log/2026-12-19/0912-kraken-ring.md)
+
 [Same approach, different contact duration](results/wave-v1/contact.mp4) - [Matched pressure forks and short windows](../log/2026-12-19/0501-kraken-pressure-contact.md)
 
 [One returning pulse changes a later reach](results/wave-v1/pulse.mp4) - [Timing controls and failed postures](../log/2026-12-19/0321-kraken-pressure-wave.md)

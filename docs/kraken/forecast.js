@@ -39,8 +39,8 @@ export function update(lobes,raw,g,cut){
     }
     for(let k=g.depth-1;k>0;k--)x[k]=x[k-1];
     p.delta=x[0]=change[i][j];
-    x[g.depth]=change[(i+7)%8][j];
-    x[g.depth+1]=change[(i+1)%8][j];
+    x[g.depth]=g.ring?0:change[(i+7)%8][j];
+    x[g.depth+1]=g.ring?0:change[(i+1)%8][j];
     p.last=raw[i][j];
     p.forecast=p.last+x.reduce((s,v,k)=>s+v*w[k],0);
     return cut.mute?0:g.expression*correction;
