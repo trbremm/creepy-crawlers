@@ -85,8 +85,8 @@ for(const w of worlds){
     console.log(name,actual.correct,blocked.correct,history.join(','));
     continue;
   }
-  if(['bridge','cycles','blocks','carryover','feedback','wave'].includes(job)){
-    const base=['carryover','feedback','wave'].includes(job)?null:read(name);
+  if(['bridge','cycles','blocks','carryover','feedback','wave','timing'].includes(job)){
+    const base=['carryover','feedback','wave','timing'].includes(job)?null:read(name);
     // Pick the bridge with the most unseen cross-component probes.
     const options=w.pairs.map((edge,k)=>{
       const group=new Set([edge[0]]);
@@ -99,7 +99,7 @@ for(const w of worlds){
       return {k,edge,spans,size:w.test.filter(spans).length,group:[...group]};
     });
     const best=options.sort((a,b)=>b.size-a.size)[0];
-    if(['carryover','blocks','feedback','wave'].includes(job)){
+    if(['carryover','blocks','feedback','wave','timing'].includes(job)){
       const hooks={w,best,truth,exam,stores,
         unit:(state,key)=>{
           p=state.slice();
@@ -123,9 +123,10 @@ for(const w of worlds){
           for(const k of keys)event(k,true);
           return p.slice();
         }};
-      if(job==='wave'){
-        const {wave}=await import('./grove_wave.mjs');
-        output.push(wave({...hooks,s,record:(state,key)=>{
+      if(job==='wave'||job==='timing'){
+        const experiment=job==='wave'?(await import('./grove_wave.mjs')).wave:
+          (await import('./grove_timing.mjs')).timing;
+        output.push(experiment({...hooks,s,record:(state,key)=>{
           p=state.slice();
           const frames=[];
           const response=event(key,true,1,2,frames);
