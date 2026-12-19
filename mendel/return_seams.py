@@ -65,6 +65,61 @@ def associative(seed, basis="full"):
     return dict(selective(seed), association=dict(basis=basis, cues=["K","M","P","R"]))
 
 
+def seebug(seed, mirror=True, rate=.04, bounded=False):
+    """No trained cue, target or initial choice in the developmental description."""
+    if type(mirror) is not bool or rate not in (.04,.16):
+        raise ValueError("invalid tactile organ")
+    if type(bounded) is not bool:
+        raise ValueError("invalid budget")
+    gene = dict(associative(seed,"even"), association=dict(basis="even",cues=["K","M"]),
+                insect=dict(kind="A",segments=4,plasticity=rate,gain=.75,mirror=mirror))
+    if bounded:
+        gene["insect"]["budget"]=1
+    return gene
+
+
+def learned(seed, school=False, context=None, priced=False):
+    """Two possible strengths and a local memory of outcomes. No rule weights."""
+    if type(school) is not bool:
+        raise ValueError("invalid school flag")
+    spec = dict(school=school, span=4, horizon=24, limit=1)
+    if context is not None:
+        if context not in ("size", "confidence", "trend"):
+            raise ValueError("unknown local context")
+        spec["context"] = context
+    if priced:
+        if school or context not in ("trend", "confidence") or priced is not True:
+            raise ValueError("invalid intervention cost")
+        spec["cost"] = 1
+    return dict(seebug(seed), regulation_school=spec)
+
+
+def familiarity(seed, mode="use", graded=False):
+    """Keep local feature probes separate from the recall output."""
+    if mode not in ("collect", "pair", "use", "cut"):
+        raise ValueError("unknown familiarity treatment")
+    check = dict(mode=mode, capacity=12)
+    if graded:
+        check["graded"] = True
+    return dict(learned(seed, school=mode=="pair", context="trend", priced=mode!="pair"),
+                familiarity=check)
+
+
+def inquiry(seed, mode="learn"):
+    """Local paired challenges. No feature or desired answer in the gene."""
+    if mode not in ("learn", "observe", "guard", "probe", "search", "scout", "renew"):
+        raise ValueError("invalid inquiry mode")
+    return dict(familiarity(seed), inquiry=dict(mode=mode, confidence=.9, span=3, capacity=16))
+
+
+def recovery(seed, mode="adaptive"):
+    """Local error field and hysteresis. No cue identity, date or action table."""
+    if mode not in ("adaptive","severed","yoked","latched","calibrate","pilot"):
+        raise ValueError("unknown recovery treatment")
+    return dict(seebug(seed), recovery=dict(mode=mode,retention=.97,margin=.04,
+                                            high=2.5,low=.5,limit=1))
+
+
 def grow(gene):
     import random
     clean = write(gene["seed"],gene.get("switch",False))
@@ -80,6 +135,17 @@ def grow(gene):
         clean = selective(gene["seed"])
     if "association" in gene:
         clean = associative(gene["seed"],gene["association"]["basis"])
+    if 'insect' in gene:
+        clean = seebug(gene['seed'],gene['insect']['mirror'],gene['insect']['plasticity'],'budget' in gene['insect'])
+    if 'recovery' in gene:
+        clean = recovery(gene['seed'],gene['recovery']['mode'])
+    if 'regulation_school' in gene:
+        clean = learned(gene["seed"],gene["regulation_school"]["school"],
+                        gene["regulation_school"].get("context"), "cost" in gene["regulation_school"])
+    if "familiarity" in gene:
+        clean = familiarity(gene["seed"], gene["familiarity"]["mode"], "graded" in gene["familiarity"])
+    if "inquiry" in gene:
+        clean = inquiry(gene["seed"],gene["inquiry"]["mode"])
     # JS JSON serializes Voice fatigue 6.0 as 6. Canonicalize only that field.
     if type(gene["founder"]["fatigue"]) is int:
         gene = dict(gene,founder=dict(gene["founder"],fatigue=float(gene["founder"]["fatigue"])))

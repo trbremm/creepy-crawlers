@@ -29,6 +29,22 @@ class RouteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing comparison"):
             routes(layout, dict(status, a="verified"))
 
+    def test_recall_repair_and_second_look(self):
+        layout = load(ROOT / "argiope/research-body.json")
+        # Isolate this route from the rest of the catalog, which can gain
+        # alternate paths independently of the three questions here.
+        names = {"memory-to-step", "memory-repair", "second-look"}
+        fragment = dict(layout, groups=[g for g in layout["groups"] if g["id"] in names])
+        left = {"seam-select", "seam-meaning-query", "bug-consequence", "seebug-recovery"}
+        middle = {"seebug-learned", "seebug-trend", "seebug-difficulty"}
+        right = {"seebug-truth", "seebug-arbitration", "causal-dream"}
+        self.assertEqual(pulse(fragment, "seam-select"), left | middle | right)
+        self.assertEqual(pulse(fragment, "causal-dream"), left | middle | right)
+        self.assertEqual(pulse(fragment, "seam-select", "memory-repair"), left)
+        self.assertEqual(pulse(fragment, "causal-dream", "memory-repair"), right)
+        self.assertEqual(pulse(fragment, "bug-consequence", "memory-to-step"), {"bug-consequence"})
+        self.assertEqual(pulse(fragment, "seebug-arbitration", "second-look"), {"seebug-arbitration"})
+
     def test_selective_readers_survive_loss_of_shared_question(self):
         layout = load(ROOT / "argiope/research-body.json")
         old = {"which-touch", "meaningful-repeat", "quiet-twin"}

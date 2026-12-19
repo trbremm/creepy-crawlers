@@ -19,6 +19,8 @@ def parser(commands=None):
     sub = p.add_subparsers(dest="action")
     from . import seam_port
     seam_port.arguments(sub)
+    from . import retrofit
+    retrofit.arguments(sub)
     study = sub.add_parser("cognition", help="Probe what Pandora's own recall operations preserve")
     study.add_argument("folder", help="fresh report directory, or prior report for verification")
     study.add_argument("--recovery", action="store_true", help="challenge cancellation and alternate routes")
@@ -277,6 +279,9 @@ def main():
 
 
 def dispatch(p, opts):
+    if opts.action == "retrofit":
+        from . import retrofit
+        return retrofit.run(opts)
     if opts.action == "seam":
         from . import seam_port
         return seam_port.run(opts)

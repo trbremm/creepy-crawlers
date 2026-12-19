@@ -6,6 +6,7 @@ grow(request, out) and verify(folder); a same-named .mjs worker is picked up too
 
 Kinds say what the experiment is about, not which code runs it:
 - "Frankenbolt": a body test in the rolling twin (or the ball itself).
+- "Seebug": an offline contact memory joined to a walking visual bug.
 - "Lab": a hive or designer experiment that searches, proposes or chooses
   among recipes. It has no body of its own. For old commands these routes
   also accept --body Frankenbolt.
@@ -13,6 +14,7 @@ Kinds say what the experiment is about, not which code runs it:
 
 FRANKENBOLT = "Frankenbolt"
 LAB = "Lab"
+SEEBUG = "Seebug"
 
 _LAB = ("curved_time", "darwin_school", "turing_school", "turing_compression", "chomsky_school", "mendel_spare", "mendel_school", "cajal_stop", "cajal_inquiry", "cajal_school", "cajal_reversal", "gauss", "gauss_calibration", "gauss_refresh", "design_school", "designer", "designer_fair", "guilds", "plastic_search", "neighbours",
         "crossing", "recursive_cross")
@@ -42,7 +44,13 @@ ROUTES["ink_critters"] = INK
 ROUTES["quill_school"] = INK
 ROUTES["quill_glands"] = INK
 ROUTES["quill_anticipation"] = INK
-BODIES = (FRANKENBOLT, LAB, INK)
+ROUTES["bug_consequence"] = SEEBUG
+ROUTES["seebug_recovery"] = SEEBUG
+ROUTES["seebug_learned"] = SEEBUG
+ROUTES["seebug_trend"] = SEEBUG
+ROUTES["seebug_difficulty"] = SEEBUG
+ROUTES["seebug_truth"] = SEEBUG
+BODIES = (FRANKENBOLT, LAB, INK, SEEBUG)
 
 
 def accepts(name, body):

@@ -70,6 +70,13 @@
 <a href="../argiope/seam-reread.html">Try asking twice</a>
 <a href="../argiope/seam-select.html">Which edit do you mean?</a>
 <a href="../argiope/seam-meaning-query.html">Recall by a learned cue</a>
+<a href="../argiope/bug-consequence.html">Steer Seebug from a memory</a>
+<a href="../argiope/seebug-recovery.html">When Seebug lets go</a>
+<a href="../argiope/seebug-learned.html">When a useful lesson backfires</a>
+<a href="../argiope/seebug-trend.html">Which way is recall changing?</a>
+<a href="../argiope/seebug-difficulty.html">A harder question or a fading memory</a>
+<a href="../argiope/seebug-truth.html">When a familiar answer fails</a>
+<a href="../argiope/seebug-arbitration.html">What tips a second look?</a>
 </aside>
 </div>
 </main>

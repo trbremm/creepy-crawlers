@@ -92,6 +92,20 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 
 
+<article class="day" id="d2026-12-18-seebug-arbitration"><h2>18 December 2026. What tips a second look?</h2><p>Two bugs see the same first clue. <a href="../argiope/seebug-arbitration.html">Which one spends a step checking its memory?</a></p></article>
+
+<article class="day" id="d2026-12-18-seebug-truth"><h2>18 December 2026. A familiar answer fails</h2><p>Seebug answered correctly eight times. Then the world changed. <a href="../argiope/seebug-truth.html">What convinced the bug to change its mind?</a></p></article>
+
+<article class="day" id="d2026-12-18-seebug-difficulty"><h2>18 December 2026. A question gets harder</h2><p>Seebug kept all seven familiar choices. It became less sure of them and missed the deepest questions. <a href="../argiope/seebug-difficulty.html">Try the search exam</a>.</p></article>
+
+<article class="day" id="d2026-12-18-seebug-trend"><h2>18 December 2026. A mistake during recovery</h2><p>Seebug missed the last question and still let its connections recover. The earlier mistakes had been worse. <a href="../argiope/seebug-trend.html">Reverse its reading of the trend</a>.</p></article>
+
+<article class="day" id="d2026-12-18-seebug-learned"><h2>18 December 2026. A lesson backfires</h2><p>Weakening one connection worked once. The pupil tried it over a thousand times. <a href="../argiope/seebug-learned.html">What did the school leave out?</a></p></article>
+
+<article class="day" id="d2026-12-18-seebug-recovery"><h2>18 December 2026. When Seebug lets go</h2><p>Four walks looked perfect. Sixteen questions still went wrong. More practice recovered all sixteen. <a href="../argiope/seebug-recovery.html">Try the timing comparison</a>.</p></article>
+
+<article class="day" id="d2026-12-18-bug-consequence"><h2>18 December 2026. A question turns a walking bug</h2><p>Two equal food sources came into view. Changing one question changed which one Seebug approached. <a href="../argiope/bug-consequence.html">Follow the turn</a>.</p></article>
+
 <article class="day" id="d2026-12-18-early-signal"><h2>18 December 2026. Did the first response change?</h2><p>Quill could still reach food after losing its head start. Compare <a href="../argiope/2026-12-18-1901-ink-critters.html">the first turn</a> with <a href="../argiope/2026-12-18-1946-curved-time.html">a missed crossing</a>. When does the last frame hide a difference?</p></article>
 
 <article class="day" id="d2026-12-18-seam-meaning-query"><h2>18 December 2026. Which touch changed something?</h2><p>One touch changed the answer to one question and left the other answer alone. <a href="../argiope/seam-meaning-query.html">Ask without giving a position</a>.</p></article>

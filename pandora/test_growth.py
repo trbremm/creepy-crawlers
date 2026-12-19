@@ -88,6 +88,82 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
+    def test_hidden_outcomes(self):
+        from .retrofit import outcome_twins
+        a = dict(reply=[0,0,1], decision=None, feedback=1, confidence=.98, real=1)
+        self.assertTrue(outcome_twins([a],[dict(a,real=0)]))
+
+    def test_visible_outcomes(self):
+        from .retrofit import outcome_twins
+        a = dict(reply=[0,0,1], decision=None, feedback=1, confidence=.98, real=1)
+        self.assertFalse(outcome_twins([a],[dict(a,feedback=0)]))
+        with self.assertRaises(ValueError):
+            outcome_twins([a],[])
+
+    def test_crossed_retrofit(self):
+        from .retrofit import crossed_effects
+        self.assertEqual(crossed_effects(90, 84, 65, 50),
+                         dict(load=[-6,-15], damage=[-25,-34], interaction=-9))
+
+    def test_crossed_missing(self):
+        from .retrofit import crossed_effects
+        with self.assertRaises(ValueError):
+            crossed_effects(90, 84, None, 50)
+
+    def test_trend_order(self):
+        from .retrofit import direction_control
+        law = dict(gain=[-2, 0, 3, 5, 1, -3], samples=[1, 0, 2, 1, 1, 1])
+        self.assertEqual(direction_control(law, "pooled"), dict(gain=[1,3], samples=[3,3]))
+        other = direction_control(law, "reverse")
+        self.assertEqual(other["gain"], [3,0,-2,-3,1,5])
+        self.assertEqual(direction_control(other, "reverse"), law)
+
+    def test_trend_missing(self):
+        from .retrofit import direction_control
+        with self.assertRaises(ValueError):
+            direction_control(dict(gain=[-2, 0], samples=[1, 1]), "pooled")
+
+    def test_transfer_law(self):
+        from .retrofit import transfer_law
+        law = dict(gain=[4, 2, 0, -5, -7], samples=[1]*5, recent=[[0]], active=[True])
+        self.assertEqual(transfer_law(law, 2), dict(law, recent=[[], []], active=[False]*2))
+
+    def test_reverse_law(self):
+        from .retrofit import transfer_law
+        law = dict(gain=[2, 1, 0, -1, -2], samples=[1]*5)
+        self.assertEqual(transfer_law(law, 2, exchange=True)["gain"], [-2, -1, 0, 1, 2])
+
+    def test_paired_retrofit(self):
+        plan=json.loads(self.cli("retrofit","A new test","--body","Seebug","--test","seebug_recovery",
+            "--owner","Mendel","--baseline","prior reader","--prediction","recover M",
+            "--intervention","sever","--retention","keep K","--next-question","another bug"))
+        self.assertEqual(plan["pair"]["theory"],"Turing")
+        self.assertIn("seebug_recovery",plan["route"])
+
+    def test_wrong_retrofit(self):
+        from .retrofit import plan,compare,FIELDS
+        with self.assertRaises(ValueError):
+            plan("a","Lab","seebug_recovery","Mendel",dict.fromkeys(FIELDS,"recorded"))
+        self.assertEqual(compare({"a":True,"b":False},{"a":False,"b":True})["lost"],["a"])
+
+    def _bug_trials(self):
+        path=ROOT/"ouroboros/bug-consequence/live/traces.json"
+        return [r["arms"] for r in json.loads(path.read_bytes()) if r["lesson"]!="shuffled"]
+
+    def test_bug_consequence(self):
+        trials=self._bug_trials()
+        self.assertEqual(len(trials),24)
+        for t in trials:
+            live=t["live"]
+            self.assertTrue(live["correct"] and live["hit"])
+            self.assertLess(live["changed"]["requested"],live["changed"]["eye"])
+
+    def test_bug_cuts(self):
+        for t in self._bug_trials():
+            for arm in ("original","cross","memoryCut","outputCut","motorCut"):
+                self.assertFalse(t[arm]["hit"])
+            self.assertEqual(t["memoryCut"]["digest"],t["original"]["digest"])
+
     def test_semantic_update(self):
         r=json.loads(self.cli("seam","--reader","meaning","--audit"))
         b=r["report"]["balanced"]

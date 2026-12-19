@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "goal": "Let's do it. Organize the council into theoretical and integration tag teams and make this our research methodology going forward. Start with teaching Seebug when to contract and recover on its own. Retrofitting should also go primarily through Pandora so that the tool also evolves with the toys",
+  "body": "Seebug",
+  "test": "seebug_recovery",
+  "pair": {
+    "theory": "Turing",
+    "integration": "Mendel",
+    "focus": "adaptive memory"
+  },
+  "checks": {
+    "baseline": "81bfcb1f, #322 frozen Seebug with disabled and two-question contraction",
+    "prediction": "Excess confidence over earned success should loosen the affected cue and falling pressure should release it.",
+    "intervention": "Compare a locked cap, disconnected gate, and equal exposure rotated within each cue.",
+    "retention": "Hold out unseen streams and old K responses, restart inside contraction and replay original walking tests.",
+    "next_question": "Does the same rule detect a reversal introduced later without a clock?"
+  },
+  "reuse": [
+    {
+      "goal": "Use a one-bit consequence to teach a question that changes Seebug's steering",
+      "tried": "Show each event a meaning label",
+      "scaffold": "Supply a match class during practice",
+      "replacement": "Run python -B -m pandora.bug_play --cue K and change K to M.",
+      "test": "test_bug_consequence",
+      "control": "test_bug_cuts",
+      "limit": "Two tactile cues, trained event reader and supplied side wiring. Compare the shuffled school and the saved failures.",
+      "matched": [
+        "pandora",
+        "seebug",
+        "that"
+      ]
+    },
+    {
+      "goal": "Recover a local supplier after a missed question",
+      "tried": "Replay reviewed registry routes in a new terminal",
+      "scaffold": "Repeat the correction or load a route file on every launch",
+      "replacement": "Local exact correction revalidated against the catalog",
+      "test": "test_restart",
+      "control": "test_forget_and_change",
+      "limit": "Requires a reviewed phrase and a supplier in this checkout",
+      "matched": [
+        "recover",
+        "this"
+      ]
+    },
+    {
+      "goal": "Investigate failures without the full workbench",
+      "tried": "Start Pandora in a sparse checkout missing volumes",
+      "scaffold": "Expand the checkout just to inspect previous failures",
+      "replacement": "Start the growth report before importing the full command parser",
+      "test": "test_sparse",
+      "control": "test_failure",
+      "limit": "The full workbench still needs its dependencies",
+      "matched": [
+        "pandora",
+        "start"
+      ]
+    }
+  ],
+  "measures": [
+    "retained tasks and failures",
+    "capacity and work per successful task",
+    "distinct brains tested",
+    "research and runtime assistance"
+  ],
+  "route": [
+    "python",
+    "-B",
+    "-m",
+    "pandora",
+    "grow",
+    "Let's do it. Organize the council into theoretical and integration tag teams and make this our research methodology going forward. Start with teaching Seebug when to contract and recover on its own. Retrofitting should also go primarily through Pandora so that the tool also evolves with the toys",
+    "--body",
+    "Seebug",
+    "--test",
+    "seebug_recovery",
+    "--out",
+    "FRESH_RUN"
+  ]
+}
