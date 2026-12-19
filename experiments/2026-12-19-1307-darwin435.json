@@ -1,0 +1,42 @@
+{
+  "title": "Does a dial head fail at the same front position?",
+  "question": "Does a dial head fail at the same front position?",
+  "mechanism": "Match the pre-step head angle and direction on frozen two-way rings.",
+  "try": "Compare .05 and .25 slice tolerances.",
+  "observe": "Only 15 of 486 losses met the angle tolerance.",
+  "prediction": "Half density loses more even where angles match.",
+  "control": "Unit density with identical commands. Fork both directions at half density.",
+  "procedure": "python -B energy/darwin435.py",
+  "limits": "Shared random histories and sparse overlap. No repair.",
+  "status": "Lead awaiting replication",
+  "version": 1,
+  "id": "2026-12-19-1307-darwin435",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "",
+    "relation": "",
+    "partner": "",
+    "alt": ""
+  },
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-19/1307-darwin435.md",
+    "energy/darwin435.py",
+    "energy/results/darwin435.json",
+    "energy/darwin435_summary.py"
+  ],
+  "related": [],
+  "parts": [
+    "Two-way dial",
+    "First harmonic head"
+  ],
+  "claims": [
+    [
+      "Matched to .1 slice",
+      "15 losses at half density versus zero at unit",
+      "19481 paired steps"
+    ]
+  ]
+}

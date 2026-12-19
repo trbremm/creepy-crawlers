@@ -1,0 +1,1050 @@
+{
+  "numpy": "2.5.4",
+  "torch": "2.6.0+cu124",
+  "rows": [
+    {
+      "part": "twoway_s1",
+      "seed": 0,
+      "half": {
+        "survived": 0,
+        "one_at_risk": 6477,
+        "one_keep": 21,
+        "one_reverse": 24,
+        "one_both": 6,
+        "position": {
+          "weight": 5668.0,
+          "keep": 23.688223116189647,
+          "reverse": 26.979899576983755,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 3360.0,
+          "keep": 2.0,
+          "reverse": 4.5,
+          "outside_keep": 22.0,
+          "outside_reverse": 25.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 315,
+          "half": 2,
+          "unit": 0,
+          "shorter": 283,
+          "difference": -98.23297417163849
+        },
+        "0.1": {
+          "n": 590,
+          "half": 2,
+          "unit": 0,
+          "shorter": 558,
+          "difference": -194.5178760290146
+        },
+        "0.25": {
+          "n": 1437,
+          "half": 6,
+          "unit": 0,
+          "shorter": 1405,
+          "difference": -494.3342687487602
+        },
+        "6.0": {
+          "n": 6509,
+          "half": 32,
+          "unit": 0,
+          "shorter": 6477,
+          "difference": -2743.274887263775
+        }
+      }
+    },
+    {
+      "part": "twoway_s1",
+      "seed": 1,
+      "half": {
+        "survived": 2,
+        "one_at_risk": 15077,
+        "one_keep": 17,
+        "one_reverse": 13,
+        "one_both": 12,
+        "position": {
+          "weight": 13428.0,
+          "keep": 25.124895184104208,
+          "reverse": 22.46538935903695,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 8812.0,
+          "keep": 1.5,
+          "reverse": 1.0,
+          "outside_keep": 27.0,
+          "outside_reverse": 24.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 641,
+          "half": 1,
+          "unit": 0,
+          "shorter": 481,
+          "difference": -67.62608867883682
+        },
+        "0.1": {
+          "n": 1321,
+          "half": 1,
+          "unit": 0,
+          "shorter": 972,
+          "difference": -150.3222666978836
+        },
+        "0.25": {
+          "n": 3064,
+          "half": 3,
+          "unit": 0,
+          "shorter": 2252,
+          "difference": -359.1019520163536
+        },
+        "6.0": {
+          "n": 15109,
+          "half": 30,
+          "unit": 0,
+          "shorter": 10439,
+          "difference": -1635.8962247371674
+        }
+      }
+    },
+    {
+      "part": "twoway_s1",
+      "seed": 2,
+      "half": {
+        "survived": 3,
+        "one_at_risk": 16028,
+        "one_keep": 33,
+        "one_reverse": 22,
+        "one_both": 5,
+        "position": {
+          "weight": 14516.0,
+          "keep": 32.85201205635683,
+          "reverse": 25.47267270129167,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 10866.0,
+          "keep": 19.666666666666664,
+          "reverse": 9.5,
+          "outside_keep": 17.0,
+          "outside_reverse": 17.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 750,
+          "half": 0,
+          "unit": 0,
+          "shorter": 750,
+          "difference": -266.4379784464836
+        },
+        "0.1": {
+          "n": 1525,
+          "half": 0,
+          "unit": 0,
+          "shorter": 1492,
+          "difference": -538.0012691020966
+        },
+        "0.25": {
+          "n": 3599,
+          "half": 2,
+          "unit": 0,
+          "shorter": 3561,
+          "difference": -1314.4996694922447
+        },
+        "6.0": {
+          "n": 16060,
+          "half": 29,
+          "unit": 0,
+          "shorter": 16006,
+          "difference": -6283.031573951244
+        }
+      }
+    },
+    {
+      "part": "twoway_s1",
+      "seed": 3,
+      "half": {
+        "survived": 4,
+        "one_at_risk": 16168,
+        "one_keep": 18,
+        "one_reverse": 13,
+        "one_both": 13,
+        "position": {
+          "weight": 14790.0,
+          "keep": 28.305394471192123,
+          "reverse": 24.018041500969325,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 9624.0,
+          "keep": 4.166666666666666,
+          "reverse": 3.8333333333333335,
+          "outside_keep": 25.0,
+          "outside_reverse": 21.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 485,
+          "half": 0,
+          "unit": 0,
+          "shorter": 320,
+          "difference": -27.594475030899048
+        },
+        "0.1": {
+          "n": 920,
+          "half": 0,
+          "unit": 0,
+          "shorter": 638,
+          "difference": -57.061641573905945
+        },
+        "0.25": {
+          "n": 2087,
+          "half": 2,
+          "unit": 0,
+          "shorter": 1384,
+          "difference": -131.09838199615479
+        },
+        "6.0": {
+          "n": 16200,
+          "half": 28,
+          "unit": 0,
+          "shorter": 8774,
+          "difference": -1047.422572016716
+        }
+      }
+    },
+    {
+      "part": "twoway_s1",
+      "seed": 4,
+      "half": {
+        "survived": 0,
+        "one_at_risk": 8815,
+        "one_keep": 27,
+        "one_reverse": 11,
+        "one_both": 12,
+        "position": {
+          "weight": 7708.0,
+          "keep": 35.071086622347124,
+          "reverse": 21.568155365411464,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 5192.0,
+          "keep": 4.0,
+          "reverse": 2.5,
+          "outside_keep": 34.0,
+          "outside_reverse": 20.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 430,
+          "half": 0,
+          "unit": 0,
+          "shorter": 430,
+          "difference": -140.1071676015854
+        },
+        "0.1": {
+          "n": 718,
+          "half": 0,
+          "unit": 0,
+          "shorter": 718,
+          "difference": -235.21477431058884
+        },
+        "0.25": {
+          "n": 1667,
+          "half": 0,
+          "unit": 0,
+          "shorter": 1665,
+          "difference": -556.0220093131065
+        },
+        "6.0": {
+          "n": 8847,
+          "half": 32,
+          "unit": 0,
+          "shorter": 8811,
+          "difference": -3487.96249628067
+        }
+      }
+    },
+    {
+      "part": "twoway_s1",
+      "seed": 5,
+      "half": {
+        "survived": 0,
+        "one_at_risk": 2620,
+        "one_keep": 49,
+        "one_reverse": 14,
+        "one_both": 6,
+        "position": {
+          "weight": 2090.0,
+          "keep": 45.19998506395565,
+          "reverse": 15.437068813539401,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 814.0,
+          "keep": 9.833333333333332,
+          "reverse": 6.5,
+          "outside_keep": 43.0,
+          "outside_reverse": 13.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 212,
+          "half": 1,
+          "unit": 0,
+          "shorter": 180,
+          "difference": -65.90753084421158
+        },
+        "0.1": {
+          "n": 342,
+          "half": 1,
+          "unit": 0,
+          "shorter": 310,
+          "difference": -112.27927988767624
+        },
+        "0.25": {
+          "n": 608,
+          "half": 1,
+          "unit": 0,
+          "shorter": 576,
+          "difference": -226.66505962610245
+        },
+        "6.0": {
+          "n": 2652,
+          "half": 32,
+          "unit": 0,
+          "shorter": 2620,
+          "difference": -1243.4833192825317
+        }
+      }
+    },
+    {
+      "part": "twoway_s2",
+      "seed": 0,
+      "half": {
+        "survived": 0,
+        "one_at_risk": 8558,
+        "one_keep": 22,
+        "one_reverse": 27,
+        "one_both": 3,
+        "position": {
+          "weight": 7602.0,
+          "keep": 22.01155741778854,
+          "reverse": 27.464460862466126,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 5192.0,
+          "keep": 10.333333333333332,
+          "reverse": 14.0,
+          "outside_keep": 9.0,
+          "outside_reverse": 13.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 422,
+          "half": 1,
+          "unit": 0,
+          "shorter": 390,
+          "difference": -144.55424118041992
+        },
+        "0.1": {
+          "n": 840,
+          "half": 1,
+          "unit": 0,
+          "shorter": 783,
+          "difference": -290.5609855055809
+        },
+        "0.25": {
+          "n": 1787,
+          "half": 4,
+          "unit": 0,
+          "shorter": 1730,
+          "difference": -697.3412669301033
+        },
+        "6.0": {
+          "n": 8590,
+          "half": 32,
+          "unit": 0,
+          "shorter": 8533,
+          "difference": -4408.344942390919
+        }
+      }
+    },
+    {
+      "part": "twoway_s2",
+      "seed": 1,
+      "half": {
+        "survived": 18,
+        "one_at_risk": 27611,
+        "one_keep": 11,
+        "one_reverse": 7,
+        "one_both": 4,
+        "position": {
+          "weight": 25462.0,
+          "keep": 13.861625402284345,
+          "reverse": 9.707500658255665,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 18340.0,
+          "keep": 2.5,
+          "reverse": 1.5,
+          "outside_keep": 12.0,
+          "outside_reverse": 9.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 711,
+          "half": 0,
+          "unit": 0,
+          "shorter": 146,
+          "difference": 96.28523641824722
+        },
+        "0.1": {
+          "n": 1379,
+          "half": 0,
+          "unit": 0,
+          "shorter": 247,
+          "difference": 195.51345467567444
+        },
+        "0.25": {
+          "n": 3199,
+          "half": 1,
+          "unit": 0,
+          "shorter": 493,
+          "difference": 478.43717700242996
+        },
+        "6.0": {
+          "n": 27643,
+          "half": 14,
+          "unit": 0,
+          "shorter": 4009,
+          "difference": 4025.6959196329117
+        }
+      }
+    },
+    {
+      "part": "twoway_s2",
+      "seed": 2,
+      "half": {
+        "survived": 16,
+        "one_at_risk": 26295,
+        "one_keep": 14,
+        "one_reverse": 8,
+        "one_both": 4,
+        "position": {
+          "weight": 23930.0,
+          "keep": 16.96959367017905,
+          "reverse": 10.957308937224798,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 18848.0,
+          "keep": 6.0,
+          "reverse": 5.0,
+          "outside_keep": 9.0,
+          "outside_reverse": 6.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 813,
+          "half": 0,
+          "unit": 0,
+          "shorter": 781,
+          "difference": -269.0486682653427
+        },
+        "0.1": {
+          "n": 1626,
+          "half": 1,
+          "unit": 0,
+          "shorter": 1552,
+          "difference": -534.2409610748291
+        },
+        "0.25": {
+          "n": 3867,
+          "half": 1,
+          "unit": 0,
+          "shorter": 3779,
+          "difference": -1364.100648522377
+        },
+        "6.0": {
+          "n": 26327,
+          "half": 16,
+          "unit": 0,
+          "shorter": 26239,
+          "difference": -11703.169216036797
+        }
+      }
+    },
+    {
+      "part": "twoway_s2",
+      "seed": 3,
+      "half": {
+        "survived": 9,
+        "one_at_risk": 20273,
+        "one_keep": 28,
+        "one_reverse": 7,
+        "one_both": 3,
+        "position": {
+          "weight": 18754.0,
+          "keep": 28.864208833206145,
+          "reverse": 9.26842105263158,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 12724.0,
+          "keep": 7.2,
+          "reverse": 4.0,
+          "outside_keep": 23.0,
+          "outside_reverse": 6.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 543,
+          "half": 0,
+          "unit": 0,
+          "shorter": 184,
+          "difference": 1.1698140501976013
+        },
+        "0.1": {
+          "n": 1043,
+          "half": 0,
+          "unit": 0,
+          "shorter": 380,
+          "difference": -10.255519151687622
+        },
+        "0.25": {
+          "n": 2453,
+          "half": 0,
+          "unit": 0,
+          "shorter": 943,
+          "difference": -36.8608181476593
+        },
+        "6.0": {
+          "n": 20305,
+          "half": 23,
+          "unit": 0,
+          "shorter": 8719,
+          "difference": -1068.5016927719116
+        }
+      }
+    },
+    {
+      "part": "twoway_s2",
+      "seed": 4,
+      "half": {
+        "survived": 12,
+        "one_at_risk": 23934,
+        "one_keep": 12,
+        "one_reverse": 2,
+        "one_both": 10,
+        "position": {
+          "weight": 21998.0,
+          "keep": 19.771861073899508,
+          "reverse": 10.797381336638395,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 15142.0,
+          "keep": 7.0,
+          "reverse": 3.0,
+          "outside_keep": 15.0,
+          "outside_reverse": 9.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 973,
+          "half": 1,
+          "unit": 0,
+          "shorter": 314,
+          "difference": 23.71442401409149
+        },
+        "0.1": {
+          "n": 1919,
+          "half": 3,
+          "unit": 0,
+          "shorter": 629,
+          "difference": 46.027985870838165
+        },
+        "0.25": {
+          "n": 4659,
+          "half": 4,
+          "unit": 0,
+          "shorter": 1604,
+          "difference": 90.02540081739426
+        },
+        "6.0": {
+          "n": 23966,
+          "half": 20,
+          "unit": 0,
+          "shorter": 10693,
+          "difference": -555.0167946219444
+        }
+      }
+    },
+    {
+      "part": "twoway_s2",
+      "seed": 5,
+      "half": {
+        "survived": 0,
+        "one_at_risk": 5445,
+        "one_keep": 23,
+        "one_reverse": 12,
+        "one_both": 19,
+        "position": {
+          "weight": 4608.0,
+          "keep": 34.46865860254758,
+          "reverse": 24.658352646084715,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 2878.0,
+          "keep": 12.783333333333333,
+          "reverse": 12.033333333333335,
+          "outside_keep": 23.0,
+          "outside_reverse": 14.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 216,
+          "half": 0,
+          "unit": 0,
+          "shorter": 184,
+          "difference": -85.18095827102661
+        },
+        "0.1": {
+          "n": 450,
+          "half": 2,
+          "unit": 0,
+          "shorter": 418,
+          "difference": -197.9998358488083
+        },
+        "0.25": {
+          "n": 1129,
+          "half": 3,
+          "unit": 0,
+          "shorter": 1097,
+          "difference": -514.298696398735
+        },
+        "6.0": {
+          "n": 5477,
+          "half": 32,
+          "unit": 0,
+          "shorter": 5445,
+          "difference": -2945.1670150756836
+        }
+      }
+    },
+    {
+      "part": "twoway_s3",
+      "seed": 0,
+      "half": {
+        "survived": 1,
+        "one_at_risk": 11394,
+        "one_keep": 25,
+        "one_reverse": 14,
+        "one_both": 13,
+        "position": {
+          "weight": 10240.0,
+          "keep": 33.788112391995924,
+          "reverse": 24.67893424517703,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 6992.0,
+          "keep": 8.5,
+          "reverse": 8.5,
+          "outside_keep": 28.0,
+          "outside_reverse": 18.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 533,
+          "half": 2,
+          "unit": 0,
+          "shorter": 455,
+          "difference": -130.458270072937
+        },
+        "0.1": {
+          "n": 1034,
+          "half": 3,
+          "unit": 0,
+          "shorter": 925,
+          "difference": -255.12834972143173
+        },
+        "0.25": {
+          "n": 2366,
+          "half": 6,
+          "unit": 0,
+          "shorter": 2130,
+          "difference": -594.4826717376709
+        },
+        "6.0": {
+          "n": 11426,
+          "half": 31,
+          "unit": 0,
+          "shorter": 9898,
+          "difference": -2763.442382454872
+        }
+      }
+    },
+    {
+      "part": "twoway_s3",
+      "seed": 1,
+      "half": {
+        "survived": 5,
+        "one_at_risk": 18094,
+        "one_keep": 29,
+        "one_reverse": 16,
+        "one_both": 6,
+        "position": {
+          "weight": 16412.0,
+          "keep": 32.37881869536744,
+          "reverse": 19.815095576000065,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 11432.0,
+          "keep": 7.0,
+          "reverse": 8.5,
+          "outside_keep": 26.0,
+          "outside_reverse": 13.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 777,
+          "half": 0,
+          "unit": 0,
+          "shorter": 557,
+          "difference": -70.8657397031784
+        },
+        "0.1": {
+          "n": 1526,
+          "half": 0,
+          "unit": 0,
+          "shorter": 1062,
+          "difference": -135.59024542570114
+        },
+        "0.25": {
+          "n": 3666,
+          "half": 3,
+          "unit": 0,
+          "shorter": 2488,
+          "difference": -342.02674585580826
+        },
+        "6.0": {
+          "n": 18126,
+          "half": 27,
+          "unit": 0,
+          "shorter": 9568,
+          "difference": -930.5628623962402
+        }
+      }
+    },
+    {
+      "part": "twoway_s3",
+      "seed": 2,
+      "half": {
+        "survived": 9,
+        "one_at_risk": 20832,
+        "one_keep": 20,
+        "one_reverse": 10,
+        "one_both": 7,
+        "position": {
+          "weight": 19090.0,
+          "keep": 24.542016095381243,
+          "reverse": 15.169743936245107,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 13538.0,
+          "keep": 2.833333333333333,
+          "reverse": 2.5,
+          "outside_keep": 23.0,
+          "outside_reverse": 14.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 652,
+          "half": 1,
+          "unit": 0,
+          "shorter": 609,
+          "difference": -168.9740787744522
+        },
+        "0.1": {
+          "n": 1271,
+          "half": 1,
+          "unit": 0,
+          "shorter": 1163,
+          "difference": -330.5283872485161
+        },
+        "0.25": {
+          "n": 3041,
+          "half": 2,
+          "unit": 0,
+          "shorter": 2787,
+          "difference": -793.3913652896881
+        },
+        "6.0": {
+          "n": 20864,
+          "half": 23,
+          "unit": 0,
+          "shorter": 17578,
+          "difference": -4637.841939508915
+        }
+      }
+    },
+    {
+      "part": "twoway_s3",
+      "seed": 3,
+      "half": {
+        "survived": 9,
+        "one_at_risk": 21037,
+        "one_keep": 22,
+        "one_reverse": 10,
+        "one_both": 5,
+        "position": {
+          "weight": 19744.0,
+          "keep": 24.97637607719537,
+          "reverse": 14.366461139953383,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 14042.0,
+          "keep": 2.5,
+          "reverse": 2.0,
+          "outside_keep": 24.0,
+          "outside_reverse": 13.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 637,
+          "half": 0,
+          "unit": 0,
+          "shorter": 334,
+          "difference": -21.022071301937103
+        },
+        "0.1": {
+          "n": 1336,
+          "half": 0,
+          "unit": 0,
+          "shorter": 782,
+          "difference": -55.593718111515045
+        },
+        "0.25": {
+          "n": 3152,
+          "half": 2,
+          "unit": 0,
+          "shorter": 1819,
+          "difference": -143.69655406475067
+        },
+        "6.0": {
+          "n": 21069,
+          "half": 23,
+          "unit": 0,
+          "shorter": 9036,
+          "difference": -238.47104281187057
+        }
+      }
+    },
+    {
+      "part": "twoway_s3",
+      "seed": 4,
+      "half": {
+        "survived": 2,
+        "one_at_risk": 13244,
+        "one_keep": 26,
+        "one_reverse": 6,
+        "one_both": 13,
+        "position": {
+          "weight": 11722.0,
+          "keep": 34.11969610686218,
+          "reverse": 16.689667510483808,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 7976.0,
+          "keep": 4.5,
+          "reverse": 3.0,
+          "outside_keep": 34.0,
+          "outside_reverse": 16.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 701,
+          "half": 0,
+          "unit": 0,
+          "shorter": 610,
+          "difference": -123.64061325788498
+        },
+        "0.1": {
+          "n": 1308,
+          "half": 0,
+          "unit": 0,
+          "shorter": 1128,
+          "difference": -230.47120374441147
+        },
+        "0.25": {
+          "n": 2929,
+          "half": 3,
+          "unit": 0,
+          "shorter": 2461,
+          "difference": -499.91181230545044
+        },
+        "6.0": {
+          "n": 13276,
+          "half": 30,
+          "unit": 0,
+          "shorter": 10097,
+          "difference": -2226.4890642166138
+        }
+      }
+    },
+    {
+      "part": "twoway_s3",
+      "seed": 5,
+      "half": {
+        "survived": 0,
+        "one_at_risk": 2555,
+        "one_keep": 65,
+        "one_reverse": 14,
+        "one_both": 2,
+        "position": {
+          "weight": 1976.0,
+          "keep": 56.066884096295865,
+          "reverse": 10.388054102759984,
+          "outside_keep": 0.0,
+          "outside_reverse": 0.0
+        },
+        "strength": {
+          "weight": 814.0,
+          "keep": 13.166666666666666,
+          "reverse": 3.0,
+          "outside_keep": 52.0,
+          "outside_reverse": 13.0
+        }
+      },
+      "unit": {
+        "survived": 32
+      },
+      "pairs": {
+        "0.05": {
+          "n": 195,
+          "half": 0,
+          "unit": 0,
+          "shorter": 163,
+          "difference": -49.105799436569214
+        },
+        "0.1": {
+          "n": 333,
+          "half": 0,
+          "unit": 0,
+          "shorter": 301,
+          "difference": -94.91393339633942
+        },
+        "0.25": {
+          "n": 561,
+          "half": 0,
+          "unit": 0,
+          "shorter": 529,
+          "difference": -185.8007082939148
+        },
+        "6.0": {
+          "n": 2587,
+          "half": 32,
+          "unit": 0,
+          "shorter": 2551,
+          "difference": -1170.8957833647728
+        }
+      }
+    }
+  ]
+}

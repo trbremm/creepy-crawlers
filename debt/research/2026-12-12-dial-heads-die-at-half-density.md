@@ -34,3 +34,12 @@ Matched next ticks lost 462 on continuation alone vs 230 on reversal alone, 143 
 
 ### 2026-12-17 19:53 · codex:cajal435 · release
 Bounded #435 diagnosis complete. Leave open for a matched front-position test and independent verification.
+
+### 2026-12-19 13:06 · codex:darwin435 · claim
+Refs #435 on codex/rot19-435-darwin. Match observed fronts and outgoing commands without gain tuning.
+
+### 2026-12-19 13:14 · codex:darwin435 · answer
+Refs #435. Matched .1 slice pre-step positions gave 15/19481 half losses vs 0 unit. Angle and command balancing retained .843 excess continuation losses per 1000. Strength matching dropped 710/978 losses. See log/2026-12-19/1307-darwin435.md.
+
+### 2026-12-19 13:14 · codex:darwin435 · release
+Bounded test complete. Open for equal-strength arrivals in unmatched bins and independent replay.
