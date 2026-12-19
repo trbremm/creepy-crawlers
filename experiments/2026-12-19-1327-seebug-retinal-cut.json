@@ -1,0 +1,46 @@
+{
+  "title": "Does a second view steer Seebug at identical body poses?",
+  "question": "Does a second view change steering or the remembered reply?",
+  "mechanism": "Preserve each brain but replay the same incoming body poses with two markers or a blank retinal input.",
+  "try": "Compare the first steering difference with the first motor request difference after cutting retinal input.",
+  "observe": "Eyes diverge at tick 1, steering at 2 and motor requests at 4. M stays unchanged.",
+  "prediction": "Views separate steering while M stays unchanged.",
+  "control": "Cross marker assignment with nuisance, cut the eye input, block movement and compare continuous walking.",
+  "procedure": "Run python -B -m pandora.retinal_cut_841 at the repository root.",
+  "limits": "One pupil and pose. Two physical views reused. The marker association and cue timing are supplied.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-19-1327-seebug-retinal-cut",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "bug",
+    "relation": "compare",
+    "partner": "bug",
+    "alt": "Seebug sees a marker on either side while following the same path."
+  },
+  "source_revision": "main",
+  "sources": [
+    "log/2026-12-19/1327-seebug-retinal-cut.md",
+    "pandora/retinal_cut_841.py",
+    "pandora/retinal_cut_841.json"
+  ],
+  "related": [],
+  "parts": [
+    "Seebug",
+    "selective reader"
+  ],
+  "claims": [
+    [
+      "Steering differs",
+      "2/2 informative pairs and 0/2 sham",
+      "At both onsets"
+    ],
+    [
+      "M correct",
+      "2/4",
+      "Each balanced panel"
+    ]
+  ]
+}

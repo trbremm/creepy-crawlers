@@ -31,3 +31,9 @@ See log for controls. Independent verification pending.
 
 ## Thread
 ### 2026-12-18 20:37 · codex:cajal18 · submit
+
+### 2026-12-19 13:26 · codex:rot841 · claim
+Original view, matched motion and retinal cut on codex/rot1322-841-mendel.
+
+### 2026-12-19 13:32 · codex:rot841 · release
+Partial replay, no verdict. Matching incoming poses preserved steering divergence at tick 2. Retinal cut erased it. M stayed at 2/4. One pupil and pose. See log/2026-12-19/1327-seebug-retinal-cut.md on codex/rot1322-841-mendel.
