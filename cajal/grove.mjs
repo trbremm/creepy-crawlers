@@ -9,6 +9,7 @@ const write=(n,x)=>writeFileSync(folder+'/'+n+'.json',JSON.stringify(x)+'\n');
 const worlds=read('worlds');
 const output=[];
 for(const w of worlds){
+  if(job==='cycles'&&w.depth!==4)continue;
   if(job==='order'&&![3,4].includes(w.depth))continue;
   if(['bridge','wide','leaves'].includes(job)&&w.depth!==6)continue;
   const g=read('genomes')[w.depth],s=mendel.read(g);
@@ -84,7 +85,7 @@ for(const w of worlds){
     console.log(name,actual.correct,blocked.correct,history.join(','));
     continue;
   }
-  if(job==='bridge'){
+  if(job==='bridge'||job==='cycles'){
     const base=read(name);
     // Pick the bridge with the most unseen cross-component probes.
     const options=w.pairs.map((edge,k)=>{
@@ -98,6 +99,16 @@ for(const w of worlds){
       return {k,edge,spans,size:w.test.filter(spans).length,group:[...group]};
     });
     const best=options.sort((a,b)=>b.size-a.size)[0];
+    if(job==='cycles'){
+      const {cycles}=await import('./grove_cycles.mjs');
+      const rows=cycles({w,best,base,truth,exam,train:(keys,corrupt)=>{
+        reverse=corrupt?best.edge:null;
+        school(keys);
+        return p.slice();
+      }});
+      output.push(...rows);
+      continue;
+    }
     reverse=best.edge;
     const twin=school(w.pairs),state=p.slice(),other=exam(p,w.test);
     const pulses=twin.filter((r,i)=>(r.answer===((i===best.k?-1:1)*truth(r.pair)))!==
