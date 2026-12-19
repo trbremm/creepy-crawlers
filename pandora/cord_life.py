@@ -74,8 +74,13 @@ def load(path,config,phase,number=None):
     return [d['bodies'][k] for k in NAMES]
 
 
-def day(call,seed,frames,observe=None):
+def day(call,seed,frames,observe=None,*,response=1.):
     arenas=[Arena(k,seed+100*i) for i,k in enumerate(NAMES)]
+    # Change physical travel before generating any sensor observation.
+    if not math.isfinite(response) or response<=0:
+        raise ValueError('Invalid response')
+    for arena in arenas:
+        arena.kernel=[v*response for v in arena.kernel]
     commands=[dict(speed=0.,heading=0.) for _ in NAMES]
     lights=[None,None]
     pending=[None,None]
