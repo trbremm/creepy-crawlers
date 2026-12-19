@@ -1,5 +1,5 @@
 {
-  "digest": "127a9d91bf93f664cd7c88522bfc9f06697c34ff665ea349d9c5a132a0bf6163",
+  "digest": "841e404eb4758ecbe5108bb656d286131bd0ea9b7398da8dcf6db858352af8cb",
   "files": {
     "autobrain/dna/parity.py": "36d6953c950a61049594d4cdf0eeb8e9d5008dd91e03acfa444ba0d407611c3f",
     "docs/fly/fly_field.js": "1d302e6c800bdf197cfdb9fb84d3c3f7f78c6d48b430d72eb5d49381bb8016e4",
@@ -22,15 +22,18 @@
     "experiments/2026-12-17-2339-erasure-learns-rest-levels-and-gain-from.json": "498eb69424beb1d713f28dddfa9f27e1c4d78cea3f6835f29a72a4078baa3359",
     "experiments/eraser-events.json": "acf38a6b614d5e154f7f4c99fcd31d709fa86af2fcb2c05020b208f79773b24c",
     "experiments/first-heading.json": "f753396b2d4bce8fc36535576209c610c6971c48babc6fd7d1e4897edf8489dc",
+    "experiments/seam-meaning-query.json": "5104cc5d42f6bfcd36dd1a2369b7b71cb0fbda6aea0eeda86c25357281e42c60",
+    "experiments/seam-select.json": "1937be040b7caccd2d5f17d0f2de2e8461d8f2333dc3ee430a5128bd53aaa664",
     "experiments/slow-link.json": "e12474e0df7e1ff2d9b9fa4f9a5dfe2d3be760cb6925e624615b733d4c24b44c",
     "genome/curious-t1.json": "03517b68b4b655f54717e16c55cb665cb5e3e5b8c252a207a96f2ca7013d5e70",
     "genome/whole-t1.json": "d6eee54cf71eec03f419b737d473189d49a1652a9a0b2c9670d2348a86b8205c",
     "insight/__init__.py": "b550d40a3690c5a27a55a80371f05b83ad7b574cd1340876df710076c39a4b9c",
     "insight/events.py": "85ac21bad16adddcd320916d14c15091212eeb39e6edecfee5ce54a187b9a2f9",
-    "insight/growth.py": "9262b18370542a9fa80680d5644c1b0098c25c261a457d2eda4e18532edaad0c",
+    "insight/growth.py": "86a32b05097a14387024d1a73146835f2ba063b2e1e9646ec00dfa0cd35bae8a",
     "insight/investigate.cjs": "de03206879e739b3efd5e5eb6e72345525c2e01cc94a4f683e31223c0e0eea51",
     "insight/player.cjs": "3ee50984fe8b5aa7c6cad6cb10edc4216f7ae28899fae6f915db11b003e56857",
     "insight/questions.py": "81fdcde22368401182212a4ab515cb28ac526b7d8fcc807d43f88c7c9606a07b",
+    "insight/selective.py": "4b0cfcbc26568852842797f35faa09f9531ac38b6e5f59c34264ba4f493efea2",
     "insight/shelf.json": "9a91e7753ca6fa960f484d21a10557a262abb5217521a2633ab45475ff6a2249",
     "insight/suppliers.py": "cda41052c997e6e45d3e275f6beba7bf674556392e3dd14938e771a94dad2842",
     "insight/transfer.py": "e1563f0f027fce732b4175f0282c0e7270bd0bfae624ca952b68ae4fadd85584",
@@ -38,12 +41,28 @@
     "mendel/heading.py": "9531ce238db9cae5cf79c9320805d991b8b245824dab888164df8c8838270023",
     "mendel/material.py": "37f8256c38d848171b2cc7695d46dde3d99c4fe75d98e05e41abf74f1af3bbdb",
     "mendel/ouro_temporal.py": "1964962304cf6faf37fc0bd7e0eb42013b2ba3d435d50c1c2a190354b7ec1141",
+    "mendel/return_seams.py": "0110ce4dbe292adbf21c820d6347cf068925bb94a786b85cc00dd89c39303532",
     "mendel/rings.py": "f9b2e6ed2722addc7596b650d5e6a01868f8b14bc42a087d0c8c8b9f3a4c8411",
     "mendel/voice.py": "3cfc15d6986a55b88ad889bb8707120e81a1fe5be8fd121cadcb96ee8281343c",
     "mendel/whole.py": "8bbf575d95cbf087f52a33af3b47557e6ae5d50e417bb9b8c050475c8dffb9f5",
+    "ouroboros/meaning/11-ordinary.json": "07a0448e0e3f5de88762b7db98aad7fd1026e06c9132c73cb63cae541646b8d2",
+    "ouroboros/meaning/29-ordinary.json": "7539507f745c0ab7a948e282f83fa7ba012e6c03520fc3eadaede791ba45582c",
+    "ouroboros/meaning/47-ordinary.json": "869ff0608ebaebf6d2d96b3b7717249c64fa5b6c372d1d6bfb69462475c3add8",
+    "ouroboros/meaning/scores.json": "102f47f108f4edf5c12b125c77eb3b962c208da7b9f2fba21789787e97796f6a",
+    "ouroboros/rail/11-AB.json": "4f3c3ad04eee04bdd9d154a4c3f956612ce0d2aa612bfe9503b0a2bd908a71c7",
+    "ouroboros/rail/29-AB.json": "4625b7e2051b0396ddf53dd4f0af952874ff9953ab4eb289dd923b94217eac08",
+    "ouroboros/rail/47-AB.json": "d0c7fd0f5912e176d718d8f909b34c7dfa34058e33c1293d366b5119d979462f",
+    "ouroboros/rail/scores.json": "fc533b96520579e68a9308d4e2d58627d54c97cf616980b68822698ae19e0a2a",
+    "pandora/contact_lab.py": "2a9ab6a5020419deda4cde393e9e22b094d38fa0be2e38d0c12a5909a43c6bd6",
+    "pandora/meaning.py": "daad3f3bb02207f0f130f088c3d8a5a5a6913aa3605b660296fc38a958e39021",
     "pandora/primitive_search.py": "d9996737393b5ba0e7e2be9cd9dc1058fc797d4c5d03b9ef2693b6d7360b8466",
     "pandora/question_choice.cjs": "13f944fd8032804a200670b337b33b762cc24d72bb6d7ec7ca5be902d2d8cf81",
     "pandora/recipe_hive.py": "136c6b56a66c5cf5b2f398c43ec2e63677d61e05a48177b1ab40979c9bc9ef9a",
+    "pandora/seam_cases.py": "87444a07288ab45067561474bdb0b8d92ea914ea6265273f322631f3292f5292",
+    "pandora/seam_port.py": "7fb4b3ef6a11cddb9de1eb39680d67d70a33d6c541cbd1c72eafda6703ff8083",
+    "pandora/seam_school.py": "c6050b94fae05c7cf817fef38c4f66e8ee55c398c4976633095e8f5835f800d8",
+    "pandora/selective.mjs": "17253d9bae831a07bec7bb6fe732b97af75730882558c842fb6982dc0d14cbe6",
+    "pandora/selective.py": "0eed3330a91e1cd46d4d19b2ce214888feccfc2df4b3a9b3bb03ab5bdec10a77",
     "playground/highlife/bench.cjs": "0e1b9b31106849765b3f72713a05fb0e090bc278f2bec2d1a299d513cfd65a08",
     "playground/highlife/brain.js": "e1365ed8033958fb8c8f4c621758f1c73cfd2b9212617ef5339ab041d3db7ee7",
     "playground/highlife/readout.py": "3cccac35a0271cbfcc40ad9b04ea32f99241ffd39c4e48525b3605708a55cbd5",
@@ -59,6 +78,8 @@
     "volumes/hive_ca/brains.json": "d79a91236510b9701071fc1ea4c360d4df07d102b7f4d864c4a7664fca578981",
     "volumes/ouro_temporal.mjs": "e8686d2a8bdd227652f3c6a5b7e199ea763f0f31bd480a8fdeca6a3b14926eeb",
     "volumes/results/genome_colonies.json": "ea8de54a608d901386b0c0eef54c94f9d31330b6efffa01cfc199ebbbc15efe6",
+    "volumes/return_seams.mjs": "5ca0a62e5fb1149582075983c1551d01f5da95aca4bab9e61373d1e1e5247cd2",
+    "volumes/selective.mjs": "122a00fdf866038c0cce34cf772b8c5aef5482feccd6641916b3349dcf66901b",
     "volumes/t1_geometry.json": "88ce441b69363be3b9d0fc1a73123ee85ef09f93da04b53956690b02d062ed9a",
     "volumes/voice.mjs": "533e633733ab2740f9e5be580e63bb54e9619ad97d66983a346d09fa3c5d70e5"
   },
@@ -757,6 +778,110 @@
         "cut": 170,
         "intact": 0
       }
+    },
+    "position": {
+      "control": {
+        "29": {
+          "append": 1,
+          "before": 1,
+          "cold": 1,
+          "cut": 1
+        },
+        "47": {
+          "append": 1,
+          "before": 1,
+          "cold": 1,
+          "cut": 1
+        }
+      },
+      "hive": {
+        "ask": null,
+        "candidates": [
+          "position-state/position-board/position-wave/position-reply"
+        ],
+        "examples": [
+          {
+            "input": "before",
+            "observed": 1
+          }
+        ],
+        "status": "resolved"
+      },
+      "predictions": {
+        "position-state/position-board/position-shift/position-reply": {
+          "append": 0,
+          "before": 0,
+          "cold": 1,
+          "cut": 1
+        },
+        "position-state/position-board/position-wave/position-reply": {
+          "append": 1,
+          "before": 1,
+          "cold": 1,
+          "cut": 1
+        }
+      },
+      "studies": [
+        "seam-select"
+      ],
+      "truth": {
+        "append": 1,
+        "before": 1,
+        "cold": 1,
+        "cut": 1
+      }
+    },
+    "relation": {
+      "control": {
+        "29": {
+          "append": 1,
+          "before": 1,
+          "cold": 1,
+          "cut": 1
+        },
+        "47": {
+          "append": 1,
+          "before": 1,
+          "cold": 1,
+          "cut": 1
+        }
+      },
+      "hive": {
+        "ask": null,
+        "candidates": [
+          "relation-state/relation-board/relation-wave/relation-reply"
+        ],
+        "examples": [
+          {
+            "input": "before",
+            "observed": 1
+          }
+        ],
+        "status": "resolved"
+      },
+      "predictions": {
+        "relation-state/relation-board/relation-shift/relation-reply": {
+          "append": 0,
+          "before": 0,
+          "cold": 1,
+          "cut": 1
+        },
+        "relation-state/relation-board/relation-wave/relation-reply": {
+          "append": 1,
+          "before": 1,
+          "cold": 1,
+          "cut": 1
+        }
+      },
+      "studies": [
+        "seam-meaning-query"
+      ],
+      "truth": {
+        "append": 1,
+        "before": 1,
+        "cold": 1,
+        "cut": 1
+      }
     }
   },
   "recipes": {
@@ -864,6 +989,32 @@
         "grown-trace": "history"
       }
     },
+    "grown-position-board": {
+      "operation": "mendel/return_seams.py",
+      "provides": "position-board",
+      "requires": {
+        "grown-position-state": "position-state"
+      }
+    },
+    "grown-position-reply": {
+      "operation": "pandora/selective.mjs",
+      "provides": "position",
+      "requires": {
+        "grown-position-wave": "position-wave"
+      }
+    },
+    "grown-position-state": {
+      "operation": "pandora/selective.py",
+      "provides": "position-state",
+      "requires": {}
+    },
+    "grown-position-wave": {
+      "operation": "volumes/selective.mjs",
+      "provides": "position-wave",
+      "requires": {
+        "grown-position-board": "position-board"
+      }
+    },
     "grown-projection": {
       "operation": "erasure/projection.py",
       "provides": "labels",
@@ -876,6 +1027,32 @@
       "provides": "hits",
       "requires": {
         "grown-lag": "circuit"
+      }
+    },
+    "grown-relation-board": {
+      "operation": "mendel/return_seams.py",
+      "provides": "relation-board",
+      "requires": {
+        "grown-relation-state": "relation-state"
+      }
+    },
+    "grown-relation-reply": {
+      "operation": "pandora/selective.mjs",
+      "provides": "relation",
+      "requires": {
+        "grown-relation-wave": "relation-wave"
+      }
+    },
+    "grown-relation-state": {
+      "operation": "pandora/meaning.py",
+      "provides": "relation-state",
+      "requires": {}
+    },
+    "grown-relation-wave": {
+      "operation": "volumes/selective.mjs",
+      "provides": "relation-wave",
+      "requires": {
+        "grown-relation-board": "relation-board"
       }
     },
     "grown-scaled": {
@@ -985,6 +1162,46 @@
         "Spring cloud": [
           "grown-cloud",
           "cloud"
+        ]
+      }
+    },
+    "seam-meaning-query": {
+      "parts": {
+        "Mendel": [
+          "grown-relation-board",
+          "relation-board"
+        ],
+        "Ouroboros": [
+          "grown-relation-state",
+          "relation-state"
+        ],
+        "Pandora": [
+          "grown-relation-reply",
+          "relation"
+        ],
+        "Voice tissue": [
+          "grown-relation-wave",
+          "relation-wave"
+        ]
+      }
+    },
+    "seam-select": {
+      "parts": {
+        "Mendel": [
+          "grown-position-board",
+          "position-board"
+        ],
+        "Ouroboros": [
+          "grown-position-state",
+          "position-state"
+        ],
+        "Pandora": [
+          "grown-position-reply",
+          "position"
+        ],
+        "Voice tissue": [
+          "grown-position-wave",
+          "position-wave"
         ]
       }
     },
