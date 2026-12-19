@@ -43,6 +43,20 @@ export function update(lobes,raw,g,cut){
     x[g.depth+1]=g.ring?0:change[(i+1)%8][j];
     p.last=raw[i][j];
     p.forecast=p.last+x.reduce((s,v,k)=>s+v*w[k],0);
+    if(g.association&&j===26){
+      // A local delay line shares the existing cell's signed prediction error.
+      const {depth,rate}=g.association;
+      const a=p.association??={level:0,line:Array(depth).fill(0),weights:Array(depth).fill(0)};
+      if(!cut.freeze&&!cut.noAssociation){
+        const scale=rate*innovation/(.01+a.line.reduce((s,v)=>s+v*v,0));
+        a.weights=a.weights.map((v,k)=>Math.max(-1,Math.min(1,v+scale*a.line[k])));
+      }
+      const level=Math.tanh(8*Math.max(...l.odor.fast));
+      a.line.pop();
+      a.line.unshift(Math.max(0,level-a.level));
+      a.level=level;
+      if(!cut.noAssociation)p.forecast+=a.line.reduce((s,v,k)=>s+v*a.weights[k],0);
+    }
     return cut.mute?0:g.expression*correction;
   }));
 }

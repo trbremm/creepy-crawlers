@@ -1,0 +1,23 @@
+# Does the smell of a meal predict relief?
+
+Prediction before running. Pandora's garden match and L231 suggest exact twin forks and signal cuts. The [live habitat](1228-kraken-habitat.md) measures a motor effect of smell, while the [omission study](../2026-12-18/2332-kraken-omission.md) used a separate timing organ for visual reveal and taste. The current swimmer lacks that organ. Expect a strong motor response but very little cue-specific forecast of falling hunger. Existing forecast.js for receptor 26 has only its own recent changes in this body. Nested afferents mix touch, chemistry and motion. Their activation alone cannot identify expected nutrition.
+
+Fork the reunited body at three ages. Use three actual meals per paired history to stay inside the gut's capacity. Record one four-sample food scent at the fork and deliver the same chemical readings to every twin. Put a real edible sphere at the mouth after 12 ticks, never, or after unrelated gaps of 43, 4 and 34 ticks. Delivery is imposed. No vision, no other accessible food. Test the same smell and a blank with no food. Compare expected decline in hunger at the usual delivery tick before the gut changes on the next sample. Require an excess over both controls on each start larger than .003 (one percent of one meal), profile the full window and separate movement from nutrition. Repeat with identical test posture and gut while retaining each brain. If absent, explicitly distinguish any new developmental circuit from the animal in this experiment.
+
+Native run failed the nutrition criterion on every start. Largest absolute cue effect below 0.00000014 despite considerable torque changes. Next prediction before testing an experimental descendant. Give each hunger cell 48 local delays of rising olfactory activity and bounded plastic weights driven by the existing forecast error. I expect the dominant relief peak to move from tick 12 to 24 when meal delivery moves, exceed the two controls and disappear when the new connections are cut at probe. No change to the default genome. Check whether motor commands change after the prediction.
+
+## One sniff, three times
+
+Live omission test. The normal swimmer moved its arms in response to chemistry, but its hunger forecasts did not pass the test. In the experimental descendant, after three meals the scent increased forecast relief by .09848 to .10870 at 240 ms, about 35% of a .30 meal on average. With dinners moved to 480 ms, all three peaks followed to 480 ms. Smell alone remained below .00034 in absolute value over the live window. The same timing and separation held on restoring each trained brain to its original body and gut. Cutting the added connections at probe left under .00000015 absolute effect across paired live tests. The cut also changed motor commands slightly starting at tick 2, well before the peak. That broad intervention cannot establish a timed feeding action.
+
+Surprise, exploratory. Variable delivery is not an unpaired control. Every cue still led to food. Training delays in order were 860, 80 and 680 ms. All three live starts showed local peaks at those delays on a single omitted meal, largest at 680 ms. Mean heights in training order were about 6%, 10% and 19% of a meal. Earlier associations can weaken during subsequent omissions at their delay. Rotate order before attributing this to recency.
+
+Cajal reads current hunger less the mean next hunger forecast of the eight cells numbered 26, then subtracts the matching air run. Time indexes the forecast, one 20 ms tick before predicted gut change. These are signed magnitudes, not probabilities. Each case uses three ages and plume placements of one deterministic animal. The same 72 receptor recordings repeat within a fork. This leaves generalization to natural scent and other odors open. The supplied link from rising local chemistry to hunger uses 48 delays per lobe, normalized error learning at .45, no timing label or food flag. No default animal change. No evidence of conscious expectation.
+
+Reproduce from repository root in PowerShell with Node, Python, Pillow and Windows Segoe UI. Raw records include each actual drop, receptor tape and matched probes. The report asserts delivery ticks against observed hunger drops. The duplicate variable and empty histories in the two experimental runs are controls, not additional trials.
+
+    foreach ($v in 'native','bridge','later') { foreach ($i in 0..2) { node cajal/scent.mjs "$env:TEMP/kr-scent" $i $v } }
+    python cajal/scent_report.py "$env:TEMP/kr-scent"
+    node kraken/lagoon_test.mjs
+
+Garden regression and site check passed. [Measured curves](../../kraken/results/scent-v1/summary.json) and [phone chart](../../kraken/results/scent-v1/scent.png).
