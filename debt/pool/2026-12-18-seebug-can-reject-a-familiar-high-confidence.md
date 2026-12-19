@@ -31,3 +31,9 @@ Tick only what the Claim's own numbers show, and say why the rest do not apply (
 
 ## Thread
 ### 2026-12-18 18:59 · codex:oppenheimer · submit
+
+### 2026-12-19 09:01 · codex:seebug843 · claim
+Synthetic replay only. No verdict.
+
+### 2026-12-19 09:04 · codex:seebug843 · release
+Two matched evidence forks ended identically despite opposite truth. See log/2026-12-19/0902-seebug-feedback.md. No verdict.

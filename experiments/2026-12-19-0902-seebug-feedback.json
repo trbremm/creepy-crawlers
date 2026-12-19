@@ -1,0 +1,45 @@
+{
+  "title": "Can a false reward produce the same correction as a true one?",
+  "question": "Can a false reward produce the same correction as a true one?",
+  "mechanism": "The search reader tests alternatives and can write the supported path.",
+  "try": "Keep the M cue fixed and compare changed with deceptive feedback.",
+  "observe": "Inspect writes and the complete final states.",
+  "prediction": "Matching bits should leave matching states.",
+  "control": "A scout can try the path without saving it. A brief burst gives only three false negatives.",
+  "procedure": "Run python -B audit_843.py from the audit root with Node 22 and Python 3.13.",
+  "limits": "One founder and two streams with a supplied rule. No independent truth signal.",
+  "status": "comparison",
+  "version": 1,
+  "id": "2026-12-19-0902-seebug-feedback",
+  "phase": "draft",
+  "instrument": "record",
+  "initial": {},
+  "graphics": {
+    "subject": "bug",
+    "relation": "compare",
+    "partner": "bug",
+    "alt": "Two Seebug readers see the same synthetic cues."
+  },
+  "source_revision": "4ab0f71b05e82c61f5544d059f97d1c46c046135",
+  "sources": [
+    "audit_843.py",
+    "log/2026-12-19/0902-seebug-feedback.md"
+  ],
+  "related": [],
+  "parts": [
+    "Seebug",
+    "search"
+  ],
+  "claims": [
+    [
+      "First write",
+      "6 and 9",
+      "Real change and misleading rewards"
+    ],
+    [
+      "Equal final state",
+      "2 of 2",
+      "Paired synthetic streams"
+    ]
+  ]
+}
