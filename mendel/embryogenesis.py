@@ -3,8 +3,8 @@ import random
 from itertools import product
 
 
-def write():
-    return dict(format='embryogenesis-1',side=8,founders=32,births=4,period=4,
+def write(territory=False):
+    return dict(seam=.12 if territory else 1.,format='embryogenesis-1',side=8,founders=32,births=4,period=4,
                 budget=384,substeps=3,transport=.47,leak=.975,spin=.33,
                 detune=.065,adapt=.025,slow=.11,drive=.17,
                 inputs='ax ay az gx gy gz yaw pitch roll vx vy px py ux uy r g b R G B'.split(),
@@ -12,7 +12,7 @@ def write():
 
 
 def grow(card,seed,origin='outside'):
-    if card!=write() or type(seed)!=int or origin not in ('outside','inside','uniform'):
+    if card not in (write(),write(True)) or type(seed)!=int or origin not in ('outside','inside','uniform'):
         raise ValueError('invalid development request')
     rng=random.Random(seed)
     n=card['side']

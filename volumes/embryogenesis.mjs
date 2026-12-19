@@ -32,18 +32,37 @@ export function develop(g,saved,cut={}){
   if(!saved)[...g.ports,...g.founders].forEach(bud);
   const pair=(i,p=s.p)=>[p[3*i],p[3*i+1]];
   const adjacent=i=>g.neighbors[i].filter(j=>live.has(j)&&!off.has(j));
+  // Relax a travel-time field one local hop per tick. The first pressure
+  // source to reach a voxel lends it its rhythm. No anatomical regions supplied.
+  const source=new Set(g.ports);
+  if(g.seam<1&&!saved)s.front=g.xyz.map((_,i)=>source.has(i)?[0,i]:[n,-1]);
+  function spread(){
+    const next=s.front.slice();
+    for(const i of s.ids)if(!source.has(i)&&!off.has(i)){
+      let best=[n,-1];
+      for(const j of adjacent(i)){
+        const [distance,origin]=s.front[j];
+        const time=distance+1/(1+.45*s.links[i*n+j]);
+        if(time<best[0])best=[time,origin];
+      }
+      next[i]=best;
+    }
+    s.front=next;
+  }
+  const owner=i=>s.front&&s.front[i][1]>=0?s.front[i][1]:i;
   const blank={leak:0,edges:[]};
   function medium(){
     const sites=Array(3*n).fill(blank);
     for(const i of s.ids){
       if(off.has(i))continue;
-      const j=3*i,w=cut.sync?g.spin:g.omega[i],neighbors=adjacent(i);
+      const j=3*i,w=cut.sync?g.spin:g.omega[cut.localSpin?i:owner(i)],neighbors=adjacent(i);
       for(const k of [0,1]){
         const a=j+k;
         const edges=[edge(j+1-k,k?w:-w),edge(a,-.135,j+2)];
         let leak=g.leak;
         for(const b of neighbors){
-          const flux=g.transport*(1+.45*s.links[i*n+b])/6;
+          const permeability=cut.open||owner(i)===owner(b)?1:g.seam;
+          const flux=permeability*g.transport*(1+.45*s.links[i*n+b])/6;
           edges.push(edge(3*b+k,flux));leak-=flux;
         }
         sites[a]={leak,edges};
@@ -93,6 +112,7 @@ export function develop(g,saved,cut={}){
   function advance(sample){
     const old=s.p,forcing=cut.deaf?[]:sensors(sample).map((u,k)=>
       [3*g.ports[k],g.drive*Math.tanh(u)]);
+    if(s.front)spread();
     const field=medium();
     for(let k=0;k<g.substeps;k++)s.p=step(field,s.p,k?[]:forcing);
     learn(old);s.t++;

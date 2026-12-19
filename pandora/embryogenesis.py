@@ -8,11 +8,12 @@ from mendel.embryogenesis import write,grow
 from .symphony import life,worker,NAMES,summary
 
 MODULE='pandora/embryogenesis.mjs'
+ZONES={'territory':{},'open':{'open':True},'localSpin':{'localSpin':True}}
 CASES={'outside':{},'inside':{},'uniform':{},'geometry':{'geometry':True},
        'synchronous':{'sync':True},'amplitude':{'envelope':True},'oneScale':{'single':True}}
 
 
-def anatomy(g,s):
+def anatomy(g,s,opened=False):
     # Independent evaluator. Neither routes nor partition labels return to the brain.
     graph=nx.Graph()
     n=len(g['xyz'])
@@ -22,6 +23,8 @@ def anatomy(g,s):
             if j<i and j in graph:
                 a,b=(s['links'][str(k)] for k in (n*i+j,n*j+i))
                 weight=1+.45*(a+b)/2
+                if 'front' in s and not opened and s['front'][i][1]!=s['front'][j][1]:
+                    weight*=g['seam']
                 graph.add_edge(i,j,weight=weight,time=1/weight)
     ports=g['ports']
     inputs,outputs=ports[:21],ports[21:]
@@ -82,18 +85,18 @@ def replay(call,i,state,tape,cut,center,sham):
 def study(seed,cases=CASES,frames=380):
     baseline={}
     for name in cases:
-        cut=CASES[name]
+        cut=(ZONES if name in ZONES else CASES)[name]
         origin=name if name in ('inside','uniform') else 'outside'
-        boards=[grow(write(),seed+10000*i,origin) for i in range(2)]
+        boards=[grow(write(name in ZONES),seed+10000*i,origin) for i in range(2)]
         states=[None,None]
         with worker(boards,MODULE) as call:
             rows,_=life(call,seed,frames,cut=cut,states=states)
         with worker(boards,MODULE) as run:
             for i,(g,s,r) in enumerate(zip(boards,states,rows)):
                 assert len(s['ids'])==len(set(s['ids']))==g['budget']
-                anatomy_stats,hub,sham=anatomy(g,s)
+                anatomy_stats,hub,sham=anatomy(g,s,cut.get('open',False))
                 effect=replay(run,i,s,r[-20:],cut,hub,sham)
-                if name=='outside':
+                if name in ('outside','territory'):
                     baseline[i]=set(s['ids'])
                 movement=summary(r)
                 print(json.dumps(dict(seed=seed,body=NAMES[i],case=name,
